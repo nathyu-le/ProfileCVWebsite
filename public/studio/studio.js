@@ -414,10 +414,12 @@ for(const btn of all('[data-open]')){
     const modal=document.getElementById(btn.dataset.open);
     btn.onclick=()=>{
         if(busy)return;
+        if(modal.id==='profile'){openProfile();return;}
         modal.showModal();
         chime(1);
         if(motion()) gsap.fromTo(modal,{y:36,rotation:-2,opacity:0},{y:0,rotation:0,opacity:1,duration:.48,ease:'power3.out'});
     };
+    if(modal.id==='profile')continue;
     modal.onclick=e=>{
         const rect=modal.getBoundingClientRect();
         if(e.target===modal && (e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom)) modal.close();

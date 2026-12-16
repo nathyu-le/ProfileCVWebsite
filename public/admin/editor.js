@@ -59,7 +59,7 @@ if (form) {
         row.scrollIntoView({block:'start',behavior:'smooth'});
     };
     form.addEventListener('input', () => {dirty=true;});
-    form.addEventListener('invalid', e=>{const d=e.target.closest('details');if(d)d.open=true;},true);
+    form.addEventListener('invalid', e=>{for(let d=e.target.closest('details');d;d=d.parentElement.closest('details'))d.open=true;},true);
     form.addEventListener('submit', () => {
         const projects=projectRows().map(row=>{
             const item={id:row.dataset.id};
@@ -68,7 +68,7 @@ if (form) {
         });
         data.value=JSON.stringify(projects);
         // Skip empty multipart fields so PHP's part limit only affects actual uploads.
-        const files=Array.from(form.querySelectorAll('[type=file]'));
+        const files=Array.from(form.querySelectorAll('[type=file]:enabled'));
         files.forEach(input=>input.disabled=!input.files.length);
         form.elements.uploadCount.value=files.filter(input=>input.files.length).length;
         dirty=false;
@@ -79,7 +79,7 @@ if (form) {
     window.addEventListener('beforeunload', e=>{if(dirty){e.preventDefault();e.returnValue='';}});
     form.addEventListener('change',e=>{
         const input=e.target;
-        if(input.type!=='file')return;
+        if(input.type!=='file'||input.closest('#about-settings'))return;
         const image=input.parentElement.querySelector('img');
         image.dataset.original??=image.src;
         const file=input.files[0];

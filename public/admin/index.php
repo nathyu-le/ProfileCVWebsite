@@ -104,6 +104,7 @@ function projectList(): array {
     }
     return array_values($result);
 }
+require __DIR__.'/about-save.php';
 function saveContent(): void {
     $old=currentData();
     if (!hash_equals(revision($old),post('revision'))) message('Nội dung đã thay đổi ở cửa sổ khác. Tải lại trước khi lưu.');
@@ -114,6 +115,8 @@ function saveContent(): void {
     if (!isset(THEMES[$result['theme']])) message('Hãy chọn V1 hoặc V2.');
     $result['images']=$old['images']??[];
     $result['projects']=projectList();
+    $musicUploads=[];
+    $result['aboutSettings']=readAbout($old,$musicUploads);
     $images=IMAGES;
     foreach($result['projects'] as $project) $images[$project['id']]='Bìa '.$project['title'];
     foreach(projectsFrom($old) as $project)
@@ -131,11 +134,15 @@ function saveContent(): void {
         $uploads[$name]=$file['tmp_name'];
         $result['images'][$key]=$name;
     }
-    if(count($uploads)!==(int)post('uploadCount')) message('Số ảnh vượt giới hạn hosting. Hãy lưu ảnh theo từng nhóm nhỏ.');
+    if(count($uploads)+count($musicUploads)!==(int)post('uploadCount')) message('Số tệp vượt giới hạn hosting. Hãy lưu theo từng nhóm nhỏ.');
+    if ($musicUploads && !is_dir(STATE.'/music') && !mkdir(STATE.'/music',0700)) message('Không tạo được thư mục nhạc.');
+    foreach($musicUploads as $name=>$tmp) if(!move_uploaded_file($tmp,STATE.'/music/'.$name)) message('Không lưu được MP3.');
     if ($uploads && !is_dir(STATE.'/images') && !mkdir(STATE.'/images',0700)) message('Không tạo được thư mục ảnh.');
     foreach($uploads as $name=>$tmp) if(!move_uploaded_file($tmp,STATE.'/images/'.$name)) message('Không lưu được ảnh.');
     $json=json_encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT);
     writePrivate(STATE.'/content.json',$json);
+    $obsolete=array_diff(array_column(aboutFrom($old)['tracks'],'file'),array_column($result['aboutSettings']['tracks'],'file'));
+    foreach($obsolete as $track) if(preg_match('/^[a-f0-9]{32}\.mp3$/D',$track)) @unlink(STATE.'/music/'.$track);
     foreach(array_diff($old['images']??[],$result['images']) as $name) {
         if(preg_match('/^[a-f0-9]{32}\.(jpeg|webp|png)$/D',$name)) @unlink(STATE.'/images/'.$name);
     }
@@ -159,7 +166,7 @@ $error='';
 if (!$ready || ($creating && !is_file(CODE_FILE))) $error='Chưa cấu hình mã kích hoạt trên hosting.';
 elseif ($posted) {
     try {
-        if(!$_POST) message('Tổng dung lượng vượt giới hạn hosting. Hãy tải từng ảnh.');
+        if(!$_POST) message('Tổng dung lượng vượt giới hạn hosting. Hãy giảm dung lượng ảnh hoặc MP3 rồi tải từng tệp.');
         if(!hash_equals($csrf,post('csrf'))) message('Phiên đã thay đổi. Tải lại trang và thử lại.');
         if(post('operation')==='logout') {
             $_SESSION=[];
@@ -201,6 +208,7 @@ function passwordFields(): void { ?>
 <link rel="stylesheet" href="<?= asset('/assets/site.css') ?>">
 <link rel="stylesheet" href="<?= asset('/admin/editor.css') ?>">
 <script src="<?= asset('/admin/editor.js') ?>" defer></script>
+<script defer src="<?= asset('/admin/about-editor.js') ?>"></script>
 </head>
 <body>
 <main class="<?= $logged?'editor':'login' ?>">
@@ -242,6 +250,7 @@ function passwordFields(): void { ?>
             </div>
             <small>Bản xem trước dùng nội dung đã lưu. Ảnh chibi và góc làm việc chỉ áp dụng cho V2.</small>
         </fieldset>
+        <?php require __DIR__.'/about-editor.php' ?>
         <?php require __DIR__.'/projects.php' ?>
         <details open><summary>Hình ảnh</summary>
             <p>PNG, JPEG hoặc WebP. Mỗi ảnh tối đa 5 MB hoặc giới hạn máy chủ (<?= esc(ini_get('upload_max_filesize')) ?>). Tổng mỗi lần lưu tối đa <?= esc(ini_get('post_max_size')) ?>.</p>

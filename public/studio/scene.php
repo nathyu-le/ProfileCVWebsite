@@ -22,6 +22,8 @@ if (!defined('STATE')) {http_response_code(404);exit;}
     <script defer src="/assets/gsap.min.js"></script>
     <script defer src="<?= asset('/studio/studio.js') ?>"></script>
     <script defer src="<?= asset('/studio/contact.js') ?>"></script>
+    <link rel="stylesheet" href="<?= asset('/studio/about.css') ?>">
+    <script defer src="<?= asset('/studio/about.js') ?>"></script>
 </head>
 <body>
 <nav aria-label="Điều hướng">
@@ -146,17 +148,6 @@ foreach ($meta as $key=>$value): ?>
 <footer>
     <span class="local"><i></i><?= t('place') ?><time data-zone="<?= t('timezone') ?>"></time></span>
 </footer>
-<dialog id="profile" aria-labelledby="profile-title">
-    <form method="dialog"><button aria-label="Đóng"><?= icon('x') ?></button></form>
-    <div class="file-name"><?= icon('code') ?> about.md</div>
-    <div class="bio">
-        <img src="<?= photo('portrait') ?>" alt="<?= t('portraitAlt') ?>">
-        <div><h2 id="profile-title"><?= t('hello') ?></h2>
-        <p><?= t('bio') ?></p></div>
-    </div>
-    <h3><?= t('stackLabel') ?></h3>
-    <div class="stack"><?php foreach(explode(',',$data['stack']) as $item): ?><span><?= esc(trim($item)) ?></span><?php endforeach ?></div>
-    <button class="open-project" data-enter><?= t($total?'action':'contact') ?> <?= icon('arrow-right') ?></button>
-</dialog>
+<?php require __DIR__.'/about.php' ?>
 <noscript><p><?= t('hello').' '.t('intro') ?> <a href="/?theme=v1"><?= t('work') ?></a></p></noscript>
 </body></html>

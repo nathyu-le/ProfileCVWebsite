@@ -13,6 +13,16 @@ V2 dùng ảnh chibi và góc làm việc riêng trong **Hình ảnh**. Hãy dù
 
 Video, ảnh và font được phục vụ từ chính hosting. Chạy `python tools/render.py --close` để dựng lại video gập máy 66 khung hình. Tệp `tools/flight.html` dựng mô hình laptop, `python tools/render.py` tạo lại 96 khung hình, clip MP4 và ảnh cuối nếu cần sửa chuyển động. Công cụ dựng cần Chromium, Playwright cho Python và FFmpeg. Hosting chỉ cần các tệp có sẵn trong public. Khi video không phát được, GSAP chuyển thẳng tới màn hình dự án. Nếu hệ thống yêu cầu giảm chuyển động, trang bỏ qua hiệu ứng. Xem giấy phép phông chữ tại public/studio/licenses.txt.
 
+## Về mình trên V2
+
+Mở [Về mình](https://nhatbean.cv/?theme=v2#about) bằng nút trên thanh điều hướng hoặc thẻ DEV. Nút tạm dừng trên cùng điều khiển chuyển động độc lập với nhạc. Trang tôn trọng tùy chọn giảm chuyển động của thiết bị.
+
+- Trong **Về mình · Chuyển động và nhạc V2**, thêm, sửa, sắp xếp hoặc xóa các mốc kinh nghiệm, bước làm việc, tài liệu và bài nhạc. Để trống một danh sách để ẩn thẻ. Thời gian chuyển bước từ 3 đến 60 giây.
+- **Trang chủ** quản lý lời chào, tên, vai trò, thành phố và múi giờ. **Về mình** quản lý tiểu sử, nhãn thẻ và công nghệ. **Hình ảnh** có ảnh chibi ngồi trên mây và ảnh thành phố.
+- Bài đầu tiên sẽ phát khi mở hồ sơ nếu bật tự phát và trình duyệt cho phép. Khi mở bằng đường dẫn trực tiếp, có thể cần bấm phát. Đóng hồ sơ sẽ dừng nhạc. Bản có sẵn là *Mây qua sông Hàn* (72 giây).
+- Dán liên kết HTTPS tới một video YouTube cho phép nhúng hoặc chọn MP3 được phép sử dụng. Video dùng trình phát YouTube chính thức ở chế độ tăng cường quyền riêng tư, chỉ tải khi chọn bài đó. MP3 tự chuyển khi kết thúc. Với YouTube, dùng nút chuyển bài bên dưới video.
+- Tệp MP3 tối đa 24 MB, đồng thời chịu giới hạn PHP ghi trong quản trị. Cần phần mở rộng PHP Fileinfo để kiểm tra âm thanh. Tệp đã tải nằm ở `~/.nhatbean/music` và phát công khai qua `/music.php`. Sao lưu thư mục này cùng dữ liệu quản trị. Khi xóa hoặc thay bài rồi lưu, tệp cũ được gỡ.
+
 ## Chạy thử
 
 Từ thư mục repo, chạy các lệnh sau trong môi trường PHP 8.2 có OpenSSL. Chỉ tạo mã khi thiết lập lần đầu.

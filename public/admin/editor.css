@@ -56,3 +56,17 @@ details a{color:#1656ce;text-decoration:underline}
 .letter{padding:16px;border-top:1px solid #e2e7ed;overflow-wrap:anywhere}
 .letter small{display:block;color:#5c6881;margin-top:5px}
 .letter p{margin-bottom:0}
+#about-settings [hidden]{display:none!important}
+#about-settings .autoplay{display:flex;align-items:center;gap:8px}
+.about-list{background:#eef4ff;padding:16px}
+.about-list summary{font-size:17px}
+.about-list .number{background:#1e54c6;color:white}
+.entry{background:white;border-radius:12px;padding:15px;margin:12px 0}
+.entry label{min-width:0}
+.entry input[type=file]{font-size:13px}
+.entry select{display:block;background:white;border:var(--border);border-radius:12px;width:100%;font:inherit;font-size:16px;margin-top:4px;padding:12px}
+.entry button{background:#eef3fa}
+.entry audio{width:100%;margin-top:8px}
+.entry .fields{gap:8px 16px}
+.entry label:has([type=url]):only-child,.entry label:nth-child(3):last-child{grid-column:1/-1}
+@media(max-width:640px){.about-list,.entry{padding:12px}#about-settings summary{font-size:17px}}

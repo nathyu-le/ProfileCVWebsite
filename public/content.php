@@ -35,6 +35,11 @@ const GROUPS = [
         'demo'=>['Nút demo','Xem demo',40],
     ],
     'Về mình' => [
+        'journeyLabel'=>['Tiêu đề kinh nghiệm','Kinh nghiệm',48],
+        'processLabel'=>['Tiêu đề quy trình','Cách mình làm việc',48],
+        'shelfLabel'=>['Tiêu đề tài liệu','Góc đọc',48],
+        'tracksLabel'=>['Tiêu đề trình phát nhạc','Nhạc khi code',48],
+        'cityLabel'=>['Tiêu đề địa điểm','Nơi mình sống',48],
         'tagline'=>['Câu chuyện','Mình thích viết code từ lớp 8. Giờ mình dùng nó để giải quyết những việc nhỏ mỗi ngày.',240],
         'bio'=>['Giới thiệu','Mình là Nhật Huy, còn gọi là Nhat Bean. Mình học Kỹ thuật phần mềm tại VNUK, Đà Nẵng. Khi làm một ứng dụng, mình thích bắt đầu từ một câu hỏi rất cụ thể. Ví dụ, khách đang ngồi ở bàn có thể gọi món bằng mấy lần chạm?',600],
         'stackLabel'=>['Nhãn công nghệ','Công nghệ mình dùng',60],
@@ -58,7 +63,7 @@ const GROUPS = [
         'termsText'=>['Nội dung điều khoản','Ảnh dự án là hình minh họa. Xem giấy phép trong từng kho mã nguồn trước khi sử dụng lại. Vui lòng liên hệ với mình nếu bạn muốn dùng hình ảnh hoặc nội dung trên website này.',900],
     ],
 ];
-const IMAGES = ['bean'=>'V2 · Chibi tách nền (3 × 2)','desk'=>'V2 · Góc làm việc (3 × 2)','portrait'=>'Ảnh chân dung (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Avatar vuông và ảnh trên thẻ V2','call'=>'V2 · Chibi liên hệ (2 × 3)'];
+const IMAGES = ['cloudcoder'=>'V2 · Minh họa Về mình (3 × 2)','danang'=>'V2 · Ảnh địa điểm (2 × 1)','bean'=>'V2 · Chibi tách nền (3 × 2)','desk'=>'V2 · Góc làm việc (3 × 2)','portrait'=>'Ảnh chân dung (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Avatar vuông và ảnh trên thẻ V2','call'=>'V2 · Chibi liên hệ (2 × 3)'];
 // Defaults and old flat field names are used only until the first list save.
 const LEGACY = [
         'cta1'=>['Dự án 01 · Chức năng','Quét mã, gọi món tại bàn.',90],
@@ -100,6 +105,7 @@ function currentData(): array {
     return is_file($file) ? json_decode(file_get_contents($file),true,32,JSON_THROW_ON_ERROR) : [];
 }
 $data=currentData();
+require __DIR__.'/about-data.php';
 $projects=projectsFrom($data);
 $total=count($projects);
 $publishedTheme=isset(THEMES[$data['theme']??'']) ? $data['theme'] : 'v2';
@@ -115,4 +121,4 @@ function asset(string $path): string {
 header('Cache-Control: no-cache, no-transform');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
