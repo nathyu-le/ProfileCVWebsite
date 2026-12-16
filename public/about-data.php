@@ -10,23 +10,23 @@ function aboutFrom(array $values): array {
     return ($values['aboutSettings']??[])+[
         'autoplay'=>true,'interval'=>6,
         'journey'=>[
-            ['title'=>'Kỹ thuật phần mềm','detail'=>'VNUK · Đà Nẵng'],
-            ['title'=>'Menu QR','detail'=>'Gọi món tại bàn · PHP & AI'],
-            ['title'=>'Driver Transfer','detail'=>'Đặt xe · REST API'],
-            ['title'=>'Bếp Nhà','detail'=>'Đồ án DevOps · MariaDB'],
+            ['title'=>'Software Engineering','detail'=>'VNUK · Da Nang'],
+            ['title'=>'Menu QR','detail'=>'Tableside ordering · PHP & AI'],
+            ['title'=>'Driver Transfer','detail'=>'Ride booking · REST API'],
+            ['title'=>'Bếp Nhà','detail'=>'DevOps project · MariaDB'],
         ],
         'process'=>[
-            ['title'=>'Hiểu vấn đề','detail'=>'Mình bắt đầu bằng một câu hỏi. Người dùng đang muốn làm gì, và họ vướng ở đâu?'],
-            ['title'=>'Phác thảo luồng','detail'=>'Mình vẽ đường đi từ lần chạm đầu tiên đến lúc hoàn tất, rồi bỏ những bước thừa.'],
-            ['title'=>'Viết code','detail'=>'Mình làm một tính năng nhỏ chạy được từ giao diện đến dữ liệu, rồi mới mở rộng.'],
-            ['title'=>'Thử và cải tiến','detail'=>'Mình thử trên điện thoại, quan sát cách mọi người sử dụng và sửa những chỗ khiến họ chần chừ.'],
+            ['title'=>'Understand the problem','detail'=>'I start with two questions. What is the person trying to do? Where do they get stuck?'],
+            ['title'=>'Map the flow','detail'=>'I sketch the path from the first tap to the final step, then cut anything unnecessary.'],
+            ['title'=>'Build a feature','detail'=>'I get one small feature working from the interface to the database before I build the next one.'],
+            ['title'=>'Test and refine','detail'=>'I test on a phone, watch how people use the app and fix the parts that make them hesitate.'],
         ],
         'shelf'=>[
             ['title'=>'JavaScript Guide','detail'=>'MDN Web Docs','url'=>'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide'],
             ['title'=>'The TypeScript Handbook','detail'=>'Microsoft','url'=>'https://www.typescriptlang.org/docs/handbook/intro.html'],
             ['title'=>'React Native','detail'=>'React Native Docs','url'=>'https://reactnative.dev/docs/getting-started'],
         ],
-        'tracks'=>[['id'=>'original','type'=>'studio','title'=>'Mây qua sông Hàn','detail'=>'Blue Studio','url'=>'']],
+        'tracks'=>[['id'=>'original','type'=>'studio','title'=>'Han River Clouds','detail'=>'Blue Studio','url'=>'']],
     ];
 }
 function youtubeVideo(string $url): ?string {
@@ -50,4 +50,3 @@ function trackSource(array $track): string {
         default=>asset('/studio/han-river.mp3')
     };
 }
-$profile=aboutFrom($data);

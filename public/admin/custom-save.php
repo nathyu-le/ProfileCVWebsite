@@ -30,9 +30,9 @@ function readCustom(array &$result,array $old,array &$images): array {
     $out=['library'=>[],'icons'=>[],'links'=>[],'skills'=>[]];
     foreach($input['library'] as $entry){
         $id=$entry['id']??null;
-        if(!is_string($id)||!preg_match('/^glyph_[0-9a-f]{24}$/D',$id)||isset($out['library'][$id]))message('Mã icon không hợp lệ.');
-        if(!isset($old['images'][$id]) && empty($_FILES[$id]['size']))message('Hãy chọn lại tệp cho icon vừa thêm.');
-        $images[$id]=$out['library'][$id]=shortText($entry['label']??'',70,'tên icon');
+        if(!is_string($id)||!preg_match('/^glyph_[0-9a-f]{24}$/D',$id)||isset($out['library'][$id]))message('Mã biểu tượng không hợp lệ.');
+        if(!isset($old['images'][$id]) && empty($_FILES[$id]['size']))message('Hãy chọn lại tệp cho biểu tượng vừa thêm.');
+        $images[$id]=$out['library'][$id]=shortText($entry['label']??'',70,'tên biểu tượng');
     }
     foreach($old['custom']['library']??[] as $id=>$_)
         if(!isset($out['library'][$id]))unset($result['images'][$id]);
@@ -69,7 +69,7 @@ function readClips(array &$result,array &$uploads): void{
         if(post('reset_'.$input)==='1')unset($result['clips'][$key]);
         if(!$file || $file['error']===UPLOAD_ERR_NO_FILE)continue;
         if($file['error']!==UPLOAD_ERR_OK || $file['size']>24*1024*1024 || !is_uploaded_file($file['tmp_name']))
-            message("Không tải được video $title. Kiểm tra giới hạn tệp của hosting.");
+            message("Không tải được video $title. Kiểm tra giới hạn tệp của máy chủ.");
         if(strtolower(pathinfo($file['name'],PATHINFO_EXTENSION))!=='mp4' || !class_exists('finfo') ||
             (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name'])!=='video/mp4')message("$title cần tệp MP4 hợp lệ.");
         $name=bin2hex(random_bytes(16)).'.mp4';

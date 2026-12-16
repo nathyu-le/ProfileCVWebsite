@@ -1,6 +1,6 @@
 # Nhat Bean
 
-Portfolio tiếng Việt tại [nhatbean.cv](https://nhatbean.cv/), chạy PHP 8.2 và JavaScript thuần. GSAP 3.15.1 và ScrollTrigger chạy từ thư mục assets. Không cần Node hay cơ sở dữ liệu khi chạy.
+Portfolio tiếng Anh với trang quản trị tiếng Việt tại [nhatbean.cv](https://nhatbean.cv/), chạy PHP 8.2 và JavaScript thuần. GSAP 3.15.1 và ScrollTrigger chạy từ thư mục assets. Không cần Node hay cơ sở dữ liệu khi chạy.
 
 ## Chọn giao diện
 
@@ -20,19 +20,19 @@ Mở [Về mình](https://nhatbean.cv/?theme=v2#about) bằng nút trên thanh �
 - Trong **Về mình**, thêm, sửa, sắp xếp hoặc xóa các mốc kinh nghiệm, bước làm việc và tài liệu. Để trống một danh sách để ẩn thẻ. Thời gian chuyển bước từ 3 đến 60 giây.
 - **Trang chủ** quản lý lời chào chung, tên, vai trò, thành phố, múi giờ, thanh điều hướng và cảnh đầu. **Về mình** quản lý tiểu sử, nhãn thẻ, ảnh, bản đồ và nội dung hồ sơ. **Công nghệ** quản lý từng logo, màu sắc và chữ viết tắt.
 - Trong **Nhạc**, chọn nguồn nhạc cho từng bài, đổi thứ tự và bật hoặc tắt tự phát.
-- Bài đầu tiên sẽ phát khi mở hồ sơ nếu bật tự phát và trình duyệt cho phép. Khi mở bằng đường dẫn trực tiếp, có thể cần bấm phát. Đóng hồ sơ sẽ dừng nhạc. Bản có sẵn là *Mây qua sông Hàn* (72 giây).
+- Bài đầu tiên sẽ phát khi mở hồ sơ nếu bật tự phát và trình duyệt cho phép. Khi mở bằng đường dẫn trực tiếp, có thể cần bấm phát. Đóng hồ sơ sẽ dừng nhạc. Bản có sẵn là *Han River Clouds* (72 giây).
 - Dán liên kết HTTPS tới một video YouTube cho phép nhúng hoặc chọn MP3 được phép sử dụng. Video dùng trình phát YouTube chính thức ở chế độ tăng cường quyền riêng tư, chỉ tải khi chọn bài đó. MP3 tự chuyển khi kết thúc. Với YouTube, dùng nút chuyển bài bên dưới video.
 - Tệp MP3 tối đa 24 MB, đồng thời chịu giới hạn PHP ghi trong quản trị. Cần phần mở rộng PHP Fileinfo để kiểm tra âm thanh. Tệp đã tải nằm ở `~/.nhatbean/music` và phát công khai qua `/music.php`. Sao lưu thư mục này cùng dữ liệu quản trị. Khi xóa hoặc thay bài rồi lưu, tệp cũ được gỡ.
 
 ## Chỉnh website
 
-Trong [quản trị](https://nhatbean.cv/admin/), chọn mục ở thanh bên hoặc bấm **Menu** trên điện thoại. Ô tìm kiếm hỗ trợ tiếng Việt không dấu. Có thể sửa nhiều mục trước khi **Lưu thay đổi**. Nút **Xem website** mở bản đã lưu.
+Trong [quản trị](https://nhatbean.cv/admin/), chọn mục ở thanh bên hoặc bấm **Danh mục** trên điện thoại. Ô tìm kiếm hỗ trợ tiếng Việt không dấu. Có thể sửa nhiều mục trước khi **Lưu thay đổi**. Nút **Xem trang** mở bản đã lưu. Cả V1 và V2 dùng tiếng Anh mặc định. Nội dung bạn nhập sẽ hiển thị nguyên văn trên trang công khai.
 
 - **Giao diện** quản lý phiên bản, màu sắc, logo, icon tab, ảnh chia sẻ và trang 404.
 - **Thẻ DEV** cho phép nhập tên, địa điểm và vai trò riêng. Để trống để kế thừa thông tin chung. Tại đây có thể đổi ảnh, kiểu chuyển và tốc độ khi bấm thẻ.
-- **Thư viện icon** có biểu tượng Phosphor và Simple Icons. Có thể tải ảnh PNG, JPEG, WebP và dùng lại ở nhiều nơi. Xóa icon tự tải sẽ trả những vị trí dùng nó về mặc định. Giấy phép kèm trong `public/assets/library-license.txt` và `public/assets/brands-license.txt`.
+- **Thư viện biểu tượng** có biểu tượng Phosphor và Simple Icons. Có thể tải ảnh PNG, JPEG, WebP và dùng lại ở nhiều nơi. Xóa biểu tượng tự tải sẽ trả những vị trí dùng nó về mặc định. Giấy phép kèm trong `public/assets/library-license.txt` và `public/assets/brands-license.txt`.
 - **Mạng xã hội** quản lý nút liên hệ cho cả hai phiên bản. Dùng HTTPS, `mailto:` hoặc `tel:`. Nút liên kết trên thanh điều hướng V2 chỉnh riêng ở **Trang chủ**.
-- **Video laptop** hỗ trợ thay MP4 cho hai chuyển cảnh và ảnh laptop. Dùng video H.264 đúng khung mẫu. Tệp tải lên dùng chung thư mục riêng `~/.nhatbean/music` với nhạc và phát công khai qua `/music.php`.
+- **Cảnh máy tính** hỗ trợ thay MP4 cho hai chuyển cảnh và ảnh laptop. Dùng video H.264 đúng khung mẫu. Tệp tải lên dùng chung thư mục riêng `~/.nhatbean/music` với nhạc và phát công khai qua `/music.php`.
 - **Liên hệ** quản lý nhãn, thông báo của biểu mẫu và ảnh chibi. **Hộp thư** hiển thị các tin đã nhận. **Tài khoản** cho phép đổi mật khẩu.
 
 ## Chạy thử

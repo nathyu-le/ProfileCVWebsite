@@ -1,19 +1,19 @@
 <?php
 if(!defined('STATE') || empty($logged))exit;
 $pages=[
-    'site'=>['Giao diện','squares-four','Chọn phiên bản công khai, màu sắc và nhận diện website.'],
+    'site'=>['Giao diện','squares-four','Chọn phiên bản công khai, màu sắc và nhận diện trang.'],
     'home'=>['Trang chủ','house','Thông tin dùng chung, thanh điều hướng và cảnh mở đầu.'],
     'pass'=>['Thẻ DEV','identification-card','Chỉnh riêng thẻ đeo ở góc phải trang chủ V2.'],
-    'projects'=>['Dự án','folders','Sắp xếp các dự án, chỉnh nội dung trên laptop và nút mở liên kết.'],
-    'clips'=>['Video laptop','film-strip','Thay video chuyển cảnh và khung laptop của V2.'],
+    'projects'=>['Dự án','folders','Sắp xếp các dự án, chỉnh nội dung trên máy tính và nút mở liên kết.'],
+    'clips'=>['Cảnh máy tính','film-strip','Thay video chuyển cảnh và khung máy tính của V2.'],
     'about'=>['Về mình','user-circle','Hồ sơ, các mốc kinh nghiệm, cách làm việc và góc đọc.'],
     'skills'=>['Công nghệ','code','Thêm từng công nghệ và chọn biểu tượng hoặc chữ viết tắt.'],
     'music'=>['Nhạc','headphones','Quản lý các bài nhạc khi khách mở Về mình trên V2.'],
     'contact'=>['Liên hệ','paper-plane-tilt','Email nhận thư, ảnh liên hệ và các ô trong biểu mẫu.'],
     'links'=>['Mạng xã hội','link','Các nút liên hệ ở cuối V2 và hai hàng biểu tượng trên V1.'],
-    'icons'=>['Thư viện icon','palette','Đổi biểu tượng của từng nút và tiêu đề, hoặc tải icon riêng.'],
+    'icons'=>['Thư viện biểu tượng','palette','Đổi biểu tượng của từng nút và tiêu đề, hoặc tải biểu tượng riêng.'],
     'v1'=>['Riêng cho V1','devices','Nội dung bổ sung chỉ dùng cho giao diện Chân dung.'],
-    'legal'=>['Điều khoản','book-open','Các trang thông tin ở cuối website.'],
+    'legal'=>['Điều khoản','book-open','Các trang thông tin ở cuối trang.'],
     'inbox'=>['Hộp thư','tray','Tin nhắn khách gửi qua biểu mẫu liên hệ.'],
     'account'=>['Tài khoản','lock-key','Đổi mật khẩu đăng nhập trang quản trị.']
 ];
@@ -46,13 +46,21 @@ function inputs(string $keys): void{
     }
     echo '</div>';
 }
+function filePicker(string $accept,string $name=''): void { ?>
+    <span class="choose-file">
+        <input type="file" accept="<?= esc($accept) ?>" <?= $name!==''?'name="'.esc($name).'"':'' ?>>
+        <b aria-hidden="true">Chọn tệp</b><span aria-hidden="true">Chưa chọn tệp</span>
+    </span>
+<?php }
 function images(string $keys): void{
     global $data;
     echo '<div class="previews">';
     foreach(explode(' ',$keys) as $key){
         $src=isset(ART[$key])?artwork($key):photo($key);
         $label=ART[$key][0]??IMAGES[$key];
-        echo '<div><label><img src="'.$src.'" alt="">'.esc($label).'<input type="file" name="'.$key.'" accept="image/png,image/jpeg,image/webp"></label>';
+        echo '<div><label><img src="'.$src.'" alt="">'.esc($label);
+        filePicker('image/png,image/jpeg,image/webp',$key);
+        echo '</label>';
         if(isset($data['images'][$key]))echo '<label><input type="checkbox" name="reset_'.$key.'" value="1"> Dùng ảnh mặc định</label>';
         echo '</div>';
     }
@@ -73,7 +81,7 @@ function pageHead(string $key): void{
     [$label,,$subtitle]=$pages[$key];
     echo '<section class="pane" data-page="'.$key.'"><div class="section-title"><h2>'.$label.'</h2><p>'.$subtitle.'</p></div>';
 }
-function pickIcon(string $key='',string $label='Chọn icon'): void{
+function pickIcon(string $key='',string $label='Chọn biểu tượng'): void{
     global $draft;
     $value=$key?($draft['icons'][$key]??''):'';
     $fallback=SLOTS[$key][1]??'';
@@ -83,22 +91,22 @@ $lib=[];
 foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src'=>photo($id)];
 ?>
 <aside class="rail">
-    <div class="wordmark"><img src="/assets/logo.svg" alt=""> Studio</div>
+    <div class="wordmark"><img src="/assets/logo.svg" alt=""> Quản trị</div>
     <div class="find"><?= glyph('magnifying-glass') ?><input type="search" placeholder="Tìm mục cần chỉnh" aria-label="Tìm mục cần chỉnh" id="find"></div>
     <div class="results" hidden></div>
     <div class="menu">
     <?php foreach($pages as $key=>[$label,$symbol]): ?>
-        <?php if(isset(['site'=>1,'links'=>1,'inbox'=>1][$key])): ?><strong><?= ['site'=>'Website','links'=>'Tùy chỉnh','inbox'=>'Quản lý'][$key] ?></strong><?php endif ?>
+        <?php if(isset(['site'=>1,'links'=>1,'inbox'=>1][$key])): ?><strong><?= ['site'=>'Trang cá nhân','links'=>'Tùy chỉnh','inbox'=>'Quản lý'][$key] ?></strong><?php endif ?>
         <a href="#<?= $key ?>" data-go="<?= $key ?>"><?= glyph($symbol) ?><?= $label ?><?php if($key==='projects'): ?><small id="project-total"><?= $total ?></small><?php endif ?></a>
     <?php endforeach ?>
     </div>
     <form method="post" class="logout"><?php hiddenFields('logout') ?><button><?= glyph('sign-out') ?>Đăng xuất</button></form>
 </aside>
-<button type="button" class="veil" aria-label="Đóng menu" hidden></button>
+<button type="button" class="veil" aria-label="Đóng danh mục" hidden></button>
 <div class="worktop">
-    <button type="button" class="open-menu" aria-expanded="false"><?= glyph('rows') ?> Menu</button>
+    <button type="button" class="open-menu" aria-expanded="false"><?= glyph('rows') ?> Danh mục</button>
     <span class="crumb"><b><?= t('name') ?></b> / <?= strtoupper($publishedTheme) ?></span>
-    <a href="/" class="view-site" target="_blank" rel="noopener">Xem website <?= glyph('arrow-up-right') ?></a>
+    <a href="/" class="view-site" target="_blank" rel="noopener">Xem trang <?= glyph('arrow-up-right') ?></a>
     <span id="dirty"></span>
     <div class="save"><button type="submit" class="pill dark" form="content"><?= glyph('floppy-disk') ?>Lưu thay đổi</button></div>
 </div>
@@ -112,7 +120,7 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
         <?php pageHead('site') ?>
         <fieldset class="themes">
             <legend>Phiên bản công khai</legend>
-            <p>Đang dùng <b><?= THEMES[$publishedTheme] ?></b>. Bấm vào ảnh để chọn, sau đó lưu để xuất bản.</p>
+            <p>Đang dùng <b><?= THEMES[$publishedTheme] ?></b>. Chọn ảnh rồi lưu để xuất bản. Nội dung trong các ô nhập sẽ hiện nguyên văn trên trang tiếng Anh.</p>
             <div class="choices">
             <?php foreach(THEMES as $id=>$title): ?>
                 <div class="choice">
@@ -123,7 +131,7 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
             <?php endforeach ?>
             </div>
         </fieldset>
-        <div class="box"><h3>Logo và chia sẻ</h3><?php inputs('siteTitle missingPage'); images('logo favicon shareImage') ?></div>
+        <div class="box"><h3>Biểu trưng và ảnh chia sẻ</h3><?php inputs('siteTitle missingPage'); images('logo favicon shareImage') ?></div>
         <div class="box"><h3>Màu giao diện</h3><p>Ba màu nền dùng cho trang đầu, Về mình và Liên hệ của V2.</p>
             <div class="swatches">
             <?php foreach(['skyTop'=>'Đầu nền','skyBlue'=>'Giữa nền','skyLight'=>'Cuối nền','accent'=>'Điểm nhấn','ink'=>'Chữ đậm','orange'=>'Điểm nhấn V1','paper'=>'Nền V1'] as $name=>$label): ?>
@@ -139,7 +147,7 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
         </div>
         <div class="box"><h3>Thanh điều hướng</h3><?php inputs('home about work contact navText navUrl'); checkOption('showNav','Hiện nút liên kết ngoài trên V2') ?></div>
         <div class="box"><h3>Cảnh mở đầu · V2</h3><?php inputs('heroName sticker heroAlt'); checkOption('showMouse','Hiện biểu tượng cuộn'); checkOption('showDesk','Hiện bàn làm việc'); checkOption('showClouds','Hiện mây nền'); checkOption('sound','Âm thanh khi chuyển cảnh') ?>
-            <p>Giữ khung nhân vật 3 × 2 trong suốt để laptop khớp với video. <a href="/assets/bean.webp" download>Tải ảnh mẫu</a></p><?php images('bean desk clouds') ?>
+            <p>Giữ khung nhân vật 3 × 2 trong suốt để máy tính khớp với video. <a href="/assets/bean.webp" download>Tải ảnh mẫu</a></p><?php images('bean desk clouds') ?>
         </div></section>
         <?php pageHead('pass') ?>
         <div class="box"><h3>Chuyển cảnh khi bấm thẻ</h3><p>Hiệu ứng áp dụng khi khách nhấn thẻ. Thiết bị bật giảm chuyển động sẽ mở hồ sơ trực tiếp.</p>
@@ -149,24 +157,24 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
         <div class="box pass-editor"><div><h3>Nội dung thẻ</h3><p>Để trống tên, vai trò hoặc địa điểm để dùng thông tin chung.</p><?php inputs('pass edition badgeName badgeRole badgeCity strapText') ?></div>
             <div class="sample"><div class="preview-pass"><b data-sync="pass"></b><small data-sync="edition"></small><span data-sync="badgeRole"></span><img src="<?= artwork('passImage') ?>" alt=""><strong data-sync="badgeName"></strong><span data-sync="badgeCity"></span><i></i></div></div>
         </div>
-        <div class="box"><h3>Ảnh thẻ</h3><p>Ảnh mặc định dùng chung với avatar vuông V1. Nên chọn ảnh vuông, rõ mặt.</p><?php images('passImage') ?></div></section>
+        <div class="box"><h3>Ảnh thẻ</h3><p>Ảnh mặc định dùng chung với ảnh đại diện vuông V1. Nên chọn ảnh vuông, rõ mặt.</p><?php images('passImage') ?></div></section>
         <?php pageHead('projects');require __DIR__.'/projects.php' ?>
-        <div class="box"><h3>Nhãn nút và màn hình laptop</h3><?php inputs('featured action source demo preview tabCode prev next') ?></div>
+        <div class="box"><h3>Nhãn nút và màn hình máy tính</h3><?php inputs('featured action source demo preview tabCode prev next') ?></div>
         </section>
         <?php pageHead('clips') ?>
         <div class="box"><h3>Video chuyển cảnh</h3>
-        <p>Dùng MP4 H.264, khung hình 1600 × 1100, giữ vị trí laptop như bản mẫu. Clip mở nên dài 2 giây, clip gập khoảng 1,4 giây. Video phát không tiếng. Mỗi tệp tối đa 24 MB hoặc giới hạn máy chủ <?= esc(ini_get('upload_max_filesize')) ?>, tổng lần lưu <?= esc(ini_get('post_max_size')) ?>.</p>
+        <p>Dùng MP4 H.264, khung hình 1600 × 1100, giữ vị trí máy tính như bản mẫu. Đoạn mở nên dài 2 giây, đoạn gập khoảng 1,4 giây. Video phát không tiếng. Mỗi tệp tối đa 24 MB hoặc giới hạn máy chủ <?= esc(ini_get('upload_max_filesize')) ?>, tổng lần lưu <?= esc(ini_get('post_max_size')) ?>.</p>
         <div class="fields">
         <?php foreach(CLIPS as $key=>$title): ?>
             <div class="film-card">
                 <video controls playsinline muted preload="metadata" src="<?= clipUrl($key) ?>"></video>
-                <label><?= $title ?><input type="file" name="clip_<?= $key ?>" accept="video/mp4,.mp4"></label>
+                <label><?= $title ?><?php filePicker('video/mp4,.mp4','clip_'.$key) ?></label>
                 <a href="<?= asset('/studio/'.$key.'.mp4') ?>" download>Tải video mẫu</a>
                 <?php if(isset($data['clips'][$key])): ?><label class="switch"><input type="checkbox" name="reset_clip_<?= $key ?>" value="1">Dùng video gốc</label><?php endif ?>
             </div>
         <?php endforeach ?>
         </div></div>
-        <details open><summary>Ảnh khung laptop</summary><p>Giữ đúng kích thước và vị trí màn hình trong ảnh gốc để khớp video. <a href="/studio/laptop.webp" download>Tải ảnh gốc</a></p><?php images('laptop') ?></details></section>
+        <details open><summary>Ảnh khung máy tính</summary><p>Giữ đúng kích thước và vị trí màn hình trong ảnh gốc để khớp video. <a href="/studio/laptop.webp" download>Tải ảnh gốc</a></p><?php images('laptop') ?></details></section>
         <?php pageHead('about') ?>
         <div class="box"><h3>Lời giới thiệu</h3><p>Lời chào dùng chung với <a href="#home">Trang chủ</a>. <a href="/?theme=v2#about" target="_blank" rel="noopener">Xem hồ sơ đã lưu ↗</a></p>
         <?php inputs('aboutName aboutRole bio aboutBack');images('avatar cloudcoder') ?></div>
@@ -177,7 +185,7 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
         <div class="box"><h3>Trình phát</h3><?php inputs('tracksLabel audioBlocked audioError');images('album') ?></div></section>
         <?php foreach(['skills'=>'công nghệ','links'=>'liên kết'] as $key=>$label):pageHead($key) ?>
         <div class="box" data-collection="<?= $key ?>">
-            <?php if($key==='skills'):inputs('stackLabel'); ?><p>Chọn icon hoặc nhập chữ viết tắt. Bỏ chọn màu riêng để dùng màu tự động. Xóa hết để ẩn mục này.</p>
+            <?php if($key==='skills'):inputs('stackLabel'); ?><p>Chọn biểu tượng hoặc nhập chữ viết tắt. Bỏ chọn màu riêng để dùng màu tự động. Xóa hết để ẩn mục này.</p>
             <?php else: ?><p>Dùng HTTPS, mailto: hoặc tel: cho từng nút. Chỉnh liên kết trên thanh điều hướng trong <a href="#home">Trang chủ</a>.</p><?php endif ?>
             <div class="entries"></div>
             <button type="button" class="pill dark append">+ Thêm <?= $label ?></button>
@@ -190,7 +198,7 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
                         <label>Đường dẫn<input data-prop="url" type="url" maxlength="1200" required placeholder="https://…"></label>
                         <label class="switch"><input type="checkbox" data-prop="visible"> Hiển thị công khai</label>
                     <?php else: ?>
-                        <label>Chữ thay cho icon<input data-prop="letters" maxlength="6" placeholder="VD · JS"></label>
+                        <label>Chữ thay cho biểu tượng<input data-prop="letters" maxlength="6" placeholder="VD · JS"></label>
                         <div class="tint"><label class="switch"><input type="checkbox"> Màu riêng</label><input aria-label="Màu nền" type="color" value="#1659ee" data-prop="color"></div>
                     <?php endif ?>
                 </div>
@@ -202,15 +210,15 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
         <details><summary>Thông báo khi gửi</summary><?php inputs('sending sent failed incomplete') ?></details>
         <div class="box"><?php images('call');inputs('callAlt') ?></div></section>
         <?php pageHead('icons') ?>
-        <div class="box"><h3>Icon của bạn</h3><p>Tải ảnh vuông nền trong suốt. Sau đó bấm “Chọn icon” trong <a href="#skills">Công nghệ</a>, <a href="#links">Mạng xã hội</a>, <a href="#projects">Dự án</a> hoặc ở bên dưới.</p>
-            <div class="uploads"></div><button type="button" class="pill dark" id="add-icon">+ Tải icon lên</button>
+        <div class="box"><h3>Biểu tượng của bạn</h3><p>Tải ảnh vuông nền trong suốt. Sau đó bấm “Chọn biểu tượng” trong <a href="#skills">Công nghệ</a>, <a href="#links">Mạng xã hội</a>, <a href="#projects">Dự án</a> hoặc ở bên dưới.</p>
+            <div class="uploads"></div><button type="button" class="pill dark" id="add-icon">+ Tải biểu tượng lên</button>
         </div>
-        <div class="box"><h3>Biểu tượng trên website</h3><p>Bấm vào từng mục để chọn icon. Mũi tên dùng chung sẽ đổi ở mọi vị trí dùng mũi tên đó.</p>
+        <div class="box"><h3>Biểu tượng trên trang</h3><p>Bấm vào từng mục để chọn icon. Mũi tên dùng chung sẽ đổi ở mọi vị trí dùng mũi tên đó.</p>
             <div class="slot-grid"><?php foreach(SLOTS as $key=>[$label])pickIcon($key,$label) ?></div>
         </div></section>
         <?php pageHead('v1') ?>
         <div class="box"><?php inputs('tagline schoolLabel school major back caption copyright portraitAlt coffeeAlt') ?></div>
-        <div class="box"><h3>Ảnh gốc dùng chung</h3><p>Ảnh chân dung cũng là avatar Về mình mặc định. Ảnh vuông được dùng cho thẻ DEV, bìa nhạc và khi chia sẻ nếu chưa chọn ảnh riêng.</p><?php images('portrait coffee') ?></div></section>
+        <div class="box"><h3>Ảnh gốc dùng chung</h3><p>Ảnh chân dung cũng là ảnh đại diện trong phần Về mình mặc định. Ảnh vuông được dùng cho thẻ DEV, bìa nhạc và khi chia sẻ nếu chưa chọn ảnh riêng.</p><?php images('portrait coffee') ?></div></section>
         <?php pageHead('legal') ?>
         <div class="box"><?php inputs('privacy privacyText privacyForm terms termsText') ?></div></section>
     </form>
@@ -224,8 +232,8 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
 </div>
 <dialog id="icon-dialog" aria-labelledby="picker-title" data-src="<?= asset('/assets/library.svg') ?>" data-set="<?= ICON_SET ?>">
     <div class="row"><h3 id="picker-title">Chọn biểu tượng</h3><button type="button" aria-label="Đóng" class="dismiss"><?= glyph('x') ?></button></div>
-    <input type="search" placeholder="Tìm icon · Facebook, React, email…" aria-label="Tìm icon" autofocus>
-    <div class="picker-tools"><button type="button" class="light" id="default-icon">Mặc định</button><button type="button" class="light" id="pick-upload">+ Tải icon lên</button></div>
+    <input type="search" placeholder="Tìm biểu tượng · Facebook, React, email…" aria-label="Tìm biểu tượng" autofocus>
+    <div class="picker-tools"><button type="button" class="light" id="default-icon">Mặc định</button><button type="button" class="light" id="pick-upload">+ Tải biểu tượng lên</button></div>
     <div class="icon-filters" role="group" aria-label="Nhóm biểu tượng">
         <?php foreach(['all'=>'Tất cả','social'=>'Mạng xã hội','tech'=>'Công nghệ','ui'=>'Giao diện','mine'=>'Đã tải lên'] as $id=>$label): ?>
             <button type="button" data-category="<?= $id ?>"><?= $label ?></button>

@@ -16,11 +16,11 @@ function field(string $key,int $max): string {
         answer(422,$data['incomplete']);
     return trim($s);
 }
-if($_SERVER['REQUEST_METHOD']!=='POST') {header('Allow: POST');answer(405,'Chỉ nhận yêu cầu gửi tin.');}
+if($_SERVER['REQUEST_METHOD']!=='POST') {header('Allow: POST');answer(405,'Please submit a message using the contact form.');}
 // A custom request header requires a same-origin fetch. This endpoint has no CORS permissions.
 if(($_SERVER['HTTP_X_PORTFOLIO']??'')!=='contact' || ($_SERVER['HTTP_SEC_FETCH_SITE']??'same-origin')!=='same-origin' || !empty($_POST['company_url']))
-    answer(403,'Yêu cầu không hợp lệ. Hãy tải lại trang.');
-if((int)($_SERVER['CONTENT_LENGTH']??0)>24000)answer(413,'Tin nhắn quá dài.');
+    answer(403,'Please reload the page and try again.');
+if((int)($_SERVER['CONTENT_LENGTH']??0)>24000)answer(413,'Your message is too long.');
 $name=field('name',90);
 $reply=field('email',200);
 $body=field('message',3000);
@@ -37,7 +37,7 @@ if(!is_file($salt) && !file_put_contents($salt,random_bytes(32)))answer(503,$fai
 $ip=hash_hmac('sha256',$_SERVER['REMOTE_ADDR'],file_get_contents($salt));
 $recent=array_filter($inbox,fn($m)=>$m['time']>$now-900);
 if(count($recent)>=60 || count(array_filter($recent,fn($m)=>$m['sender']===$ip))>=4)
-    answer(429,'Bạn đã gửi nhiều tin. Vui lòng thử lại sau 15 phút.');
+    answer(429,'Too many messages. Please try again in 15 minutes.');
 $id=bin2hex(random_bytes(12));
 $inbox[$id]=['name'=>$name,'email'=>$reply,'message'=>$body,'sender'=>$ip,'time'=>$now,'mail'=>false];
 function persistInbox(array $messages): void {

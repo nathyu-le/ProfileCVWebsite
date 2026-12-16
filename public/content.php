@@ -1,85 +1,85 @@
 <?php
 declare(strict_types=1);
 const STATE = __DIR__.'/../.nhatbean';
-const THEMES=['v1'=>'V1 · Chân dung','v2'=>'V2 · Blue Studio'];
+const THEMES=['v1'=>'V1 · Chân dung','v2'=>'V2 · Phòng làm việc xanh'];
 const GROUPS = [
     'Giao diện V2' => [
         'pass'=>['Tiêu đề thẻ','Developer Pass',32],
         'edition'=>['Năm trên thẻ','2026',8],
-        'preview'=>['Nhãn bản minh họa','Minh họa',30],
-        'prev'=>['Nút lùi','Trước',18],
-        'next'=>['Nút tiến','Tiếp theo',18],
-        'heroAlt'=>['Mô tả cảnh mở đầu','Nhân vật minh họa cầm laptop và điện thoại trong studio xanh dương',180],
+        'preview'=>['Nhãn bản minh họa','Preview',30],
+        'prev'=>['Nút lùi','Previous',18],
+        'next'=>['Nút tiến','Next',18],
+        'heroAlt'=>['Mô tả cảnh mở đầu','Illustration of a developer holding a laptop and a phone in a blue studio',180],
     ],
     'Trang chủ' => [
         'name'=>['Tên hiển thị','Nhat Bean',24],
         'role'=>['Chữ viết tay','Web Developer',32],
-        'hello'=>['Lời chào','Mình là Nhật Huy.',64],
-        'intro'=>['Giới thiệu ngắn','Lập trình viên tại Đà Nẵng. Mình xây dựng website và ứng dụng di động.',200],
-        'action'=>['Nút dự án','Xem dự án',30],
-        'place'=>['Địa điểm','Đà Nẵng, VN',50],
+        'hello'=>['Lời chào','Hi, I’m Nhat Huy.',64],
+        'intro'=>['Giới thiệu ngắn','I’m a developer based in Da Nang, Vietnam. I build websites and mobile apps.',200],
+        'action'=>['Nút dự án','View projects',30],
+        'place'=>['Địa điểm','Da Nang, Vietnam',50],
         'timezone'=>['Múi giờ','Asia/Ho_Chi_Minh',50],
         'caption'=>['Chú thích ảnh nhỏ','Me at 2 AM',30],
-        'portraitAlt'=>['Mô tả ảnh chính','Nhật Huy quay lưng trong chiếc áo đen có hoa văn',160],
-        'coffeeAlt'=>['Mô tả ảnh nhỏ','Coder ngồi trước máy tính giữa những cốc cà phê',160],
+        'portraitAlt'=>['Mô tả ảnh chính','Nhat Huy facing away from the camera in a patterned black shirt',160],
+        'coffeeAlt'=>['Mô tả ảnh nhỏ','A developer at a computer surrounded by coffee mugs',160],
     ],
     'Điều hướng' => [
-        'home'=>['Trang đầu','Trang chủ',24],
-        'work'=>['Dự án','Dự án',24],
-        'about'=>['Giới thiệu','Về mình',24],
-        'contact'=>['Liên hệ','Liên hệ',24],
+        'home'=>['Trang đầu','Home',24],
+        'work'=>['Dự án','Projects',24],
+        'about'=>['Giới thiệu','About',24],
+        'contact'=>['Liên hệ','Contact',24],
     ],
     'Nhãn dự án' => [
-        'featured'=>['Tiêu đề','Dự án chọn lọc',60],
-        'source'=>['Nút mã nguồn','Xem mã nguồn',40],
-        'demo'=>['Nút demo','Xem demo',40],
+        'featured'=>['Tiêu đề','Selected projects',60],
+        'source'=>['Nút mã nguồn','View source',40],
+        'demo'=>['Nút xem bản chạy thử','View demo',40],
     ],
     'Về mình' => [
-        'journeyLabel'=>['Tiêu đề kinh nghiệm','Kinh nghiệm',48],
-        'processLabel'=>['Tiêu đề quy trình','Cách mình làm việc',48],
-        'shelfLabel'=>['Tiêu đề tài liệu','Góc đọc',48],
-        'tracksLabel'=>['Tiêu đề trình phát nhạc','Nhạc khi code',48],
-        'cityLabel'=>['Tiêu đề địa điểm','Nơi mình sống',48],
-        'tagline'=>['Câu chuyện','Mình thích viết code từ lớp 8. Giờ mình dùng nó để giải quyết những việc nhỏ mỗi ngày.',240],
-        'bio'=>['Giới thiệu','Mình là Nhật Huy, còn gọi là Nhat Bean. Mình học Kỹ thuật phần mềm tại VNUK, Đà Nẵng. Khi làm một ứng dụng, mình thích bắt đầu từ một câu hỏi rất cụ thể. Ví dụ, khách đang ngồi ở bàn có thể gọi món bằng mấy lần chạm?',600],
-        'stackLabel'=>['Nhãn công nghệ','Công nghệ mình dùng',60],
+        'journeyLabel'=>['Tiêu đề kinh nghiệm','Experience',48],
+        'processLabel'=>['Tiêu đề quy trình','How I work',48],
+        'shelfLabel'=>['Tiêu đề tài liệu','Reading list',48],
+        'tracksLabel'=>['Tiêu đề trình phát nhạc','Coding playlist',48],
+        'cityLabel'=>['Tiêu đề địa điểm','Where I live',48],
+        'tagline'=>['Câu chuyện','I started coding in eighth grade. These days, I use it to solve small, everyday problems.',240],
+        'bio'=>['Giới thiệu','I’m Nhat Huy, also known as Nhat Bean. I study software engineering at VNUK in Da Nang. When I build an app, I start with a specific question. How many taps should it take to order food from your table?',600],
+        'stackLabel'=>['Nhãn công nghệ','My tech stack',60],
         'stack'=>['Danh sách, cách nhau bằng dấu phẩy','JavaScript, TypeScript, PHP, React Native, MySQL, Git',200],
-        'schoolLabel'=>['Nhãn học vấn','Học vấn',40],
+        'schoolLabel'=>['Nhãn học vấn','Education',40],
         'school'=>['Trường','VNUK',100],
-        'major'=>['Ngành','Kỹ thuật phần mềm',100],
+        'major'=>['Ngành','Software Engineering',100],
     ],
     'Liên hệ' => [
-        'sendLabel'=>['Nút gửi','Gửi tin nhắn',40],
-        'writeLabel'=>['Tiêu đề biểu mẫu','Gửi mình một lời nhắn',68],
-        'emailHint'=>['Gợi ý tin nhắn','Kể mình nghe về dự án của bạn…',110],
-        'invite'=>['Lời mời','Cùng làm dự án nhé?',100],
+        'sendLabel'=>['Nút gửi','Send message',40],
+        'writeLabel'=>['Tiêu đề biểu mẫu','Send me a message',68],
+        'emailHint'=>['Gợi ý tin nhắn','Tell me about your project…',110],
+        'invite'=>['Lời mời','Let’s work together.',100],
         'email'=>['Email hiển thị và nhận tin nhắn','m4rt1nsaken@gmail.com',200],
         'github'=>['GitHub','https://github.com/nathyu-le',250],
         'instagram'=>['Instagram','https://instagram.com/m4rt1n',250],
-        'back'=>['Nút lên đầu trang','Lên đầu trang',32],
-        'privacy'=>['Quyền riêng tư','Quyền riêng tư',40],
-        'privacyText'=>['Nội dung quyền riêng tư','Trang công khai không sử dụng cookie phân tích. Máy chủ có thể ghi nhật ký truy cập. Trang quản trị dùng cookie phiên để bảo vệ đăng nhập. Khi bạn mở liên kết ngoài, chính sách của trang đích sẽ áp dụng.',900],
-        'terms'=>['Điều khoản','Điều khoản',40],
-        'termsText'=>['Nội dung điều khoản','Ảnh dự án là hình minh họa. Xem giấy phép trong từng kho mã nguồn trước khi sử dụng lại. Vui lòng liên hệ với mình nếu bạn muốn dùng hình ảnh hoặc nội dung trên website này.',900],
+        'back'=>['Nút lên đầu trang','Back to top',32],
+        'privacy'=>['Quyền riêng tư','Privacy',40],
+        'privacyText'=>['Nội dung quyền riêng tư','This site uses no analytics cookies. The server may log visits. The admin area uses a session cookie to keep you signed in. When you follow an external link, the other site’s privacy policy applies.',900],
+        'terms'=>['Điều khoản','Terms of use',40],
+        'termsText'=>['Nội dung điều khoản','Project images are illustrations. Check the license in each repository before reusing the code. Please contact me before using images or other content from this website.',900],
     ],
 ];
-const IMAGES = ['cloudcoder'=>'V2 · Minh họa Về mình (3 × 2)','danang'=>'V2 · Ảnh địa điểm (2 × 1)','bean'=>'V2 · Chibi tách nền (3 × 2)','desk'=>'V2 · Góc làm việc (3 × 2)','portrait'=>'Ảnh chân dung (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Avatar vuông và ảnh trên thẻ V2','call'=>'V2 · Chibi liên hệ (2 × 3)'];
+const IMAGES = ['cloudcoder'=>'V2 · Minh họa Về mình (3 × 2)','danang'=>'V2 · Ảnh địa điểm (2 × 1)','bean'=>'V2 · Chibi tách nền (3 × 2)','desk'=>'V2 · Góc làm việc (3 × 2)','portrait'=>'Ảnh chân dung (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Ảnh đại diện vuông và ảnh trên thẻ V2','call'=>'V2 · Chibi liên hệ (2 × 3)'];
 // Defaults and old flat field names are used only until the first list save.
 const LEGACY = [
-        'cta1'=>['Dự án 01 · Chức năng','Quét mã, gọi món tại bàn.',90],
-        'cta2'=>['Dự án 02 · Chức năng','Đặt xe cho chuyến đi của bạn.',90],
-        'cta3'=>['Dự án 03 · Chức năng','Thực đơn hôm nay.',90],
+        'cta1'=>['Dự án 01 · Chức năng','Scan the code. Order at your table.',90],
+        'cta2'=>['Dự án 02 · Chức năng','Book your ride.',90],
+        'cta3'=>['Dự án 03 · Chức năng','Today’s menu.',90],
         'p1'=>['Tên dự án 01','Menu QR',60],
         'tech1'=>['Công nghệ 01','PHP · AI',90],
-        'desc1'=>['Mô tả 01','Khách quét mã tại bàn để xem thực đơn, hỏi chatbot về món ăn và gửi đơn thẳng đến nhà hàng.',400],
+        'desc1'=>['Mô tả 01','Guests scan a QR code at their table to browse the menu, ask a chatbot about dishes and send their order straight to the restaurant.',400],
         'url1'=>['Liên kết 01','https://github.com/nathyu-le/MenuQRWebstie',250],
         'p2'=>['Tên dự án 02','Driver Transfer',60],
         'tech2'=>['Công nghệ 02','PHP · MySQL · REST API',90],
-        'desc2'=>['Mô tả 02','Website đặt xe với tính năng tính cước và ước tính giờ đón. Đội điều hành có thể xác minh tài xế, phân chuyến và theo dõi thanh toán.',400],
+        'desc2'=>['Mô tả 02','A booking site that estimates fares and pickup times. Dispatchers can verify drivers, assign rides and track payments.',400],
         'url2'=>['Liên kết 02','https://github.com/nathyu-le/Driver-TP',250],
         'p3'=>['Tên dự án 03','Bếp Nhà',60],
         'tech3'=>['Công nghệ 03','PHP · MariaDB · DevOps',90],
-        'desc3'=>['Mô tả 03','Đồ án DevOps trong bốn tuần. Mình xây dựng website để quán ăn quản lý thực đơn và thử nghiệm quy trình triển khai qua từng phiên bản.',400],
+        'desc3'=>['Mô tả 03','For a four-week DevOps project, I built a restaurant menu manager and tested the deployment process with each release.',400],
         'url3'=>['Liên kết 03','https://github.com/nathyu-le/DevopQLYFood',250],
 ];
 function projectsFrom(array $state): array {
@@ -104,8 +104,10 @@ function currentData(): array {
     $file=STATE.'/content.json';
     return is_file($file) ? json_decode(file_get_contents($file),true,32,JSON_THROW_ON_ERROR) : [];
 }
-$data=currentData();
+require __DIR__.'/legacy-copy.php';
+$data=upgradePublicCopy(currentData());
 require __DIR__.'/about-data.php';
+$profile=aboutFrom($data);
 $projects=projectsFrom($data);
 $total=count($projects);
 $publishedTheme=isset(THEMES[$data['theme']??'']) ? $data['theme'] : 'v2';

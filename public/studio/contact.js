@@ -2,6 +2,11 @@
 const compose=document.querySelector('.compose');
 const sendButton=compose.querySelector('.send');
 const feedback=compose.querySelector('[role=status]');
+compose.addEventListener('invalid',event=>{
+    const field=event.target;
+    field.setCustomValidity(field.validity.typeMismatch?'Please enter a valid email address.':compose.dataset.incomplete);
+    setTimeout(()=>field.setCustomValidity(''));
+},true);
 compose.addEventListener('submit',async e=>{
     e.preventDefault();
     if(sendButton.disabled)return;

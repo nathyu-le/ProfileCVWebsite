@@ -22,7 +22,7 @@ $trackData=array_map(fn($track)=>['title'=>$track['title'],'detail'=>$track['det
     <div class="sky-page">
         <div class="about-bar">
             <button class="close-profile" autofocus><?= icon('arrow-left') ?> <?= t('aboutBack') ?></button>
-            <button class="stop-motion" aria-label="Tạm dừng chuyển động" title="Tạm dừng chuyển động"><?= symbol('pause').symbol('play') ?></button>
+            <button class="stop-motion" aria-label="Pause animations" title="Pause animations"><?= symbol('pause').symbol('play') ?></button>
             <button class="see-projects" data-enter><?= t($total?'action':'contact').icon('arrow-up-right') ?></button>
         </div>
         <section class="sky-intro">
@@ -44,8 +44,8 @@ $trackData=array_map(fn($track)=>['title'=>$track['title'],'detail'=>$track['det
             <section class="panel career">
                 <div class="panel-top"><?= sectionTitle('journey') ?>
                     <?php if(count($profile['journey'])>1): ?>
-                    <button class="earlier" aria-label="Mốc trước"><?= icon('arrow-up') ?></button>
-                    <button class="later" aria-label="Mốc sau"><?= icon('arrow-down') ?></button>
+                    <button class="earlier" aria-label="Previous milestone"><?= icon('arrow-up') ?></button>
+                    <button class="later" aria-label="Next milestone"><?= icon('arrow-down') ?></button>
                     <?php endif ?>
                 </div>
                 <div class="history">
@@ -61,7 +61,7 @@ $trackData=array_map(fn($track)=>['title'=>$track['title'],'detail'=>$track['det
             <section class="panel radio" data-auto="<?= (int)$profile['autoplay'] ?>" data-songs="<?= esc(json_encode($trackData,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)) ?>">
                 <div class="panel-top"><?= sectionTitle('tracks') ?>
                     <div class="levels" aria-hidden="true"><?php for($j=0;$j<9;$j++): ?><i style="--i:<?= $j ?>"></i><?php endfor ?></div>
-                    <button class="silence" aria-label="Tắt tiếng"><span><?= icon('speaker-high') ?></span><span hidden><?= icon('speaker-slash') ?></span></button>
+                    <button class="silence" aria-label="Mute"><span><?= icon('speaker-high') ?></span><span hidden><?= icon('speaker-slash') ?></span></button>
                 </div>
                 <audio preload="none"></audio>
                 <div class="record-deck">
@@ -76,13 +76,13 @@ $trackData=array_map(fn($track)=>['title'=>$track['title'],'detail'=>$track['det
                 </div>
                 <div class="yt-slot" hidden></div>
                 <div class="scrub">
-                    <span>0:00</span><input aria-label="Vị trí phát" type="range" min="0" max="100" step=".1" value="0"><span>0:00</span>
+                    <span>0:00</span><input aria-label="Playback position" type="range" min="0" max="100" step=".1" value="0"><span>0:00</span>
                 </div>
                 <div class="transport">
-                    <button class="previous-song" aria-label="Bài trước" <?= count($trackData)===1?'hidden':'' ?>><?= symbol('back') ?></button>
-                    <button class="play-song" aria-label="Phát nhạc"><?= symbol('play').symbol('pause') ?></button>
+                    <button class="previous-song" aria-label="Previous track" <?= count($trackData)===1?'hidden':'' ?>><?= symbol('back') ?></button>
+                    <button class="play-song" aria-label="Play music"><?= symbol('play').symbol('pause') ?></button>
                     <a class="watch" href="https://www.youtube.com/" rel="noopener" target="_blank" hidden><span></span><?= icon('arrow-up-right') ?></a>
-                    <button class="next-song" aria-label="Bài sau" <?= count($trackData)===1?'hidden':'' ?>><?= symbol('skip') ?></button>
+                    <button class="next-song" aria-label="Next track" <?= count($trackData)===1?'hidden':'' ?>><?= symbol('skip') ?></button>
                 </div>
             </section>
             <?php endif ?>
@@ -126,7 +126,7 @@ $trackData=array_map(fn($track)=>['title'=>$track['title'],'detail'=>$track['det
             <?php if($profile['shelf'] && $custom['showBooks']): ?>
             <section class="panel bookshelf">
                 <div class="panel-top"><?= sectionTitle('shelf') ?>
-                    <?php if(count($profile['shelf'])>1): ?><button class="next-book" aria-label="Tài liệu tiếp theo"><?= icon('arrow-right') ?></button><?php endif ?>
+                    <?php if(count($profile['shelf'])>1): ?><button class="next-book" aria-label="Next reading suggestion"><?= icon('arrow-right') ?></button><?php endif ?>
                 </div>
                 <div class="book-stack">
                 <?php foreach($profile['shelf'] as $i=>$item): ?>

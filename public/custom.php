@@ -2,8 +2,8 @@
 if(!defined('STATE'))exit;
 require __DIR__.'/icon-set.php';
 const EXTRA=[
-    'missingPage'=>['Thông báo trang 404','Trang này không tồn tại.',110],
-    'siteTitle'=>['Tiêu đề tab và khi chia sẻ', '',100],
+    'missingPage'=>['Thông báo trang 404','Page not found.',110],
+    'siteTitle'=>['Tiêu đề trang khi mở và chia sẻ', '',100],
     'navText'=>['Tên nút liên kết','GitHub',22],
     'navUrl'=>['Đường dẫn nút trên cùng','https://github.com/nathyu-le',500],
     'heroName'=>['Tên lớn sau lưng nhân vật','',28],
@@ -11,38 +11,38 @@ const EXTRA=[
     'badgeRole'=>['Vai trò trên thẻ','',32],
     'badgeCity'=>['Địa điểm trên thẻ','',38],
     'strapText'=>['Chữ lặp trên dây','✳ NB',14],
-    'sticker'=>['Ký hiệu trên laptop và thẻ','</>',6],
-    'aboutBack'=>['Nút quay lại','Quay lại',26],
+    'sticker'=>['Ký hiệu trên máy tính và thẻ','</>',6],
+    'aboutBack'=>['Nút quay lại','Back',26],
     'aboutName'=>['Tên cạnh ảnh đại diện','',32],
     'aboutRole'=>['Vai trò cạnh ảnh','',40],
     'mapLink'=>['Liên kết bản đồ','',700],
-    'tabCode'=>['Tên tab thông tin kỹ thuật','project.json',32],
-    'personLabel'=>['Nhãn tên khách','Họ và tên',40],
-    'personHint'=>['Gợi ý nhập tên','Tên của bạn',90],
+    'tabCode'=>['Nhãn thông tin kỹ thuật','project.json',32],
+    'personLabel'=>['Nhãn tên khách','Name',40],
+    'personHint'=>['Gợi ý nhập tên','Your name',90],
     'addressLabel'=>['Nhãn email','Email',40],
-    'addressHint'=>['Gợi ý nhập email','ban@email.com',90],
-    'bodyLabel'=>['Nhãn lời nhắn','Tin nhắn',45],
-    'sending'=>['Khi đang gửi','Đang gửi…',80],
-    'sent'=>['Gửi thành công','Mình đã nhận được tin nhắn. Cảm ơn bạn!',220],
-    'failed'=>['Gửi không thành công','Chưa xác nhận được tin nhắn. Bạn có thể gửi qua email bên dưới.',220],
-    'incomplete'=>['Thiếu thông tin','Bạn kiểm tra lại tên, email và nội dung nhé.',160],
-    'copyLabel'=>['Nút sao chép','Sao chép email',48],
-    'copied'=>['Đã sao chép','Đã sao chép email',60],
-    'callAlt'=>['Mô tả ảnh liên hệ','Cầm điện thoại, chỉ về phía biểu mẫu',160],
-    'privacyForm'=>['Thông báo lưu tin nhắn','Khi bạn gửi lời nhắn, trang lưu tên, địa chỉ email và nội dung trong hộp thư riêng, đồng thời gửi thông báo qua email. Hộp thư giữ tối đa 500 tin gần nhất. Trang dùng mã băm từ địa chỉ mạng để giới hạn thư rác.',750],
+    'addressHint'=>['Gợi ý nhập email','you@example.com',90],
+    'bodyLabel'=>['Nhãn lời nhắn','Message',45],
+    'sending'=>['Khi đang gửi','Sending…',80],
+    'sent'=>['Gửi thành công','Thanks! I’ve received your message.',220],
+    'failed'=>['Gửi không thành công','I couldn’t confirm delivery. Please use the email address below to reach me.',220],
+    'incomplete'=>['Thiếu thông tin','Please check your name, email address and message.',160],
+    'copyLabel'=>['Nút sao chép','Copy email address',48],
+    'copied'=>['Đã sao chép','Email address copied',60],
+    'callAlt'=>['Mô tả ảnh liên hệ','holding a phone and pointing to the contact form',160],
+    'privacyForm'=>['Thông báo lưu tin nhắn','When you send a message, this site stores your name, email address and message in a private inbox and sends me an email notification. The inbox keeps the 500 most recent messages. The site uses a hash of your IP address to limit spam.',750],
     'copyright'=>['Dòng bản quyền V1','',100],
-    'audioBlocked'=>['Khi trình duyệt chặn tự phát','Bấm phát để nghe nhạc.',100],
-    'audioError'=>['Khi bài nhạc bị lỗi','Không mở được bài nhạc này.',100],
+    'audioBlocked'=>['Khi trình duyệt chặn tự phát','Press play to listen.',100],
+    'audioError'=>['Khi bài nhạc bị lỗi','This track couldn’t be played.',100],
 ];
 const ART=[
-    'logo'=>['Logo chính','/assets/logo.svg'],
-    'favicon'=>['Icon tab trình duyệt','logo'],
+    'logo'=>['Biểu trưng chính','/assets/logo.svg'],
+    'favicon'=>['Biểu tượng thẻ trình duyệt','logo'],
     'shareImage'=>['Ảnh khi chia sẻ liên kết','coffee'],
     'passImage'=>['Ảnh trên thẻ DEV','coffee'],
     'album'=>['Bìa đĩa nhạc','coffee'],
     'avatar'=>['Ảnh nhỏ cạnh lời chào','portrait'],
     'clouds'=>['Mây ở trang đầu và liên hệ','/studio/cloud.webp'],
-    'laptop'=>['Khung laptop sau khi zoom','/studio/laptop.webp'],
+    'laptop'=>['Khung máy tính sau khi zoom','/studio/laptop.webp'],
 ];
 const STYLE_DEFAULTS=['skyTop'=>'#0a30ac','skyBlue'=>'#1b64ed','skyLight'=>'#80bdff','accent'=>'#ffe683','ink'=>'#0a2150','orange'=>'#ff5016','paper'=>'#f5f4ef'];
 const SLOTS=[
@@ -118,7 +118,7 @@ function contrastInk(string $color): string {
     [$r,$g,$b]=sscanf($color,'#%02x%02x%02x');
     return ($r*299+$g*587+$b*114)>150000?'#081737':'#ffffff';
 }
-const CLIPS=['flight'=>'Phóng từ trang chủ vào dự án','close'=>'Gập laptop sang liên hệ'];
+const CLIPS=['flight'=>'Phóng từ trang chủ vào dự án','close'=>'Gập máy tính sang liên hệ'];
 function clipUrl(string $key): string {
     global $data;
     return isset($data['clips'][$key])?'/music.php?file='.$data['clips'][$key]:asset('/studio/'.$key.'.mp4');

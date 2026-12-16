@@ -17,14 +17,14 @@ if($error && post('operation')==='save' && hash_equals($csrf,post('csrf')) && is
             <div class="fields">
                 <label>Tên dự án<input data-key="title" required maxlength="60"></label>
                 <label>Công nghệ<input data-key="tech" maxlength="90" placeholder="PHP · MySQL"></label>
-                <label>Chữ trên màn hình laptop<input data-key="cta" maxlength="90"></label>
-                <label>Nút hiển thị<select data-key="mode"><option value="demo">Xem demo</option><option value="source">Xem mã nguồn</option></select></label>
-                <label>Link demo<input data-key="demo" type="url" pattern="https://.+" maxlength="1000" placeholder="https://…"></label>
-                <label>Link mã nguồn<input data-key="source" type="url" pattern="https://.+" maxlength="1000" placeholder="https://github.com/…"></label>
-                <label>Kiểu hiển thị bìa<select data-key="plain"><option value="no">Ảnh có chữ và icon</option><option value="yes">Chỉ ảnh gốc</option></select></label>
-                <div>Icon cạnh tên trên laptop<?php pickIcon() ?></div>
+                <label>Chữ trên màn hình máy tính<input data-key="cta" maxlength="90"></label>
+                <label>Nút hiển thị<select data-key="mode"><option value="demo">Xem bản chạy thử</option><option value="source">Xem mã nguồn</option></select></label>
+                <label>Liên kết chạy thử<input data-key="demo" type="url" pattern="https://.+" maxlength="1000" placeholder="https://…"></label>
+                <label>Liên kết mã nguồn<input data-key="source" type="url" pattern="https://.+" maxlength="1000" placeholder="https://github.com/…"></label>
+                <label>Kiểu hiển thị bìa<select data-key="plain"><option value="no">Ảnh có chữ và biểu tượng</option><option value="yes">Chỉ ảnh gốc</option></select></label>
+                <div>Biểu tượng cạnh tên trên máy tính<?php pickIcon() ?></div>
                 <label>Mô tả<textarea data-key="description" rows="5" maxlength="400"></textarea></label>
-                <div class="previews"><div><label><img alt="">Bìa dự án<input type="file" accept="image/png,image/jpeg,image/webp"></label>
+                <div class="previews"><div><label><img alt="">Bìa dự án<?php filePicker('image/png,image/jpeg,image/webp') ?></label>
                 <label><input type="checkbox" value="1"> Khôi phục bìa mặc định</label></div></div>
             </div>
         </details>

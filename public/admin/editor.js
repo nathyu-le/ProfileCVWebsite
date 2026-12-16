@@ -1,4 +1,15 @@
 'use strict';
+// The browser's own validation messages follow its UI language.
+document.addEventListener('invalid',event=>{
+    const field=event.target, validity=field.validity;
+    if(validity.customError)return;
+    const message=validity.valueMissing?'Vui lòng điền mục này.':
+        validity.tooShort?'Vui lòng nhập ít nhất '+field.minLength+' ký tự.':
+        field.type==='email'?'Vui lòng nhập địa chỉ email hợp lệ.':
+        field.type==='url'?'Vui lòng nhập liên kết hợp lệ.':'Vui lòng kiểm tra lại giá trị này.';
+    field.setCustomValidity(message);
+    setTimeout(()=>{if(field.validationMessage===message)field.setCustomValidity('');});
+},true);
 const form = document.querySelector('#content');
 if (form) {
     const list=document.querySelector('#project-list'), data=document.querySelector('#list-data');
@@ -26,7 +37,7 @@ if (form) {
         function sync(){
             row.querySelector('.project-name').textContent=field('title').value.trim()||'Dự án mới';
             const demo=field('mode').value==='demo';
-            row.querySelector('.kind').textContent=demo?'Demo':'Mã nguồn';
+            row.querySelector('.kind').textContent=demo?'Bản chạy thử':'Mã nguồn';
             field('demo').required=demo;
             field('source').required=!demo;
         }
@@ -81,7 +92,10 @@ if (form) {
     window.addEventListener('beforeunload', e=>{if(dirty){e.preventDefault();e.returnValue='';}});
     form.addEventListener('change',e=>{
         const input=e.target;
-        if(input.type!=='file'||input.closest('[data-section=tracks],.uploads'))return;
+        if(input.type!=='file'||input.closest('.uploads'))return;
+        const display=input.closest('.choose-file')?.querySelector('span');
+        if(display)display.textContent=input.files[0]?.name||'Chưa chọn tệp';
+        if(input.closest('[data-section=tracks]'))return;
         if(input.closest('.film-card')){
             const video=input.closest('.film-card').querySelector('video');
             const file=input.files[0];
@@ -91,7 +105,7 @@ if (form) {
             input.setCustomValidity(file && file.size>25165824?'Chọn MP4 tối đa 24 MB.':'');
             return;
         }
-        const image=input.parentElement.querySelector('img');
+        const image=input.closest('label').querySelector('img');
         image.dataset.original??=image.src;
         const file=input.files[0];
         if(image.src.startsWith('blob:')) URL.revokeObjectURL(image.src);

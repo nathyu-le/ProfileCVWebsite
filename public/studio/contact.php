@@ -39,7 +39,7 @@
 </section>
 <?php foreach(['privacy','terms'] as $key): ?>
 <dialog id="<?= $key ?>" aria-label="<?= t($key) ?>">
-    <form method="dialog"><button aria-label="Đóng"><?= icon('x') ?></button></form>
+    <form method="dialog"><button aria-label="Close"><?= icon('x') ?></button></form>
     <h2><?= t($key) ?></h2><p><?= t($key.'Text') ?></p>
     <?php if($key==='privacy'): ?><p><?= t('privacyForm') ?></p><?php endif ?>
 </dialog>

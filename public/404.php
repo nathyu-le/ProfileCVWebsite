@@ -3,7 +3,7 @@ require __DIR__.'/content.php';
 http_response_code(404);
 ?>
 <!doctype html>
-<html lang="vi" style="<?= themeVars() ?>"><head>
+<html lang="en" style="<?= themeVars() ?>"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>404 · <?= t('name') ?></title>
 <link rel="icon" href="<?= artwork('favicon') ?>">

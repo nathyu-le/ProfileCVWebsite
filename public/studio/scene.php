@@ -2,7 +2,7 @@
 if (!defined('STATE')) {http_response_code(404);exit;}
 ?>
 <!doctype html>
-<html lang="vi" style="<?= themeVars() ?>">
+<html lang="en" style="<?= themeVars() ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -26,7 +26,7 @@ if (!defined('STATE')) {http_response_code(404);exit;}
     <script defer src="<?= asset('/studio/about.js') ?>"></script>
 </head>
 <body data-chime="<?= (int)$custom['sound'] ?>" style="--cloud-art:url('<?= artwork('clouds') ?>');--cloud-alpha:<?= $custom['showClouds']?'.55':'0' ?>">
-<nav aria-label="Điều hướng">
+<nav aria-label="Main navigation">
     <button class="logo <?= isset($data['images']['logo'])?'custom-logo':'' ?>" data-back aria-label="<?= t('home') ?>"><img src="<?= artwork('logo') ?>" alt=""></button>
     <button class="tag about" data-open="profile"><?= t('about') ?></button>
     <button class="tag projects" data-enter <?= !$total?'hidden':'' ?>><?= t('work') ?> <sup><?= projectNumber($total) ?></sup></button>
@@ -94,7 +94,7 @@ if (!defined('STATE')) {http_response_code(404);exit;}
                 <span class="dots"></span>
                 <button data-tab="preview" aria-pressed="true"><?= t('preview') ?></button>
                 <button data-tab="code" aria-pressed="false"><?= icon('tab').t('tabCode') ?></button>
-                <button class="pause" aria-label="Tạm dừng chuyển động" aria-pressed="false"></button>
+                <button class="pause" aria-label="Pause animations" aria-pressed="false"></button>
             </div>
             <?php foreach($projects as $pos=>$project): $i=$pos+1; $mode=$project['mode']; ?>
             <article class="slide s<?= ($pos%3)+1 ?>" <?= $i===1?'':'hidden' ?>>

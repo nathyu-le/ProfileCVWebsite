@@ -29,7 +29,7 @@ function readAbout(array $old,array &$musicUploads): array {
                 $item+=['id'=>$id,'type'=>$type,'url'=>''];
                 if($type==='youtube'){
                     $url=is_string($input['url']??null)?trim($input['url']):'';
-                    if(strlen($url)>1024 || !youtubeVideo($url))message("$where cần link video YouTube hợp lệ.");
+                    if(strlen($url)>1024 || !youtubeVideo($url))message("$where cần liên kết video YouTube hợp lệ.");
                     $item['url']=$url;
                 }
                 if($type==='mp3'){

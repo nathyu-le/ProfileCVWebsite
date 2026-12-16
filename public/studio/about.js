@@ -7,7 +7,7 @@
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const seconds=Number(view.dataset.delay);
     const clock=one('time');
-    const local=new Intl.DateTimeFormat('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:clock.dataset.zone});
+    const local=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:clock.dataset.zone});
     const phases=many('.phase'), markers=many('.phase-nav button'), books=many('.reading');
     const historyList=one('.history ol');
     const skills=one('.skill-line');
@@ -36,7 +36,7 @@
         }
         function updatePlay(){
             box.classList.toggle('playing',!audio.paused);
-            button.setAttribute('aria-label',audio.paused?'Phát nhạc':'Tạm dừng nhạc');
+            button.setAttribute('aria-label',audio.paused?'Play music':'Pause music');
         }
         function play(){
             status.textContent='';
@@ -78,7 +78,7 @@
         button.onclick=()=>audio.paused?play():audio.pause();
         mute.onclick=()=>{
             audio.muted=!audio.muted;
-            mute.setAttribute('aria-label',audio.muted?'Mở tiếng':'Tắt tiếng');
+            mute.setAttribute('aria-label',audio.muted?'Unmute':'Mute');
             mute.firstElementChild.hidden=audio.muted;
             mute.lastElementChild.hidden=!audio.muted;
         };
@@ -174,7 +174,7 @@
     function setMotion(){
         resetMotion();
         view.classList.toggle('still',still);
-        const label=still?'Bật chuyển động':'Tạm dừng chuyển động';
+        const label=still?'Resume animations':'Pause animations';
         toggle.title=label;
         toggle.setAttribute('aria-label',label);
         copy.hidden=still;

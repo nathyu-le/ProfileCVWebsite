@@ -14,7 +14,7 @@ function socials(): void { ?>
 </div>
 <?php } ?>
 <!doctype html>
-<html lang="vi" style="<?= themeVars() ?>">
+<html lang="en" style="<?= themeVars() ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,10 +34,10 @@ function socials(): void { ?>
 <script defer src="<?= asset('/assets/site.js') ?>"></script>
 </head>
 <body>
-<a class="skip" href="#work">Đến dự án</a>
+<a class="skip" href="#work">Skip to projects</a>
 <header>
     <a href="#home" aria-label="<?= t('name') ?>"><img class="logo" src="<?= artwork('logo') ?>" alt=""></a>
-    <nav aria-label="Điều hướng">
+    <nav aria-label="Main navigation">
         <?php foreach(['home','work','about'] as $key): ?>
         <a href="#<?= $key ?>" <?= $key==='home'?'aria-current="location"':'' ?>><?= t($key) ?></a>
         <?php endforeach ?>
@@ -61,7 +61,7 @@ function socials(): void { ?>
         <a class="pill outline" href="<?= $total?'#work':'#contact' ?>"><?= t($total?'action':'contact') ?><?= icon('arrow-down') ?></a>
     </div>
     <div class="print-wrap">
-        <button class="print" data-modal="avatar" aria-label="Xem ảnh <?= t('caption') ?>">
+        <button class="print" data-modal="avatar" aria-label="View photo <?= t('caption') ?>">
             <img src="<?= photo('coffee') ?>" alt="<?= t('coffeeAlt') ?>">
             <span><?= t('caption') ?></span>
         </button>
@@ -79,15 +79,15 @@ function socials(): void { ?>
         <div class="row reveal">
             <h2 class="heading-2"><?= t('featured') ?></h2>
             <div class="controls" <?= $total<2?'hidden':'' ?>>
-                <button class="circle prev" aria-label="Dự án trước"><?= icon('prev') ?></button>
-                <button class="circle next" aria-label="Dự án tiếp theo"><?= icon('next') ?></button>
+                <button class="circle prev" aria-label="Previous project"><?= icon('prev') ?></button>
+                <button class="circle next" aria-label="Next project"><?= icon('next') ?></button>
             </div>
         </div>
         <div class="showcase" tabindex="0" role="region" aria-label="<?= t('work') ?>" aria-live="polite">
         <?php foreach($projects as $pos=>$project): $i=$pos+1; $mode=$project['mode']; ?>
             <article <?= $i!==1?'hidden':'' ?>>
                 <div class="screen">
-                    <img loading="lazy" src="<?= cover($project['id']) ?>" alt="Minh họa <?= esc($project['title']) ?>">
+                    <img loading="lazy" src="<?= cover($project['id']) ?>" alt="Preview of <?= esc($project['title']) ?>">
                     <div class="screen-title" <?= ($project['plain']??'')==='yes'?'hidden':'' ?>><?= esc($project['title']) ?></div>
                 </div>
                 <div class="project-info">
@@ -141,7 +141,7 @@ function socials(): void { ?>
 </footer>
 <?php foreach(['avatar','terms','privacy'] as $key): ?>
 <dialog id="<?= $key ?>" aria-label="<?= t($key==='avatar'?'caption':$key) ?>">
-    <form method="dialog"><button class="circle" aria-label="Đóng"><?= icon('x') ?></button></form>
+    <form method="dialog"><button class="circle" aria-label="Close"><?= icon('x') ?></button></form>
     <?php if($key==='avatar'): ?>
         <img src="<?= photo('coffee') ?>" alt="<?= t('coffeeAlt') ?>"><span><?= t('caption') ?></span>
     <?php else: ?>

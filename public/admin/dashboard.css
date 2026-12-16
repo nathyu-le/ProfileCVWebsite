@@ -153,3 +153,8 @@
 .icon-filters button{padding:7px 11px;border-radius:24px;border:var(--border);font-size:13px;font-weight:550}
 .icon-filters [aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
 @media(max-width:480px){.icon-filters button{font-size:12px;padding:5px 9px}.icon-options{max-height:42dvh}}
+.choose-file{display:flex;align-items:center;gap:9px;position:relative;margin-top:6px;border:var(--border);border-radius:10px;background:white;padding:6px;font-size:13px;color:var(--muted)}
+.choose-file b{flex:none;background:#edf3ff;color:#124ab8;padding:7px 9px;border-radius:6px;font-weight:600}
+.choose-file span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.admin-page .choose-file input[type=file]{position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;cursor:pointer;opacity:0}
+.choose-file:focus-within{outline:2px solid var(--blue);outline-offset:2px}

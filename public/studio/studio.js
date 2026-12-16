@@ -59,7 +59,7 @@ reduce.addEventListener('change', () => {
 });
 frame();
 const clock = $('time');
-const formatter = new Intl.DateTimeFormat('vi-VN',{timeZone:clock.dataset.zone,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const formatter = new Intl.DateTimeFormat('en-GB',{timeZone:clock.dataset.zone,hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function tick(){clock.textContent=formatter.format(new Date());}
 tick();
 setInterval(tick,1000);
@@ -371,7 +371,7 @@ $('.prev').onclick=()=>navigate(-1);
 $('.pause').onclick=()=>{
     paused=!paused;
     $('.pause').setAttribute('aria-pressed',String(paused));
-    $('.pause').setAttribute('aria-label',paused?'Tiếp tục chuyển động':'Tạm dừng chuyển động');
+    $('.pause').setAttribute('aria-label',paused?'Resume animations':'Pause animations');
     if(paused) demoTween?.pause();
     else if(demoTween?.paused()) demoTween.resume();
     else playDemo();

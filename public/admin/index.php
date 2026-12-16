@@ -33,7 +33,7 @@ function post(string $key): string {return is_string($_POST[$key]??null)?$_POST[
 function writePrivate(string $path,string $value): void {
     $file=tempnam(STATE,'nb');
     if (!$file || file_put_contents($file,$value)!==strlen($value) || !rename($file,$path)) {
-        message('Không ghi được tệp. Kiểm tra dung lượng và quyền thư mục trên hosting.');
+        message('Không ghi được tệp. Kiểm tra dung lượng và quyền thư mục trên máy chủ.');
     }
 }
 function savePassword(): void {
@@ -109,6 +109,7 @@ function saveContent(): void {
     $old=currentData();
     if (!hash_equals(revision($old),post('revision'))) message('Nội dung đã thay đổi ở cửa sổ khác. Tải lại trước khi lưu.');
     $result=validateText();
+    $result['copyVersion']=2;
     $result['theme']=post('theme');
     // Retain values from earlier layouts when publishing a new theme.
     $result+=$old;
@@ -137,7 +138,7 @@ function saveContent(): void {
         $uploads[$name]=$file['tmp_name'];
         $result['images'][$key]=$name;
     }
-    if(count($uploads)+count($musicUploads)!==(int)post('uploadCount')) message('Số tệp vượt giới hạn hosting. Hãy lưu theo từng nhóm nhỏ.');
+    if(count($uploads)+count($musicUploads)!==(int)post('uploadCount')) message('Số tệp vượt giới hạn máy chủ. Hãy lưu theo từng nhóm nhỏ.');
     if ($musicUploads && !is_dir(STATE.'/music') && !mkdir(STATE.'/music',0700)) message('Không tạo được thư mục nhạc.');
     foreach($musicUploads as $name=>$tmp) if(!move_uploaded_file($tmp,STATE.'/music/'.$name)) message('Không lưu được tệp âm thanh hoặc video.');
     if ($uploads && !is_dir(STATE.'/images') && !mkdir(STATE.'/images',0700)) message('Không tạo được thư mục ảnh.');
@@ -151,7 +152,7 @@ function saveContent(): void {
     foreach(array_diff($old['images']??[],$result['images']) as $name) {
         if(preg_match('/^[a-f0-9]{32}\.(jpeg|webp|png)$/D',$name)) @unlink(STATE.'/images/'.$name);
     }
-    redirectAdmin('Đã cập nhật portfolio.');
+    redirectAdmin('Đã cập nhật trang cá nhân.');
 }
 function revision(array $values): string {return hash('sha256',serialize($values));}
 $notice=$_SESSION['notice']??'';
@@ -168,10 +169,10 @@ $creating=!is_file(HASH_FILE);
 $logged=!$creating && ($_SESSION['last']??0)>time()-3600 && hash_equals(hash_file('sha256',HASH_FILE),$_SESSION['identity']??'');
 if($logged) $_SESSION['last']=time();
 $error='';
-if (!$ready || ($creating && !is_file(CODE_FILE))) $error='Chưa cấu hình mã kích hoạt trên hosting.';
+if (!$ready || ($creating && !is_file(CODE_FILE))) $error='Chưa cấu hình mã kích hoạt trên máy chủ.';
 elseif ($posted) {
     try {
-        if(!$_POST) message('Tổng dung lượng vượt giới hạn hosting. Hãy giảm dung lượng ảnh hoặc MP3 rồi tải từng tệp.');
+        if(!$_POST) message('Tổng dung lượng vượt giới hạn máy chủ. Hãy giảm dung lượng ảnh hoặc MP3 rồi tải từng tệp.');
         if(!hash_equals($csrf,post('csrf'))) message('Phiên đã thay đổi. Tải lại trang và thử lại.');
         if(post('operation')==='logout') {
             $_SESSION=[];
@@ -222,7 +223,7 @@ function passwordFields(): void { ?>
     <?php if(!$logged): ?>
     <div class="row">
         <a href="/" target="_blank" rel="noopener"><img class="logo" src="/assets/logo.svg" alt="Nhat Bean"></a>
-        <a href="/" target="_blank" rel="noopener">Xem website <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></a>
+        <a href="/" target="_blank" rel="noopener">Xem trang <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></a>
 
     </div>
     <h1><?= $creating?'Kích hoạt quản trị':'Đăng nhập' ?></h1>

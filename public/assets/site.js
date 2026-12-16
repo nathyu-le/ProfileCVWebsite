@@ -4,7 +4,7 @@ const all = selector => Array.from(document.querySelectorAll(selector));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const animate = () => !reduced.matches && !!window.gsap;
 const clock = $('time');
-const formatter = new Intl.DateTimeFormat('vi-VN', {
+const formatter = new Intl.DateTimeFormat('en-GB', {
     timeZone: clock.dataset.zone, hour:'2-digit', minute:'2-digit', second:'2-digit'
 });
 function tick() { clock.textContent = formatter.format(new Date()); }
@@ -77,7 +77,7 @@ $('#copy').onclick = async () => {
         await navigator.clipboard.writeText($('.mail a').textContent.trim());
         notice.textContent = $('#copy').dataset.copied;
     } catch {
-        notice.textContent = 'Hãy chọn địa chỉ email để sao chép.';
+        notice.textContent = 'Select the email address to copy it.';
     }
     clearTimeout(clearNotice);
     clearNotice = setTimeout(() => { notice.textContent = ''; },2600);
