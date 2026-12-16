@@ -25,10 +25,10 @@ function socials(): void { ?>
 <link rel="canonical" href="https://nhatbean.cv/">
 <link rel="icon" href="/assets/logo.svg">
 <link rel="preload" href="/assets/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="<?= asset('/assets/site.css') ?>">
 <script defer src="/assets/gsap.min.js"></script>
 <script defer src="/assets/ScrollTrigger.min.js"></script>
-<script defer src="/assets/site.js"></script>
+<script defer src="<?= asset('/assets/site.js') ?>"></script>
 </head>
 <body>
 <a class="skip" href="#work">Đến dự án</a>

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require dirname(__DIR__).'/content.php';
-header('Cache-Control: no-store, private');
+header('Cache-Control: no-store, private, no-transform');
 header('X-Robots-Tag: noindex, nofollow');
 umask(0077);
 $local = PHP_SAPI==='cli-server';
@@ -163,9 +163,9 @@ function passwordFields(): void { ?>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quản trị · <?= t('name') ?></title>
 <link rel="icon" href="/assets/logo.svg">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/admin/editor.css">
-<script src="/admin/editor.js" defer></script>
+<link rel="stylesheet" href="<?= asset('/assets/site.css') ?>">
+<link rel="stylesheet" href="<?= asset('/admin/editor.css') ?>">
+<script src="<?= asset('/admin/editor.js') ?>" defer></script>
 </head>
 <body>
 <main class="<?= $logged?'editor':'login' ?>">

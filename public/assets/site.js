@@ -87,7 +87,13 @@ function fitHero() {
     role.style.fontSize = '';
     role.style.whiteSpace = 'nowrap';
     if (role.scrollWidth > role.clientWidth) role.style.fontSize = (role.clientWidth / role.scrollWidth) + 'em';
-    $('.hero').classList.toggle('long', $('.intro').offsetHeight > $('.hero').offsetHeight*.35 && innerWidth>820);
+    const hero = $('.hero');
+    hero.classList.remove('long');
+    const intro = $('.intro').getBoundingClientRect();
+    if (innerWidth > 640 && intro.bottom + 16 > $('.base').getBoundingClientRect().top) {
+        hero.style.setProperty('--copy-height', Math.ceil((intro.height + 76) / .46) + 'px');
+        hero.classList.add('long');
+    }
 }
 document.fonts.ready.then(fitHero);
 addEventListener('resize', fitHero);

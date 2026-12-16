@@ -206,3 +206,23 @@ dialog p{margin-top:24px}
 @media(max-width:640px){
  .signature svg{left:14%;width:75%}
 }
+@media(min-width:821px) and (max-width:1000px){
+ .location{display:grid;grid-template-columns:auto auto;gap:2px 8px}
+ time{grid-column:2}
+ .intro{width:23vw;top:49%}
+ .scribble{left:-43%}
+}
+@media(min-width:641px) and (max-width:705px){
+ .portrait{width:65%}
+ .intro{top:37%}
+ .socials .circle{width:36px;height:36px}
+}
+@media(min-aspect-ratio:19/10) and (min-width:1200px) {
+ .hero{min-height:53vw}
+ .intro,.print-wrap{top:57%}
+ .signature{top:76%}
+}
+@media(min-width:641px){
+ .hero.long{min-height:max(100svh,62vw,var(--copy-height,0px));max-height:none}
+ .hero.long .intro{top:48%}
+}

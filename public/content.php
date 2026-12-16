@@ -70,6 +70,10 @@ function photo(string $key): string {
     global $data;
     return isset($data['images'][$key]) ? '/media.php?file='.rawurlencode($data['images'][$key]) : '/assets/'.$key.'.webp';
 }
+function asset(string $path): string {
+    return $path.'?v='.filemtime(__DIR__.$path);
+}
+header('Cache-Control: no-cache, no-transform');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
