@@ -226,5 +226,10 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
     <div class="row"><h3 id="picker-title">Chọn biểu tượng</h3><button type="button" aria-label="Đóng" class="dismiss"><?= glyph('x') ?></button></div>
     <input type="search" placeholder="Tìm icon · Facebook, React, email…" aria-label="Tìm icon" autofocus>
     <div class="picker-tools"><button type="button" class="light" id="default-icon">Mặc định</button><button type="button" class="light" id="pick-upload">+ Tải icon lên</button></div>
+    <div class="icon-filters" role="group" aria-label="Nhóm biểu tượng">
+        <?php foreach(['all'=>'Tất cả','social'=>'Mạng xã hội','tech'=>'Công nghệ','ui'=>'Giao diện','mine'=>'Đã tải lên'] as $id=>$label): ?>
+            <button type="button" data-category="<?= $id ?>"><?= $label ?></button>
+        <?php endforeach ?>
+    </div>
     <div class="icon-options"></div>
 </dialog>

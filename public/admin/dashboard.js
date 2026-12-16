@@ -124,13 +124,27 @@
         repaint();
         mark();
     }
-    const aliases={'mail':'email thư','map':'địa điểm bản đồ','phone':'điện thoại','music':'nhạc','book':'sách','user':'người','house':'nhà','arrow':'mũi tên','briefcase':'kinh nghiệm','link':'liên kết','spark':'sao','code':'lập trình','github':'git','facebook':'fb','instagram':'ig','youtube':'yt'};
+    const aliases={'open-ai':'openai chatgpt chat gpt','openjdk':'java','cplusplus':'c++','csharp':'c#','nodedotjs':'node.js nodejs','nextdotjs':'next.js nextjs','mail':'email thư','map':'địa điểm bản đồ','phone':'điện thoại','music':'nhạc','book':'sách','user':'người','house':'nhà','arrow':'mũi tên','briefcase':'kinh nghiệm','link':'liên kết','spark':'sao','code':'lập trình','github':'git','facebook':'fb','instagram':'ig','youtube':'yt'};
+    let category='all';
+    function group(name){
+        if(library.has(name))return 'mine';
+        if(['zalo','line','viber','linktree','gmail'].includes(name))return 'social';
+        if(names.indexOf(name)>=names.indexOf('javascript') || ['angular-logo','open-ai-logo','figma-logo','codesandbox-logo','linux-logo','android-logo'].includes(name))return 'tech';
+        return name.endsWith('-logo')?'social':'ui';
+    }
+    for(const btn of all('[data-category]',picker))btn.onclick=()=>{
+        category=btn.dataset.category;
+        search.value='';
+        options();
+    };
     function options(){
+        for(const btn of all('[data-category]',picker))btn.setAttribute('aria-pressed',String(btn.dataset.category===category));
         const list=$('.icon-options');
         list.replaceChildren();
         const term=normalize(search.value.trim());
         for(const name of [...library.keys(),...names]){
-            const label=library.get(name)?.label||name.replace('-logo','');
+            if(category!=='all' && group(name)!==category)continue;
+            const label=library.get(name)?.label||(name==='open-ai-logo'?'ChatGPT':name.replace('-logo',''));
             const tags=Object.entries(aliases).filter(([word])=>name.includes(word)).map(([,tag])=>tag).join(' ');
             if(!normalize(label+' '+tags).includes(term))continue;
             const button=create('button','');
@@ -151,6 +165,7 @@
         const button=e.target.closest('[data-pick]');
         if(!button)return;
         target=button.previousElementSibling;
+        category='all';
         search.value='';
         $('#default-icon').textContent=target.closest('[data-collection=skills]')?'Dùng chữ viết tắt':'Về mặc định';
         options();

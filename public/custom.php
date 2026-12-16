@@ -62,7 +62,7 @@ function fromCustom(array $state): array {
     $skills=[];
     foreach(array_filter(array_map('trim',explode(',',$state['stack']))) as $skill){
         $key=strtolower(str_replace(' ','',$skill));
-        $key=['reactnative'=>'react','node.js'=>'nodedotjs','vue'=>'vuejs','html'=>'html5','css'=>'css3'][$key]??$key;
+        $key=['chatgpt'=>'open-ai-logo','openai'=>'open-ai-logo','reactnative'=>'react','react.js'=>'react','node.js'=>'nodedotjs','nodejs'=>'nodedotjs','next.js'=>'nextdotjs','nextjs'=>'nextdotjs','tailwind'=>'tailwindcss','c++'=>'cplusplus','c#'=>'csharp','java'=>'openjdk','vue'=>'vuejs','html'=>'html5','css'=>'css3'][$key]??$key;
         $skills[]=['label'=>$skill,'icon'=>in_array($key,explode(' ',ICON_SET),true)?$key:'','color'=>'','letters'=>''];
     }
     return ($state['custom']??[])+[

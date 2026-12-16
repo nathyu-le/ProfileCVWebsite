@@ -218,3 +218,4 @@
 .pass-reverse{position:absolute;inset:0;border-radius:8cqw;display:grid;place-items:center;transform:rotateY(180deg);background:repeating-linear-gradient(135deg,#ffffff12 0 1px,transparent 1px 8px),linear-gradient(160deg,#2369ff,#071c71);color:white;font:900 20cqw var(--mono)}
 .book-shape b{overflow-wrap:anywhere;text-align:center}
 #profile.scanning .sky-page{clip-path:circle(var(--radius,0px) at 50% 50dvh)}
+.skill[data-tool=chatgpt] b,.skill[data-tool=openai] b{background:#141e30;color:white}

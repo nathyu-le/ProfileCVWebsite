@@ -149,3 +149,7 @@
 @media(max-width:380px){.save .icon,.view-site .icon{display:none}.worktop{gap:6px;padding:0 9px}.login{padding:22px}}
 .film-card video{width:100%;display:block;background:#e6f2ff;border-radius:10px;aspect-ratio:16/11;margin-bottom:12px}
 .film-card a{display:inline-block;margin:8px 0}
+.icon-filters{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.icon-filters button{padding:7px 11px;border-radius:24px;border:var(--border);font-size:13px;font-weight:550}
+.icon-filters [aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+@media(max-width:480px){.icon-filters button{font-size:12px;padding:5px 9px}.icon-options{max-height:42dvh}}
