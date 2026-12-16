@@ -1,8 +1,5 @@
 <?php
 if (!defined('STATE')) {http_response_code(404);exit;}
-$media=require __DIR__.'/media.php';
-$personal=!empty($data['personalHero']);
-header("Content-Security-Policy: default-src 'self'; img-src 'self' https://images.higgs.ai https://d8j0ntlcm91z4.cloudfront.net; media-src 'self' https://d8j0ntlcm91z4.cloudfront.net; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
 ?>
 <!doctype html>
 <html lang="vi">
@@ -11,22 +8,21 @@ header("Content-Security-Policy: default-src 'self'; img-src 'self' https://imag
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title><?= t('name').' · '.t('role') ?></title>
     <meta name="description" content="<?= t('hello').' '.t('intro') ?>">
-    <meta name="theme-color" content="#083624">
+    <meta name="theme-color" content="#1344cc">
     <meta property="og:title" content="<?= t('name').' · '.t('role') ?>">
     <meta property="og:description" content="<?= t('intro') ?>">
     <meta property="og:image" content="https://nhatbean.cv<?= photo('coffee') ?>">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://nhatbean.cv/">
     <link rel="icon" href="/assets/logo.svg">
-    <link rel="preconnect" href="https://images.higgs.ai">
-    <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net">
+    <link rel="preload" as="image" href="<?= photo('bean') ?>">
     <link rel="preload" as="font" type="font/woff2" href="/studio/inter-tight-latin-wght-normal.woff2" crossorigin>
     <link rel="stylesheet" href="/studio/type.css">
     <link rel="stylesheet" href="<?= asset('/studio/studio.css') ?>">
     <script defer src="/assets/gsap.min.js"></script>
     <script defer src="<?= asset('/studio/studio.js') ?>"></script>
 </head>
-<body<?= $personal?' class="no-scene"':'' ?>>
+<body>
 <nav aria-label="Điều hướng">
     <button class="logo" data-back aria-label="<?= t('home') ?>"><img src="/assets/logo.svg" alt=""></button>
     <button class="tag about" data-open="profile"><?= t('about') ?></button>
@@ -36,22 +32,60 @@ header("Content-Security-Policy: default-src 'self'; img-src 'self' https://imag
     <button class="tag contact" data-open="contact"><?= t('contact') ?> <?= icon('arrow-up-right') ?></button>
 </nav>
 <main>
-    <div class="studio-light"></div>
-    <div class="camera">
-        <img class="plate" <?= $personal?'':'src="'.esc($media['plate']).'"' ?> fetchpriority="high" alt="<?= t('heroAlt') ?>">
+    <section class="intro" aria-label="<?= t('home') ?>">
+        <img class="clouds" src="/studio/cloud.webp" alt="">
         <h1 aria-label="<?= t('name') ?>">
             <svg viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
-                <defs><linearGradient id="ink" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".56" stop-color="#f3faf5" stop-opacity=".97"/><stop offset="1" stop-color="#d4e8de" stop-opacity=".36"/></linearGradient></defs>
+                <defs><linearGradient id="ink" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".56" stop-color="#f3faff" stop-opacity=".97"/><stop offset="1" stop-color="#c2e2ff" stop-opacity=".7"/></linearGradient></defs>
                 <text x="6" y="232" textLength="1428" lengthAdjust="spacingAndGlyphs" fill="url(#ink)"><?= t('name') ?></text>
             </svg>
         </h1>
-        <img class="cut" <?= $personal?'':'src="'.esc($media['cut']).'"' ?> fetchpriority="high" alt="">
-        <img class="backup" src="<?= photo('portrait') ?>" alt="<?= t('portraitAlt') ?>">
-        <button class="laptop-hit" data-enter aria-label="<?= t('action') ?>">
-            <span class="stickers"><b>&lt;/&gt;</b><i>✳</i></span>
+        <img class="desk" src="<?= photo('desk') ?>" alt="">
+        <div class="character">
+            <img class="cut" src="<?= photo('bean') ?>" fetchpriority="high" alt="<?= t('heroAlt') ?>">
+            <button class="phone" data-open="contact" aria-label="<?= t('contact') ?>"></button>
+            <button class="laptop-hit" data-enter aria-label="<?= t('action') ?>"><span class="stickers">&lt;/&gt;</span></button>
+            <svg class="rays" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="7" aria-hidden="true"><path d="M52 29 46 5M35 38 11 21M31 54 6 59"/></svg>
+        </div>
+        <div class="signature">
+            <div class="writing"><span><?= t('role') ?></span>
+            <svg viewBox="0 0 410 62" aria-hidden="true">
+                <path d="M7 29Q93 6 393 20Q422 22 389 24Q254 28 191 46" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+            </svg></div>
+        </div>
+        <div class="lanyard">
+            <div class="swing">
+                <div class="strap" aria-hidden="true"><span>✳ NB &nbsp; &lt;/&gt; &nbsp; ✳ NB &nbsp; &lt;/&gt; &nbsp; ✳ NB</span></div>
+                <svg class="clip" aria-hidden="true" viewBox="0 0 100 168">
+                    <defs><linearGradient id="metal"><stop stop-color="#8190ad"/><stop offset=".22" stop-color="white"/><stop offset=".53" stop-color="#a3adc5"/><stop offset=".85" stop-color="#f8fbff"/><stop offset="1" stop-color="#657390"/></linearGradient></defs>
+                    <g stroke="#293556" stroke-width="4" fill="url(#metal)">
+                        <path fill="none" stroke-width="14" d="M10 10H90V26Q90 52 50 52T10 26Z"/>
+                        <path fill="none" stroke="url(#metal)" stroke-width="8" d="M10 10H90V26Q90 52 50 52T10 26Z"/>
+                        <rect x="39" y="42" width="22" height="50" rx="7"/>
+                        <rect x="32" y="65" width="36" height="21" rx="6"/>
+                        <path fill-rule="evenodd" d="M39 86H61C56 103 80 108 77 135A28 28 0 0 1 22 135C20 115 42 101 39 86ZM50 109Q15 148 50 151Q85 148 50 109"/>
+                    </g>
+                </svg>
+                <button class="id" data-open="profile" aria-label="<?= t('about') ?>">
+                    <span class="pass-title"><?= t('pass') ?></span>
+                    <span class="id-year"><?= t('edition') ?></span>
+                    <span class="role"><?= t('role') ?> <b>&lt;/&gt;</b></span>
+                    <img src="<?= photo('coffee') ?>" alt="<?= t('coffeeAlt') ?>">
+                    <strong><?= t('name') ?></strong>
+                    <span class="line"><?= t('place') ?></span>
+                    <span class="barcode"></span>
+                </button>
+            </div>
+        </div>
+        <button class="hint" data-enter>
+            <span class="mouse"></span>
+            <span><?= t('dive') ?></span>
         </button>
-        <video class="dive" <?= $personal?'':'src="'.esc($media['trans']).'"' ?> muted playsinline preload="auto" aria-hidden="true"></video>
-        <img class="landing" src="<?= esc($media['casePlate']) ?>" alt="">
+    </section>
+    <div class="studio-light"></div>
+    <video class="dive" src="<?= asset('/studio/flight.mp4') ?>" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="camera">
+        <img class="landing" src="<?= asset('/studio/laptop.webp') ?>" alt="">
         <section class="display" inert aria-label="<?= t('featured') ?>">
             <div class="tabs">
                 <span class="dots"></span>
@@ -84,32 +118,6 @@ foreach ($meta as $key=>$value): ?>
             <div class="flash"></div>
         </section>
     </div>
-    <section class="intro" aria-label="<?= t('home') ?>">
-        <div class="signature">
-            <div class="writing"><span><?= t('role') ?></span>
-            <svg viewBox="0 0 410 62" aria-hidden="true">
-                <path d="M7 29Q93 6 393 20Q422 22 389 24Q254 28 191 46" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
-            </svg></div>
-        </div>
-        <div class="lanyard">
-            <div class="swing">
-                <img src="<?= esc($media['badge']) ?>" alt="">
-                <button class="id" data-open="profile" aria-label="<?= t('about') ?>">
-                    <span class="pass-title"><?= t('pass') ?></span>
-                    <span class="id-year"><?= t('edition') ?></span>
-                    <span class="role"><?= t('role') ?> <b>&lt;/&gt;</b></span>
-                    <img src="<?= photo('coffee') ?>" alt="<?= t('coffeeAlt') ?>">
-                    <strong><?= t('name') ?></strong>
-                    <span class="line"><?= t('place') ?></span>
-                    <span class="barcode"></span>
-                </button>
-            </div>
-        </div>
-        <button class="hint" data-enter>
-            <span class="mouse"></span>
-            <span><?= t('dive') ?></span>
-        </button>
-    </section>
     <section class="cases" inert aria-label="<?= t('work') ?>">
         <div class="records" aria-live="polite">
         <?php for($i=1;$i<=3;$i++): ?>
@@ -157,7 +165,7 @@ foreach ($meta as $key=>$value): ?>
     <div class="email"><a href="mailto:<?= t('email') ?>"><?= t('email') ?></a><button class="copy" aria-label="Sao chép email"><?= icon('copy') ?></button></div>
     <div class="networks"><a href="<?= t('github') ?>" target="_blank" rel="noopener">GitHub <?= icon('arrow-up-right') ?></a>
     <a href="<?= t('instagram') ?>" target="_blank" rel="noopener">Instagram <?= icon('arrow-up-right') ?></a></div>
-    <div class="fine"><?php foreach(['privacy','terms'] as $key): ?><details><summary><?= t($key) ?></summary><p><?= t($key.'Text') ?></p><?php if($key==='privacy'): ?><p>Ảnh và video studio được tải từ Higgs và CloudFront.</p><?php endif ?></details><?php endforeach ?></div>
+    <div class="fine"><?php foreach(['privacy','terms'] as $key): ?><details><summary><?= t($key) ?></summary><p><?= t($key.'Text') ?></p></details><?php endforeach ?></div>
     <span role="status"></span>
 </dialog>
 <noscript><p><?= t('hello').' '.t('intro') ?> <a href="/?theme=v1"><?= t('work') ?></a></p></noscript>

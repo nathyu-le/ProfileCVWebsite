@@ -5,13 +5,13 @@ Portfolio tiếng Việt tại [nhatbean.cv](https://nhatbean.cv/), chạy PHP 8
 ## Chọn giao diện
 
 - [V1 · Chân dung](https://nhatbean.cv/?theme=v1) giữ giao diện cuộn, ảnh quay lưng và bố cục bento. Tag Git `v1` lưu mã trước khi thêm bộ chọn.
-- [V2 · Laptop Dive](https://nhatbean.cv/?theme=v2) mở dự án trong màn hình laptop. Cuộn xuống, vuốt lên hoặc chọn Dự án. Chuyển dự án bằng các nút, phím mũi tên, cuộn, vuốt hoặc bấm ảnh trên laptop. Chọn project.json để xem thông tin kỹ thuật. Dùng Esc hoặc logo để quay lại. Thẻ đeo mở phần giới thiệu. Mặc định tắt âm thanh.
+- [V2 · Blue Studio](https://nhatbean.cv/?theme=v2) mở dự án trong màn hình laptop. Cuộn xuống, vuốt lên hoặc chọn Dự án. Chuyển dự án bằng các nút, phím mũi tên, cuộn, vuốt hoặc bấm ảnh trên laptop. Chọn project.json để xem thông tin kỹ thuật. Dùng Esc hoặc logo để quay lại. Thẻ đeo mở phần giới thiệu. Mặc định tắt âm thanh.
 - Tại **Quản trị → Giao diện website**, chọn thẻ rồi **Lưu thay đổi** để công khai lựa chọn. Các URL có `?theme=` chỉ hiển thị bản xem trước với nội dung đã lưu, không ghi cấu hình và không được lập chỉ mục.
 - V2 là mặc định khi dữ liệu cũ chưa có trường theme. Hai phiên bản đọc chung dữ liệu và ảnh. Mục Giao diện V2 quản lý nhãn trên thẻ và nội dung minh họa riêng. Trước khi quay lại mã gốc bằng Git, hãy sao lưu dữ liệu của bạn. Để đổi giao diện chỉ cần dùng trang quản trị.
 
-Tùy chọn **Dùng ảnh chân dung cá nhân cho V2** thay cảnh nhân vật và clip bằng ảnh chân dung do bạn chọn cùng chuyển cảnh GSAP.
+V2 dùng ảnh chibi và góc làm việc riêng trong **Hình ảnh**. Hãy dùng PNG hoặc WebP trong suốt 3:2, giữ nguyên khoảng trống hai bên từ ảnh mẫu. Đặt laptop trong khoảng 55–74% chiều rộng và 56–72% chiều cao tính từ góc trên trái để giữ đúng điểm bắt đầu video. Bấm điện thoại để mở liên hệ, thẻ DEV để mở hồ sơ. Phiên bản cũ lưu trong tag `v2-laptop-dive`.
 
-Cảnh quay người cầm laptop, ảnh nền và thẻ đeo dùng URL trong brief người dùng, tải trực tiếp từ images.higgs.ai và d8j0ntlcm91z4.cloudfront.net. Khi tài nguyên bị chặn, trang có thể hiển thị ảnh cá nhân và chuyển cảnh bằng GSAP. Khi bật chế độ giảm chuyển động, trang chuyển trực tiếp. Các bìa trên laptop là minh họa động, dữ liệu project.json được tạo từ nội dung đã lưu. Mở liên kết mã nguồn để xem dự án thật. Phông chữ của V2 kèm giấy phép trong public/studio/licenses.txt.
+Video, ảnh và font được phục vụ từ chính hosting. Tệp `tools/flight.html` dựng mô hình laptop, `python tools/render.py` tạo lại 96 khung hình, clip MP4 và ảnh cuối nếu cần sửa chuyển động. Công cụ dựng cần Chromium, Playwright cho Python và FFmpeg. Hosting chỉ cần các tệp có sẵn trong public. Khi video không phát được, GSAP chuyển thẳng tới màn hình dự án. Nếu hệ thống yêu cầu giảm chuyển động, trang bỏ qua hiệu ứng. Xem giấy phép phông chữ tại public/studio/licenses.txt.
 
 ## Chạy thử
 

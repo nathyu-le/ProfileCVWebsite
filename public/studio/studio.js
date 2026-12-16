@@ -8,69 +8,28 @@ const portrait = matchMedia('(max-width:1024px) and (orientation:portrait)');
 const camera = $('.camera');
 const film = $('.dive');
 const screenView = $('.display');
-const plates = {hero:$('.plate'), end:$('.landing'), cut:$('.cut')};
+const landing = $('.landing'), hero = $('.intro'), light = $('.studio-light');
 const records = all('.record'), slides = all('.slide');
-const heroPieces = ['h1','.signature','.lanyard','.hint','.laptop-hit'];
+
 const previousLabel = $('.prev span').textContent;
 let current = 0, busy = false, viewing = false, ready = false, paused = false;
-let cameraTween, demoTween, sway, swing, titleFit;
+let demoTween, sway, swing, titleFit;
 let soundEnabled = false, audio;
 const motion = () => !reduce.matches && !!window.gsap;
 
-// All dimensions here refer to the two 1440 x 810 frames in the supplied film.
-function pose(project) {
-    const w = camera.parentElement.clientWidth, h = camera.parentElement.clientHeight;
-    const mobile = portrait.matches;
-    let scale, x, y;
-    if (!project) {
-        if (mobile) {
-            const clearTop = Math.max(88,h*.12) + Math.min(w*.21,h*.17)*.76 + Math.min(w*.11,h*.088)*1.18;
-            scale = Math.min(w/587,(h-clearTop)/870);
-            x = w/2 - scale*787;
-            y = h - scale*869;
-        } else {
-            y = Math.max(68,h*.115);
-            scale = Math.max(w/1440,(h-y)/861);
-            x = (w-1440*scale)/2 - Math.max(0,scale*1440-w)*.09;
-        }
-    } else if (mobile) {
-        const textBottom = $('.records').getBoundingClientRect().bottom;
-        const bottom = $('.next').getBoundingClientRect().top - 16;
-        scale = Math.min((w-22)/990, Math.max(.12,(bottom-textBottom-22)/684));
-        x = (w-1440*scale)/2;
-        y = (textBottom + bottom)/2 - 418*scale;
-    } else {
-        const top = h<580 ? 54 : Math.max(90,h*.11);
-        scale = Math.min(w/1510,(h-top-48)/682);
-        x = (w-1440*scale)/2;
-        y = top + (h-top-40-683*scale)*.45 - 79*scale;
-    }
-    return {x,y,scale};
+// The projected display in the last frame is 1114 × 683 on a 1600 × 1100 canvas.
+// Lay the live UI over the same frame at a design scale of 896 / 1114.
+function destination() {
+    const w=body.clientWidth, h=body.clientHeight;
+    const top=portrait.matches ? $('.records').getBoundingClientRect().bottom + 6 : h<580 ? 49 : Math.max(84,h*.11);
+    const bottom=portrait.matches ? $('.next').getBoundingClientRect().top-8 : h-(h<580?15:58);
+    const scale=Math.min(w/(portrait.matches?1200:1590),Math.max(.12,(bottom-top)/735));
+    return {x:w/2-644.5*scale,y:(top+bottom)/2-504*scale,scale};
 }
-const coord = {x:0,y:0,scale:1};
-function paint() {
-    camera.style.transform = 'translate3d('+coord.x+'px,'+coord.y+'px,0) scale('+coord.scale+')';
-}
-function frame(project, seconds=0) {
-    cameraTween?.kill();
-    const end = pose(project);
-    const w = camera.parentElement.clientWidth;
-    if (!project) {
-        const title = $('h1');
-        const pad = w*.023;
-        title.style.width = (w-pad*2)/end.scale+'px';
-        title.style.left = (pad-end.x)/end.scale+'px';
-        title.style.height = 'calc(var(--title-height) / '+end.scale+')';
-        title.style.top = 'calc((var(--title-top) - '+end.y+'px) / '+end.scale+')';
-    } else {
-        root.style.setProperty('--screen',end.scale*894.4+'px');
-    }
-    if (motion() && seconds) {
-        cameraTween = gsap.to(coord,{...end,duration:seconds,ease:'power2.inOut',onUpdate:paint});
-    } else {
-        Object.assign(coord,end);
-        paint();
-    }
+function frame(){
+    const {x,y,scale}=destination();
+    root.style.setProperty('--screen',scale*896+'px');
+    camera.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')';
 }
 function fit() {
     const writing = $('.writing');
@@ -81,8 +40,8 @@ function fit() {
     const mock = slides[current].querySelector('.mock-title');
     mock.style.fontSize='';
     let size=parseFloat(getComputedStyle(mock).fontSize);
-    while (mock.offsetHeight>225 && size>30) mock.style.fontSize=(size-=3)+'px';
-    frame(viewing);
+    while (mock.offsetHeight>196 && size>30) mock.style.fontSize=(size-=3)+'px';
+    frame();
 }
 function resized() {
     cancelAnimationFrame(titleFit);
@@ -94,25 +53,15 @@ reduce.addEventListener('change', () => {
     if (reduce.matches) {sway?.kill();swing?.kill();demoTween?.kill();}
     if (!busy) viewing ? playDemo() : idle();
 });
-frame(false);
+frame();
 const clock = $('time');
 const formatter = new Intl.DateTimeFormat('vi-VN',{timeZone:clock.dataset.zone,hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function tick(){clock.textContent=formatter.format(new Date());}
 tick();
 setInterval(tick,1000);
 
-function checkPhoto(image, failure) {
-    if (image.complete && !image.naturalWidth) failure();
-    image.addEventListener('error',failure,{once:true});
-}
-for(const photo of [plates.hero,plates.cut]) checkPhoto(photo,()=>body.classList.add('no-scene'));
-checkPhoto(plates.end,()=>body.classList.add('no-laptop'));
-setTimeout(()=>{
-    if(!plates.hero.naturalWidth || !plates.cut.naturalWidth) body.classList.add('no-scene');
-    if(!plates.end.naturalWidth) body.classList.add('no-laptop');
-    if(!$('.swing>img').naturalWidth) body.classList.add('no-badge');
-},7000);
-checkPhoto($('.swing>img'),()=>body.classList.add('no-badge'));
+landing.addEventListener('error',()=>body.classList.add('no-laptop'));
+if(landing.complete && !landing.naturalWidth) body.classList.add('no-laptop');
 function idle(){
     sway?.kill();
     if(motion() && !viewing) sway=gsap.fromTo('.lanyard',{rotation:-2.5},{rotation:1.5,duration:3.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
@@ -141,41 +90,58 @@ function loaded(image) {
         image.addEventListener('error',resolve,{once:true});
     });
 }
-Promise.all([document.fonts.ready,loaded(plates.hero),loaded(plates.cut)]).then(enter);
+Promise.all([document.fonts.ready,loaded($('.cut')),loaded($('.desk'))]).then(enter);
 setTimeout(enter,2000);
 
-// Keep the transition as a direct video source so hosts without CORS still play.
+
 function show(target,visible) {
     const el = typeof target==='string'?$(target):target;
     el.style.visibility=visible?'visible':'hidden';
     el.style.opacity=visible?'1':'0';
 }
 const later = ms => new Promise(resolve=>setTimeout(resolve,ms));
+const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+const mix=(a,b,t)=>a+(b-a)*t;
 async function playDive(){
-    if(!motion() || film.readyState<2 || body.classList.contains('no-scene') || !plates.end.naturalWidth) return false;
+    if (!motion()) return;
+    const r=$('.laptop-hit').getBoundingClientRect();
+    const start={x:r.left+r.width/2,y:r.top+r.height/2,scale:r.width/484};
+    const wash=()=>gsap.to(light,{opacity:1,duration:.38});
+    if(film.error) return wash();
     film.currentTime=0;
-    film.playbackRate=1.8;
     try {
-        const started=await Promise.race([film.play().then(()=>true),later(350).then(()=>false)]);
-        if(!started){film.pause();return false;}
-    } catch {return false;}
-    show(film,true);
-    frame(true,1.7);
-    gsap.to('.studio-light',{opacity:1,duration:1.5});
-    gsap.to([plates.cut,plates.hero],{opacity:0,delay:.21,duration:.48});
+        const started=await Promise.race([film.play().then(()=>true),later(700).then(()=>false)]);
+        if(!started){film.pause();return wash();}
+    } catch {return wash();}
+    const end=destination();
+    hero.style.transformOrigin=start.x+'px '+start.y+'px';
+    body.classList.add('zooming');
+    const zero=performance.now();
+    film.style.visibility='visible';
+    // Anchor the silver lid to the character, then track the film's own clock.
     return new Promise(resolve=>{
-        const start=performance.now();
         function step(time){
-            const p=film.currentTime/film.duration;
-            if(film.ended || film.error || p>=.995 || time-start>2600 || reduce.matches){
+            const t=film.currentTime/(film.duration||2);
+            if(film.ended || film.error || t>=.999 || time-zero>3300 || reduce.matches){
                 film.pause();
-                resolve(true);
+                resolve();
                 return;
             }
-            film.playbackRate=1.8+2.4*Math.sin(Math.PI*Math.min(p*1.08,1));
+            const move=ease(t/.46), zoom=ease(t/.24);
+            const scale=mix(start.scale*(1+.38*zoom),end.scale*1289/1600,move);
+            const x=mix(start.x,end.x+end.scale*644.5,move);
+            const center=end.y+end.scale*443;
+            const aim=portrait.matches ? mix(body.clientHeight*.54,center,ease((t-.49)/.49)) : center;
+            const y=mix(start.y,aim,move);
+            const radius=312+430*zoom+445*ease((t-.25)/.42);
+            if(t<.28) hero.style.transform='translate3d('+(x-start.x)+'px,'+(y-start.y)+'px,0) scale('+(1+.38*zoom)+')';
+            film.style.transform='translate3d('+(x-mix(824,800,move)*scale)+'px,'+(y-mix(539,550,move)*scale)+'px,0) scale('+scale+')';
+            film.style.maskImage='radial-gradient(ellipse '+radius+'px '+radius*.668+'px at 51% 49%,black 73%,transparent 100%)';
+            film.style.opacity=ease(t/.08);
+            light.style.opacity=ease(t/.24);
             requestAnimationFrame(step);
         }
-        requestAnimationFrame(step);
+        step(zero);
     });
 }
 function updateProject(index){
@@ -222,39 +188,34 @@ function finish() {
 }
 async function dive(){
     enter();
-    viewing=true;
     intro?.progress(1);
     sway?.kill(); swing?.kill();
-    $('.intro').inert=true;
-    $('.laptop-hit').inert=true;
+    hero.inert=true;
+    viewing=true;
     updateProject(0);
     tab('preview');
-    if (motion()) {
-        gsap.to(['h1','.signature','.hint'],{y:-40,opacity:0,duration:.34,ease:'power2.in'});
-        gsap.to('.lanyard',{yPercent:-115,rotation:-5,opacity:0,duration:.44,ease:'power2.in'});
-        gsap.to('.stickers',{opacity:0,duration:.34});
-        await later(345);
+    fit();
+    if(motion()){
+        gsap.to(['h1','.signature','.hint'],{y:-42,opacity:0,duration:.38,ease:'power2.in'});
+        gsap.to('.lanyard',{yPercent:-105,duration:.47,ease:'power2.in'});
+        gsap.to('.stickers,.rays',{opacity:0,duration:.24});
     }
-    const played=await playDive();
-    if (!played && motion()) {
-        frame(true,.65);
-        await gsap.to([plates.hero,plates.cut,'.backup'],{opacity:0,duration:.58,ease:'power2.inOut'});
-    }
-    heroPieces.forEach(el=>show(el,false));
-    [plates.hero,plates.cut,'.backup'].forEach(el=>show(el,false));
-    show('.studio-light',true);
-    frame(true);
-    show(plates.end,true);
+    await playDive();
+    show(hero,false);
+    hero.style.transform='';
+    body.classList.remove('zooming');
+    light.style.opacity=1;
     show(film,false);
+    show(landing,true);
     show('.cases',true);
     show(screenView,true);
     body.classList.add('viewing');
     $('.cases').inert=false;
     screenView.inert=false;
     fit();
-    if (motion()) gsap.fromTo('.step',{opacity:0,y:12},{opacity:1,y:0,duration:.5,overwrite:true});
+    if(motion()) gsap.fromTo('.step',{opacity:0,y:12},{opacity:1,y:0,duration:.5,overwrite:true});
     caseIn();
-    if(motion()) await later(510);
+    if(motion()) await later(500);
 }
 async function home(){
     viewing=false;
@@ -263,26 +224,19 @@ async function home(){
     $('.cases').inert=true;
     body.classList.remove('viewing');
     $('.projects').removeAttribute('aria-current');
-    if (motion()) await gsap.to([screenView,'.cases'],{opacity:0,duration:.25});
-    show(screenView,false);show('.cases',false);
-    frame(false,.9);
-    const layers=[plates.hero,plates.cut,'.backup'];
-    if (motion()) {
-        gsap.to([plates.end,'.studio-light'],{autoAlpha:0,duration:.76,ease:'power2.inOut'});
-        gsap.fromTo(layers,{autoAlpha:0},{autoAlpha:1,duration:.68,delay:.14});
-        gsap.fromTo(['h1','.signature','.hint','.laptop-hit','.stickers'],{y:28,autoAlpha:0},{autoAlpha:1,y:0,duration:.56,delay:.28,stagger:.04,ease:'power3.out'});
-        gsap.set('.swing',{rotation:0});
-        await gsap.fromTo('.lanyard',{autoAlpha:0,yPercent:-114},{autoAlpha:1,yPercent:0,duration:.94,delay:.24,ease:'back.out(1.15)'});
+    const pieces=['h1','.signature','.hint','.stickers','.rays','.lanyard','.swing'];
+    if(window.gsap) gsap.set(pieces,{clearProps:'transform,opacity'});
+    show(hero,true);
+    if(motion()){
+        gsap.to([screenView,'.cases',landing],{opacity:0,duration:.36});
+        gsap.from('.character,.desk',{y:60,scale:.94,duration:.72,ease:'power3.out'});
+        gsap.from('.lanyard',{yPercent:-108,duration:.88,ease:'back.out(1.12)',clearProps:'transform'});
+        await gsap.to(light,{opacity:0,duration:.7});
         idle();
-    } else {
-        [plates.end,'.studio-light'].forEach(el=>show(el,false));
-        [...layers,...heroPieces,'.stickers','.swing'].forEach(el=>{
-            show(el,true);
-            if(typeof el==='string') $(el).style.removeProperty('transform');
-        });
     }
-    $('.intro').inert=false;
-    $('.laptop-hit').inert=false;
+    light.style.opacity=0;
+    [screenView,'.cases',landing].forEach(el=>show(el,false));
+    hero.inert=false;
 }
 async function swap(n){
     const record=records[current];
@@ -335,7 +289,7 @@ addEventListener('wheel',e=>{
     e.preventDefault();
     const dy=e.deltaY*(e.deltaMode===1?18:1);
     const now=performance.now();
-    if(busy||Math.abs(dy)<18||now-lastWheel<925) return;
+    if(busy||Math.abs(dy)<3||now-lastWheel<925) return;
     lastWheel=now;
     navigate(Math.sign(dy));
 },{passive:false});

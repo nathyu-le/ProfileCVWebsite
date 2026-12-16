@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 const STATE = __DIR__.'/../.nhatbean';
-const THEMES=['v1'=>'V1 · Chân dung','v2'=>'V2 · Laptop Dive'];
+const THEMES=['v1'=>'V1 · Chân dung','v2'=>'V2 · Blue Studio'];
 const GROUPS = [
     'Giao diện V2' => [
         'pass'=>['Tiêu đề thẻ','Developer Pass',32],
@@ -10,7 +10,7 @@ const GROUPS = [
         'preview'=>['Nhãn bản minh họa','Minh họa',30],
         'prev'=>['Nút lùi','Trước',18],
         'next'=>['Nút tiến','Tiếp theo',18],
-        'heroAlt'=>['Mô tả cảnh mở đầu','Nhân vật minh họa cầm laptop và điện thoại trong studio xanh',180],
+        'heroAlt'=>['Mô tả cảnh mở đầu','Nhân vật minh họa cầm laptop và điện thoại trong studio xanh dương',180],
         'cta1'=>['Dự án 01 · Chức năng','Quét mã, gọi món tại bàn.',90],
         'cta2'=>['Dự án 02 · Chức năng','Đặt xe cho chuyến đi của bạn.',90],
         'cta3'=>['Dự án 03 · Chức năng','Thực đơn hôm nay.',90],
@@ -70,7 +70,7 @@ const GROUPS = [
         'termsText'=>['Nội dung điều khoản','Ảnh dự án là hình minh họa. Xem giấy phép trong từng kho mã nguồn trước khi sử dụng lại. Vui lòng liên hệ với mình nếu bạn muốn dùng hình ảnh hoặc nội dung trên website này.',900],
     ],
 ];
-const IMAGES = ['portrait'=>'Ảnh chân dung (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Avatar vuông và ảnh trên thẻ V2','cover1'=>'Bìa dự án 01','cover2'=>'Bìa dự án 02','cover3'=>'Bìa dự án 03'];
+const IMAGES = ['bean'=>'V2 · Chibi tách nền (3 × 2)','desk'=>'V2 · Góc làm việc (3 × 2)','portrait'=>'Ảnh chân dung (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Avatar vuông và ảnh trên thẻ V2','cover1'=>'Bìa dự án 01','cover2'=>'Bìa dự án 02','cover3'=>'Bìa dự án 03'];
 function esc(string $s): string {return htmlspecialchars($s,ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8');}
 function currentData(): array {
     $file=STATE.'/content.json';

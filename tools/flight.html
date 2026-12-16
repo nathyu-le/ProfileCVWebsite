@@ -1,0 +1,101 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Bean • 3D laptop transition</title>
+<style>body{margin:0;background:#dff0ff}canvas{display:block;width:100vw}</style>
+<canvas width="1600" height="1100"></canvas>
+<script>
+// The hinge is the origin. X points right, Y down and Z towards the camera.
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const PI=Math.PI, sin=Math.sin, cos=Math.cos;
+const clamp=t=>Math.min(1,Math.max(0,t));
+const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+function gradient(x,y,u,v,colors){
+ const g=ctx.createLinearGradient(x,y,u,v);
+ colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));
+ return g;
+}
+function render(t) {
+ const turn=ease((t-.025)/.62);
+ const approach=ease((t-.62)/.38);
+ const yaw=-2.34*(1-turn)+.055*sin(turn*PI*3);
+ const pitch=.11+.27*sin(turn*PI)+.035*sin(PI*t);
+ const roll=-.08-.18*sin(turn*PI)+.08*turn;
+ const lean=.31-.20*turn;
+ const zoom=92+81*ease(t/.68)+92*approach;
+ const lift=130*sin(PI*turn);
+ function project([x,y,z]){
+   let X=x*cos(yaw)+z*sin(yaw), Z=z*cos(yaw)-x*sin(yaw);
+   let Y=y*cos(pitch)+Z*sin(pitch);
+   Z=Z*cos(pitch)-y*sin(pitch);
+   const p=zoom/(1-Z/14);
+   return [800+90*(1-turn)+(X*cos(roll)-Y*sin(roll))*p, 550+zoom*(1.11+.32*turn)-lift+(X*sin(roll)+Y*cos(roll))*p];
+ }
+ function shape(points,fill,stroke,line=2,closed=true){
+   ctx.beginPath();points.map(project).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+   if(closed)ctx.closePath();
+   if(fill){ctx.fillStyle=fill;ctx.fill()}
+   if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()}
+ }
+ const lid=(x,y,z)=>[x,y*cos(lean)-z*sin(lean),y*sin(lean)+z*cos(lean)];
+ const base=(x,y,z)=>[x,-z,y];
+ function box(map,x,y,w,h,r,depth,fill,stroke,l){
+   const path=[];
+   for(let k=0;k<4;k++){
+     const cx=x+(k===0||k===3?w-r:r),cy=y+(k<2?h-r:r);
+     for(let i=0;i<=6;i++){
+       const a=(k+i/6)*PI/2;
+       path.push(map(cx+r*cos(a),cy+r*sin(a),depth));
+     }
+   }
+   shape(path,fill,stroke,l);
+ }
+ ctx.fillStyle=gradient(0,0,800,1100,['#d9ebff','#d9ebff']);ctx.fillRect(0,0,1600,1100);
+ for(let k=0;k<39;k++){
+    const a=k*2.4,r=(370+(k*37%540)+90*t+500*approach),l=(9+k*4%62)*(sin(t*PI)+.12);
+    ctx.globalAlpha=sin(t*PI);ctx.strokeStyle=k%4?'#ffffffaa':'#4c99ff55';ctx.lineWidth=2+k%4;ctx.lineCap='round';ctx.beginPath();
+    ctx.moveTo(800+r*cos(a),530+.85*r*sin(a));ctx.lineTo(800+(r+l)*cos(a),530+.85*(r+l)*sin(a));ctx.stroke();
+ }
+ ctx.globalAlpha=1;
+ const outline='#172637';
+ const metal=gradient(350+250*turn,0,1280,530,['#9ba9c2','#e3e8f3','#fcfdff','#c3cde0','#8694ac']);
+ const shade=gradient(320,500,1200,500,['#8f9bb7','#dfe6ed','#75859c','#c6d1e2','#75839f']);
+ const line=3.6+1.8*(1-turn);
+ const front=cos(yaw)*cos(pitch)*cos(lean)+sin(pitch)*sin(lean)>0;
+ function deck(){
+   box(base,-2.22,0,4.44,2.78,.13,-.14,shade,outline,line);
+   for(let i=0;i<=6;i++)box(base,-2.22,0,4.44,2.78,.13,-.12+i*.02,shade);
+   box(base,-2.22,0,4.44,2.78,.13,.005,metal,outline,line*.64);
+   box(base,-2.05,.18,4.10,1.52,.07,.014,'#8691a4');
+   for(let j=0;j<6;j++)for(let i=0;i<15;i++){
+      if(j===5&&i>4&&i<11)continue;
+      const x=-2+i*.27,y=.22+j*.245,w=j===5&&i===4?1.85:.233;
+      box(base,x,y,w,.20,.03,.024,'#101f32');
+      box(base,x,y,w,.192,.03,.047,'#2b3d54');
+      if(j<5)box(base,x+.095,y+.075,.038,.028,.009,.048,'#d4e8ff');
+   }
+   box(base,-.87,1.82,1.74,.82,.06,.014,'#c1ccdd','#8593ac',1.7);
+   box(base,-.38,2.718,.76,.06,.025,.015,'#697991');
+ }
+ function monitor(){
+   const direction=front?1:-1;
+   box(lid,-2.21,-2.84,4.42,2.85,.14,-direction*.055,shade,outline,line);
+   for(let i=-4;i<=5;i++) box(lid,-2.21,-2.84,4.42,2.85,.14,direction*.01*i,metal);
+   box(lid,-2.21,-2.84,4.42,2.85,.14,.055*direction,metal,outline,line*.64);
+   if(!front){
+     box(lid,-.28,-1.67,.56,.56,.28,-.058,'#ffffffc0');
+     return;
+   }
+   box(lid,-2.18,-2.815,4.36,2.79,.12,.059,'#111a2e');
+   box(lid,-2.09,-2.713,4.18,2.555,.048,.065,'#fff');
+   box(lid,-.024,-2.784,.048,.048,.024,.067,'#476993');
+   ctx.globalAlpha=1-ease((t-.73)/.16);
+   const scale=.68+.32*ease((t-.32)/.26);
+   for(const pts of [[[-.37,-.25],[-.72,0],[-.37,.25]],[[.37,-.25],[.72,0],[.37,.25]],[[.12,-.39],[-.12,.39]]]){
+     shape(pts.map(([x,y])=>lid(x*scale,-1.43+y*scale,.07)),null,'#155eff',zoom*.10,false);
+   }
+   ctx.globalAlpha=1;
+ }
+ if(front){monitor();deck()}else{deck();monitor()}
+}
+render(0);
+</script>

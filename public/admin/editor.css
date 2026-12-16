@@ -35,4 +35,4 @@ details[open] summary{margin-bottom:24px}
 .choice .icon{width:16px;height:16px}
 .themes small{display:block;color:#555}
 @media(max-width:640px){.themes{padding:16px}.choices{grid-template-columns:1fr}}
-.personal{display:flex;align-items:center;gap:8px;font-size:16px;margin:16px 0 4px}.personal input{width:18px;height:18px;accent-color:var(--orange)}
+details a{color:#1656ce;text-decoration:underline}

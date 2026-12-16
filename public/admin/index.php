@@ -84,7 +84,8 @@ function saveContent(): void {
     if (!hash_equals(revision($old),post('revision'))) message('Nội dung đã thay đổi ở cửa sổ khác. Tải lại trước khi lưu.');
     $result=validateText();
     $result['theme']=post('theme');
-    $result['personalHero']=post('personalHero')==='1';
+    // Retain values from earlier layouts when publishing a new theme.
+    $result+=$old;
     if (!isset(THEMES[$result['theme']])) message('Hãy chọn V1 hoặc V2.');
     $result['images']=$old['images']??[];
     $uploads=[];
@@ -207,15 +208,11 @@ function passwordFields(): void { ?>
                 </div>
             <?php endforeach ?>
             </div>
-            <small>Bản xem trước dùng nội dung đã lưu. Bạn có thể đổi avatar trên thẻ, ảnh dự án và các dòng chữ bên dưới.</small>
-            <label class="personal">
-                <input type="checkbox" name="personalHero" value="1" <?= ($error && post('operation')==='save'?post('personalHero')==='1':!empty($data['personalHero']))?'checked':'' ?>>
-                Dùng ảnh chân dung cá nhân cho V2
-            </label>
-            <small>Khi bật, V2 dùng ảnh chính của V1 và chuyển cảnh bằng GSAP. Bỏ chọn để dùng nhân vật và video zoom vào laptop trong mẫu.</small>
+            <small>Bản xem trước dùng nội dung đã lưu. Ảnh chibi và góc làm việc chỉ áp dụng cho V2.</small>
         </fieldset>
         <details open><summary>Hình ảnh</summary>
             <p>PNG, JPEG hoặc WebP. Mỗi ảnh tối đa 5 MB hoặc giới hạn máy chủ (<?= esc(ini_get('upload_max_filesize')) ?>). Tổng mỗi lần lưu tối đa <?= esc(ini_get('post_max_size')) ?>.</p>
+            <p>Để video khớp tay nhân vật, hãy giữ nguyên khung chibi 3 × 2 trong suốt, kể cả khoảng trống hai bên. <a href="/assets/bean.webp" download="nhat-bean.webp">Tải ảnh mẫu</a></p>
             <div class="previews">
             <?php foreach(IMAGES as $key=>$label): ?>
                 <div>
