@@ -1,7 +1,7 @@
 <?php
-// Uploaded MP3s are public portfolio media. Serve only the random file IDs.
+// Uploaded MP3s and transition clips are public portfolio media. Serve only the random file IDs.
 $name=$_GET['file']??'';
-if(!is_string($name) || !preg_match('/^[a-f0-9]{32}\.mp3$/D',$name)
+if(!is_string($name) || !preg_match('/^[a-f0-9]{32}\.mp[34]$/D',$name)
     || !is_file($file=__DIR__.'/../.nhatbean/music/'.$name)){
     http_response_code(404);exit;
 }
@@ -9,7 +9,7 @@ $fh=fopen($file,'rb');
 $length=filesize($file);
 $start=0;
 $end=$length-1;
-header('Content-Type: audio/mpeg');
+header('Content-Type: '.(str_ends_with($name,'.mp4')?'video/mp4':'audio/mpeg'));
 header('X-Content-Type-Options: nosniff');
 header('Accept-Ranges: bytes');
 header('Cache-Control: public, max-age=86400, no-transform');

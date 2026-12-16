@@ -21,6 +21,8 @@ if($error && post('operation')==='save' && hash_equals($csrf,post('csrf')) && is
                 <label>Nút hiển thị<select data-key="mode"><option value="demo">Xem demo</option><option value="source">Xem mã nguồn</option></select></label>
                 <label>Link demo<input data-key="demo" type="url" pattern="https://.+" maxlength="1000" placeholder="https://…"></label>
                 <label>Link mã nguồn<input data-key="source" type="url" pattern="https://.+" maxlength="1000" placeholder="https://github.com/…"></label>
+                <label>Kiểu hiển thị bìa<select data-key="plain"><option value="no">Ảnh có chữ và icon</option><option value="yes">Chỉ ảnh gốc</option></select></label>
+                <div>Icon cạnh tên trên laptop<?php pickIcon() ?></div>
                 <label>Mô tả<textarea data-key="description" rows="5" maxlength="400"></textarea></label>
                 <div class="previews"><div><label><img alt="">Bìa dự án<input type="file" accept="image/png,image/jpeg,image/webp"></label>
                 <label><input type="checkbox" value="1"> Khôi phục bìa mặc định</label></div></div>

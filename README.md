@@ -6,10 +6,10 @@ Portfolio tiếng Việt tại [nhatbean.cv](https://nhatbean.cv/), chạy PHP 8
 
 - [V1 · Chân dung](https://nhatbean.cv/?theme=v1) giữ giao diện cuộn, ảnh quay lưng và bố cục bento. Tag Git `v1` lưu mã trước khi thêm bộ chọn.
 - [V2 · Blue Studio](https://nhatbean.cv/?theme=v2) mở dự án trong màn hình laptop. Cuộn xuống, vuốt lên hoặc chọn Dự án. Chuyển dự án bằng các nút, phím mũi tên, cuộn hoặc vuốt. Bấm ảnh trên laptop hoặc liên kết cạnh ảnh để mở demo hoặc mã nguồn đã chọn. Cuộn qua dự án cuối để mở phần [liên hệ](https://nhatbean.cv/?theme=v2#contact). Chọn project.json để xem thông tin kỹ thuật. Dùng Esc hoặc logo để quay lại. Thẻ đeo mở phần giới thiệu. Hiệu ứng âm thanh tự bật khi trình duyệt cho phép phát âm thanh.
-- Tại **Quản trị → Giao diện website**, chọn thẻ rồi **Lưu thay đổi** để công khai lựa chọn. Các URL có `?theme=` chỉ hiển thị bản xem trước với nội dung đã lưu, không ghi cấu hình và không được lập chỉ mục.
-- V2 là mặc định khi dữ liệu cũ chưa có trường theme. Hai phiên bản đọc chung dữ liệu và ảnh. Mục Giao diện V2 quản lý nhãn trên thẻ và nội dung minh họa riêng. Trước khi quay lại mã gốc bằng Git, hãy sao lưu dữ liệu của bạn. Để đổi giao diện chỉ cần dùng trang quản trị.
+- Tại **Quản trị → Giao diện**, chọn thẻ rồi **Lưu thay đổi** để công khai lựa chọn. Các URL có `?theme=` chỉ hiển thị bản xem trước với nội dung đã lưu, không ghi cấu hình và không được lập chỉ mục.
+- V2 là mặc định khi dữ liệu cũ chưa có trường theme. Hai phiên bản đọc chung dữ liệu và ảnh. Nhãn của thẻ và dự án nằm trong hai mục tương ứng. Trước khi quay lại mã gốc bằng Git, hãy sao lưu dữ liệu của bạn. Để đổi giao diện chỉ cần dùng trang quản trị.
 
-V2 dùng ảnh chibi và góc làm việc riêng trong **Hình ảnh**. Hãy dùng PNG hoặc WebP trong suốt 3:2, giữ nguyên khoảng trống hai bên từ ảnh mẫu. Đặt laptop trong khoảng 55–74% chiều rộng và 56–72% chiều cao tính từ góc trên trái để giữ đúng điểm bắt đầu video. Bấm điện thoại để mở liên hệ, thẻ DEV để mở hồ sơ. Phiên bản cũ lưu trong tag `v2-laptop-dive`.
+V2 dùng ảnh chibi và góc làm việc riêng trong **Trang chủ**. Hãy dùng PNG hoặc WebP trong suốt 3:2, giữ nguyên khoảng trống hai bên từ ảnh mẫu. Đặt laptop trong khoảng 55–74% chiều rộng và 56–72% chiều cao tính từ góc trên trái để giữ đúng điểm bắt đầu video. Bấm điện thoại để mở liên hệ, thẻ DEV để mở hồ sơ. Phiên bản cũ lưu trong tag `v2-laptop-dive`.
 
 Video, ảnh và font được phục vụ từ chính hosting. Chạy `python tools/render.py --close` để dựng lại video gập máy 66 khung hình. Tệp `tools/flight.html` dựng mô hình laptop, `python tools/render.py` tạo lại 96 khung hình, clip MP4 và ảnh cuối nếu cần sửa chuyển động. Công cụ dựng cần Chromium, Playwright cho Python và FFmpeg. Hosting chỉ cần các tệp có sẵn trong public. Khi video không phát được, GSAP chuyển thẳng tới màn hình dự án. Nếu hệ thống yêu cầu giảm chuyển động, trang bỏ qua hiệu ứng. Xem giấy phép phông chữ tại public/studio/licenses.txt.
 
@@ -17,11 +17,23 @@ Video, ảnh và font được phục vụ từ chính hosting. Chạy `python t
 
 Mở [Về mình](https://nhatbean.cv/?theme=v2#about) bằng nút trên thanh điều hướng hoặc thẻ DEV. Nút tạm dừng trên cùng điều khiển chuyển động độc lập với nhạc. Trang tôn trọng tùy chọn giảm chuyển động của thiết bị.
 
-- Trong **Về mình · Chuyển động và nhạc V2**, thêm, sửa, sắp xếp hoặc xóa các mốc kinh nghiệm, bước làm việc, tài liệu và bài nhạc. Để trống một danh sách để ẩn thẻ. Thời gian chuyển bước từ 3 đến 60 giây.
-- **Trang chủ** quản lý lời chào, tên, vai trò, thành phố và múi giờ. **Về mình** quản lý tiểu sử, nhãn thẻ và công nghệ. **Hình ảnh** có ảnh chibi ngồi trên mây và ảnh thành phố.
+- Trong **Về mình**, thêm, sửa, sắp xếp hoặc xóa các mốc kinh nghiệm, bước làm việc và tài liệu. Để trống một danh sách để ẩn thẻ. Thời gian chuyển bước từ 3 đến 60 giây.
+- **Trang chủ** quản lý lời chào chung, tên, vai trò, thành phố, múi giờ, thanh điều hướng và cảnh đầu. **Về mình** quản lý tiểu sử, nhãn thẻ, ảnh, bản đồ và nội dung hồ sơ. **Công nghệ** quản lý từng logo, màu sắc và chữ viết tắt.
+- Trong **Nhạc**, chọn nguồn nhạc cho từng bài, đổi thứ tự và bật hoặc tắt tự phát.
 - Bài đầu tiên sẽ phát khi mở hồ sơ nếu bật tự phát và trình duyệt cho phép. Khi mở bằng đường dẫn trực tiếp, có thể cần bấm phát. Đóng hồ sơ sẽ dừng nhạc. Bản có sẵn là *Mây qua sông Hàn* (72 giây).
 - Dán liên kết HTTPS tới một video YouTube cho phép nhúng hoặc chọn MP3 được phép sử dụng. Video dùng trình phát YouTube chính thức ở chế độ tăng cường quyền riêng tư, chỉ tải khi chọn bài đó. MP3 tự chuyển khi kết thúc. Với YouTube, dùng nút chuyển bài bên dưới video.
 - Tệp MP3 tối đa 24 MB, đồng thời chịu giới hạn PHP ghi trong quản trị. Cần phần mở rộng PHP Fileinfo để kiểm tra âm thanh. Tệp đã tải nằm ở `~/.nhatbean/music` và phát công khai qua `/music.php`. Sao lưu thư mục này cùng dữ liệu quản trị. Khi xóa hoặc thay bài rồi lưu, tệp cũ được gỡ.
+
+## Chỉnh website
+
+Trong [quản trị](https://nhatbean.cv/admin/), chọn mục ở thanh bên hoặc bấm **Menu** trên điện thoại. Ô tìm kiếm hỗ trợ tiếng Việt không dấu. Có thể sửa nhiều mục trước khi **Lưu thay đổi**. Nút **Xem website** mở bản đã lưu.
+
+- **Giao diện** quản lý phiên bản, màu sắc, logo, icon tab, ảnh chia sẻ và trang 404.
+- **Thẻ DEV** cho phép nhập tên, địa điểm và vai trò riêng. Để trống để kế thừa thông tin chung. Tại đây có thể đổi ảnh, kiểu chuyển và tốc độ khi bấm thẻ.
+- **Thư viện icon** có biểu tượng Phosphor và Simple Icons. Có thể tải ảnh PNG, JPEG, WebP và dùng lại ở nhiều nơi. Xóa icon tự tải sẽ trả những vị trí dùng nó về mặc định. Giấy phép kèm trong `public/assets/library-license.txt` và `public/assets/brands-license.txt`.
+- **Mạng xã hội** quản lý nút liên hệ cho cả hai phiên bản. Dùng HTTPS, `mailto:` hoặc `tel:`. Nút liên kết trên thanh điều hướng V2 chỉnh riêng ở **Trang chủ**.
+- **Video laptop** hỗ trợ thay MP4 cho hai chuyển cảnh và ảnh laptop. Dùng video H.264 đúng khung mẫu. Tệp tải lên dùng chung thư mục riêng `~/.nhatbean/music` với nhạc và phát công khai qua `/music.php`.
+- **Liên hệ** quản lý nhãn, thông báo của biểu mẫu và ảnh chibi. **Hộp thư** hiển thị các tin đã nhận. **Tài khoản** cho phép đổi mật khẩu.
 
 ## Chạy thử
 

@@ -110,6 +110,10 @@ $projects=projectsFrom($data);
 $total=count($projects);
 $publishedTheme=isset(THEMES[$data['theme']??'']) ? $data['theme'] : 'v2';
 foreach(GROUPS as $group) foreach($group as $key=>$spec) $data[$key]??=$spec[1];
+require __DIR__.'/custom.php';
+$data['navUrl']??=$data['github'];
+foreach(EXTRA as $key=>$spec)$data[$key]??=$spec[1];
+$custom=fromCustom($data);
 function t(string $key): string {global $data; return esc($data[$key]);}
 function photo(string $key): string {
     global $data;

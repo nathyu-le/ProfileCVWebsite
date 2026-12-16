@@ -226,3 +226,11 @@ dialog p{margin-top:24px}
  .hero.long{min-height:max(100svh,62vw,var(--copy-height,0px));max-height:none}
  .hero.long .intro{top:48%}
 }
+body:not(.admin-page){--orange:var(--brand-orange);--paper:var(--brand-paper)}
+html:has(body:not(.admin-page)){--paper:var(--brand-paper)}
+.socials{flex-wrap:wrap}
+.base .socials{max-width:min(55%,360px)}
+.socials .icon,.tags .icon{object-fit:contain}
+.tags span{display:inline-flex;gap:6px;align-items:center}
+.location[hidden],.tile[hidden]{display:none}
+header .logo{max-height:54px;object-fit:contain}

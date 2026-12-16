@@ -13,11 +13,10 @@ if($error && post('operation')==='save' && hash_equals($csrf,post('csrf'))){
     $profile['interval']=(int)post('cycleSeconds');
 }
 ?>
-<details id="about-settings" <?= $error?'open':'' ?>>
-    <summary>Về mình · Chuyển động và nhạc V2</summary>
-    <p><a href="/?theme=v2#about" target="_blank" rel="noopener">Xem hồ sơ đã lưu ↗</a> · Chỉnh lời chào ở Trang chủ, tiểu sử và công nghệ ở Về mình, ảnh minh họa ở Hình ảnh.</p>
+<div class="box" id="about-settings">
+    <h3>Chuyển động và nội dung V2</h3>
     <div class="fields">
-        <label>Tự chuyển sau (giây)<input type="number" name="cycleSeconds" min="3" max="60" value="<?= $profile['interval'] ?>" required></label>
+        <label>Tự chuyển bước sau (giây)<input type="number" name="cycleSeconds" min="3" max="60" value="<?= $profile['interval'] ?>" required></label>
         <label class="autoplay"><input type="checkbox" name="playOnOpen" value="1" <?= $profile['autoplay']?'checked':'' ?>> Tự phát nhạc khi mở Về mình</label>
     </div>
     <p>Các mục chạy theo thứ tự từ trên xuống. Xóa hết các dòng trong một nhóm để ẩn nhóm đó.</p>
@@ -54,4 +53,4 @@ if($error && post('operation')==='save' && hash_equals($csrf,post('csrf'))){
         <button type="button" class="pill dark new-entry">+ <?= $addText ?></button>
     </details>
     <?php endforeach ?>
-</details>
+</div>

@@ -3,7 +3,7 @@ if(!defined('STATE'))exit;
 const ABOUT_LISTS=[
     'journey'=>['Kinh nghiệm','Thêm mốc',['title'=>['Vai trò hoặc cột mốc',72],'detail'=>['Khoảng thời gian, nơi làm hoặc công nghệ',90]]],
     'process'=>['Cách mình làm việc','Thêm bước',['title'=>['Tên bước',58],'detail'=>['Nội dung',210]]],
-    'shelf'=>['Góc đọc','Thêm tài liệu',['title'=>['Tên sách hoặc tài liệu',68],'detail'=>['Tác giả hoặc nguồn',68],'url'=>['Đường dẫn HTTPS',500]]],
+    'shelf'=>['Góc đọc','Thêm tài liệu',['title'=>['Tên sách hoặc tài liệu',68],'detail'=>['Tác giả hoặc nguồn',68],'url'=>['Đường dẫn HTTPS',500],'sign'=>['Chữ trên bìa',7]]],
     'tracks'=>['Nhạc','Thêm bài',['title'=>['Tên bài',80],'detail'=>['Nghệ sĩ',72]]],
 ];
 function aboutFrom(array $values): array {

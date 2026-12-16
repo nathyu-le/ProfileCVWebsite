@@ -10,9 +10,10 @@ function answer(int $code,string $message): never {
     exit;
 }
 function field(string $key,int $max): string {
+    global $data;
     $s=$_POST[$key]??'';
     if (!is_string($s) || !preg_match('//u',$s) || str_contains($s,"\0") || preg_match_all('/./us',$s)>$max || trim($s)==='')
-        answer(422,'Bạn kiểm tra lại tên, email và nội dung nhé.');
+        answer(422,$data['incomplete']);
     return trim($s);
 }
 if($_SERVER['REQUEST_METHOD']!=='POST') {header('Allow: POST');answer(405,'Chỉ nhận yêu cầu gửi tin.');}
@@ -23,8 +24,8 @@ if((int)($_SERVER['CONTENT_LENGTH']??0)>24000)answer(413,'Tin nhắn quá dài.'
 $name=field('name',90);
 $reply=field('email',200);
 $body=field('message',3000);
-if(!filter_var($reply,FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/',$name.$reply))answer(422,'Kiểm tra tên và email của bạn nhé.');
-$fail='Chưa thể lưu tin nhắn. Bạn có thể gửi trực tiếp qua biểu tượng email bên dưới.';
+if(!filter_var($reply,FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/',$name.$reply))answer(422,$data['incomplete']);
+$fail=$data['failed'];
 $lock=@fopen(STATE.'/mail.lock','c');
 if(!$lock || !flock($lock,LOCK_EX))answer(503,$fail);
 $box=STATE.'/inbox.json';
@@ -69,4 +70,4 @@ if($sent && flock($lock,LOCK_EX)){
         persistInbox($inbox);
     }
 }
-answer(201,'Mình đã nhận được tin nhắn. Cảm ơn bạn!');
+answer(201,$data['sent']);

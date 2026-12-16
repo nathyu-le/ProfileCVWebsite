@@ -69,10 +69,9 @@ function authenticate(bool $creating): void {
 function validateText(): array {
     $result=[];
     foreach(GROUPS as $group) foreach($group as $key=>[$label,,$max]) {
+        if(in_array($key,['github','instagram','stack'],true))continue;
         $value=trim(post($key));
         if ($value==='' || !preg_match('//u',$value) || preg_match_all('/./us',$value)>$max) message("Kiểm tra mục “$label” (tối đa $max ký tự).");
-        if(in_array($key,['github','instagram'],true) &&
-           (!filter_var($value,FILTER_VALIDATE_URL) || parse_url($value,PHP_URL_SCHEME)!=='https')) message("$label phải là liên kết HTTPS.");
         if($key==='email' && !filter_var($value,FILTER_VALIDATE_EMAIL)) message('Địa chỉ email không hợp lệ.');
         if($key==='timezone' && !in_array($value,timezone_identifiers_list(),true)) message('Múi giờ không hợp lệ. Ví dụ Asia/Ho_Chi_Minh.');
         $result[$key]=$value;
@@ -90,8 +89,8 @@ function projectList(): array {
             message("Mã dự án $n không hợp lệ.");
         $mode=$item['mode']??'';
         if(!in_array($mode,['demo','source'],true)) message("Chọn loại liên kết dự án $n.");
-        $row=['id'=>$id,'mode'=>$mode];
-        foreach(['title'=>60,'tech'=>90,'cta'=>90,'description'=>400,'demo'=>1000,'source'=>1000] as $key=>$max){
+        $row=['id'=>$id,'mode'=>$mode,'plain'=>($item['plain']??'')==='yes'?'yes':'no'];
+        foreach(['icon'=>64,'title'=>60,'tech'=>90,'cta'=>90,'description'=>400,'demo'=>1000,'source'=>1000] as $key=>$max){
             $v=is_string($item[$key]??null)?trim($item[$key]):'';
             if(($v==='' && in_array($key,['title',$mode],true)) || !preg_match('//u',$v) || preg_match_all('/./us',$v)>$max)
                 message("Kiểm tra tên, nội dung và đường dẫn dự án $n.");
@@ -105,6 +104,7 @@ function projectList(): array {
     return array_values($result);
 }
 require __DIR__.'/about-save.php';
+require __DIR__.'/custom-save.php';
 function saveContent(): void {
     $old=currentData();
     if (!hash_equals(revision($old),post('revision'))) message('Nội dung đã thay đổi ở cửa sổ khác. Tải lại trước khi lưu.');
@@ -117,14 +117,17 @@ function saveContent(): void {
     $result['projects']=projectList();
     $musicUploads=[];
     $result['aboutSettings']=readAbout($old,$musicUploads);
+    readClips($result,$musicUploads);
     $images=IMAGES;
+    foreach(ART as $key=>[$label])$images[$key]=$label;
+    $result['custom']=readCustom($result,$old,$images);
     foreach($result['projects'] as $project) $images[$project['id']]='Bìa '.$project['title'];
     foreach(projectsFrom($old) as $project)
         if(!isset($images[$project['id']])) unset($result['images'][$project['id']]);
     $uploads=[];
     foreach($images as $key=>$label) {
         $file=$_FILES[$key]??null;
-        if (post('reset_'.$key)==='1') unset($result['images'][$key]);
+        if (!str_starts_with($key,'glyph_') && post('reset_'.$key)==='1') unset($result['images'][$key]);
         if (!$file || $file['error']===UPLOAD_ERR_NO_FILE) continue;
         if ($file['error']!==UPLOAD_ERR_OK || $file['size']>5*1024*1024 || !is_uploaded_file($file['tmp_name'])) message("Không tải được $label. Kiểm tra giới hạn tải lên.");
         $info=@getimagesize($file['tmp_name']);
@@ -136,11 +139,13 @@ function saveContent(): void {
     }
     if(count($uploads)+count($musicUploads)!==(int)post('uploadCount')) message('Số tệp vượt giới hạn hosting. Hãy lưu theo từng nhóm nhỏ.');
     if ($musicUploads && !is_dir(STATE.'/music') && !mkdir(STATE.'/music',0700)) message('Không tạo được thư mục nhạc.');
-    foreach($musicUploads as $name=>$tmp) if(!move_uploaded_file($tmp,STATE.'/music/'.$name)) message('Không lưu được MP3.');
+    foreach($musicUploads as $name=>$tmp) if(!move_uploaded_file($tmp,STATE.'/music/'.$name)) message('Không lưu được tệp âm thanh hoặc video.');
     if ($uploads && !is_dir(STATE.'/images') && !mkdir(STATE.'/images',0700)) message('Không tạo được thư mục ảnh.');
     foreach($uploads as $name=>$tmp) if(!move_uploaded_file($tmp,STATE.'/images/'.$name)) message('Không lưu được ảnh.');
     $json=json_encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT);
     writePrivate(STATE.'/content.json',$json);
+    foreach(array_diff($old['clips']??[],$result['clips']??[]) as $clip)
+        if(preg_match('/^[a-f0-9]{32}\.mp4$/D',$clip))@unlink(STATE.'/music/'.$clip);
     $obsolete=array_diff(array_column(aboutFrom($old)['tracks'],'file'),array_column($result['aboutSettings']['tracks'],'file'));
     foreach($obsolete as $track) if(preg_match('/^[a-f0-9]{32}\.mp3$/D',$track)) @unlink(STATE.'/music/'.$track);
     foreach(array_diff($old['images']??[],$result['images']) as $name) {
@@ -188,7 +193,7 @@ elseif ($posted) {
     } catch (DomainException $e) {
         $error=$e->getMessage();
         if($logged && post('operation')==='save' && hash_equals($csrf,post('csrf')))
-            foreach(GROUPS as $group) foreach($group as $k=>$_) if(isset($_POST[$k])) $data[$k]=post($k);
+            foreach([...array_values(GROUPS),EXTRA] as $group) foreach($group as $k=>$_) if(isset($_POST[$k])) $data[$k]=post($k);
     }
 }
 function hiddenFields(string $action): void {
@@ -209,18 +214,20 @@ function passwordFields(): void { ?>
 <link rel="stylesheet" href="<?= asset('/admin/editor.css') ?>">
 <script src="<?= asset('/admin/editor.js') ?>" defer></script>
 <script defer src="<?= asset('/admin/about-editor.js') ?>"></script>
+<link rel="stylesheet" href="<?= asset('/admin/dashboard.css') ?>">
+<script defer src="<?= asset('/admin/dashboard.js') ?>"></script>
 </head>
-<body>
+<body class="admin-page">
 <main class="<?= $logged?'editor':'login' ?>">
+    <?php if(!$logged): ?>
     <div class="row">
         <a href="/" target="_blank" rel="noopener"><img class="logo" src="/assets/logo.svg" alt="Nhat Bean"></a>
         <a href="/" target="_blank" rel="noopener">Xem website <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></a>
-        <?php if($logged): ?><form method="post"><?php hiddenFields('logout') ?><button>Đăng xuất</button></form><?php endif ?>
+
     </div>
-    <h1><?= $logged?'Chỉnh sửa portfolio':($creating?'Kích hoạt quản trị':'Đăng nhập') ?></h1>
+    <h1><?= $creating?'Kích hoạt quản trị':'Đăng nhập' ?></h1>
     <?php if($error): ?><p class="warning" role="alert"><?= esc($error) ?></p><?php endif ?>
     <?php if($notice): ?><p class="success" role="status"><?= esc($notice) ?></p><?php endif ?>
-    <?php if(!$logged): ?>
     <form method="post">
         <?php hiddenFields('login') ?>
         <?php if($creating): ?><p>Lấy mã một lần trong tệp <code>.nhatbean/activation.txt</code> tại thư mục chính của cPanel. Đặt mật khẩu riêng từ 12 ký tự.</p><?php endif ?>
@@ -229,66 +236,6 @@ function passwordFields(): void { ?>
         <button class="pill dark"><?= $creating?'Đặt mật khẩu':'Đăng nhập' ?></button>
     </form>
     <?php else: ?>
-    <?php require __DIR__.'/inbox.php' ?>
-    <form id="content"  method="post" enctype="multipart/form-data">
-        <?php hiddenFields('save') ?>
-        <input type="hidden" name="revision" value="<?= esc($posted && post('operation')==='save'?post('revision'):revision(currentData())) ?>">
-        <fieldset class="themes">
-            <legend>Giao diện website</legend>
-            <p>Đang hiển thị <strong><?= THEMES[$publishedTheme] ?></strong>. Chọn một phiên bản rồi lưu để áp dụng cho mọi khách truy cập. Hai phiên bản dùng chung thông tin và dự án.</p>
-            <div class="choices">
-            <?php foreach(THEMES as $id=>$title): ?>
-                <div class="choice">
-                    <label>
-                        <input type="radio" required name="theme" value="<?= $id ?>" <?= (($error && isset(THEMES[post('theme')]))?post('theme'):$publishedTheme)===$id?'checked':'' ?>>
-                        <strong><?= $title ?></strong>
-                        <img src="<?= asset('/admin/'.$id.'.webp') ?>" alt="">
-                    </label>
-                    <a href="/?theme=<?= $id ?>" target="_blank" rel="noopener">Xem trước <?= strtoupper($id) ?><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></a>
-                </div>
-            <?php endforeach ?>
-            </div>
-            <small>Bản xem trước dùng nội dung đã lưu. Ảnh chibi và góc làm việc chỉ áp dụng cho V2.</small>
-        </fieldset>
-        <?php require __DIR__.'/about-editor.php' ?>
-        <?php require __DIR__.'/projects.php' ?>
-        <details open><summary>Hình ảnh</summary>
-            <p>PNG, JPEG hoặc WebP. Mỗi ảnh tối đa 5 MB hoặc giới hạn máy chủ (<?= esc(ini_get('upload_max_filesize')) ?>). Tổng mỗi lần lưu tối đa <?= esc(ini_get('post_max_size')) ?>.</p>
-            <p>Để video khớp tay nhân vật, hãy giữ nguyên khung chibi 3 × 2 trong suốt, kể cả khoảng trống hai bên. <a href="/assets/bean.webp" download="nhat-bean.webp">Tải ảnh mẫu</a></p>
-            <div class="previews">
-            <?php foreach(IMAGES as $key=>$label): ?>
-                <div>
-                    <label><img src="<?= photo($key) ?>" alt=""><?= $label ?>
-                        <input type="file" name="<?= $key ?>" accept="image/png,image/jpeg,image/webp">
-                    </label>
-                    <?php if(isset($data['images'][$key])): ?><label><input type="checkbox" name="reset_<?= $key ?>" value="1"> Khôi phục ảnh gốc</label><?php endif ?>
-                </div>
-            <?php endforeach ?>
-            </div>
-        </details>
-        <?php foreach(GROUPS as $title=>$group): ?>
-        <details <?= $title==='Trang chủ' || $error?'open':'' ?>><summary><?= $title ?></summary>
-            <div class="fields">
-            <?php foreach($group as $k=>[$label,,$max]):
-                $kind=in_array($k,['github','instagram'])?'url':($k==='email'?'email':'text'); ?>
-                <label><?= $label ?>
-                <?php if($max>=160 && $kind==='text'): ?>
-                <textarea name="<?= $k ?>" maxlength="<?= $max ?>" rows="4" required><?= t($k) ?></textarea>
-                <?php else: ?>
-                <input type="<?= $kind ?>" name="<?= $k ?>" maxlength="<?= $max ?>" value="<?= t($k) ?>" required>
-                <?php endif ?>
-                </label>
-            <?php endforeach ?>
-            </div>
-        </details>
-        <?php endforeach ?>
-        <div class="save"><span>Thay đổi sẽ hiển thị công khai sau khi lưu.</span><button class="pill dark">Lưu thay đổi</button></div>
-    </form>
-    <details><summary>Đổi mật khẩu</summary>
-        <form method="post"><?php hiddenFields('change') ?>
-            <label>Mật khẩu hiện tại<input type="password" autocomplete="current-password" name="password" required></label>
-            <?php passwordFields() ?><button class="pill dark">Cập nhật mật khẩu</button>
-        </form>
-    </details>
+    <?php require __DIR__.'/dashboard.php' ?>
     <?php endif ?>
 </main></body></html>

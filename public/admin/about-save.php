@@ -40,7 +40,7 @@ function readAbout(array $old,array &$musicUploads): array {
                     }else{
                         if($file['error']!==UPLOAD_ERR_OK || $file['size']>24*1024*1024 || !is_uploaded_file($file['tmp_name']))
                             message("Tải MP3 thất bại ở $where. Hãy kiểm tra giới hạn dung lượng.");
-                        if(strtolower(pathinfo($file['name'],PATHINFO_EXTENSION))!=='mp3' ||
+                        if(!class_exists('finfo') || strtolower(pathinfo($file['name'],PATHINFO_EXTENSION))!=='mp3' ||
                             (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name'])!=='audio/mpeg')message("$where cần tệp âm thanh MP3.");
                         $item['file']=bin2hex(random_bytes(16)).'.mp3';
                         $musicUploads[$item['file']]=$file['tmp_name'];

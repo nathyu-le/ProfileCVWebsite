@@ -7,20 +7,20 @@ compose.addEventListener('submit',async e=>{
     if(sendButton.disabled)return;
     const fields=new FormData(compose);
     if(!String(fields.get('name')).trim() || !String(fields.get('message')).trim()){
-        feedback.textContent='Bạn điền tên và nội dung tin nhắn nhé.';
+        feedback.textContent=compose.dataset.incomplete;
         return;
     }
     sendButton.disabled=true;
     const controller=new AbortController();
     const limit=setTimeout(()=>controller.abort(),18000);
-    feedback.textContent='Đang gửi…';
+    feedback.textContent=compose.dataset.sending;
     try{
         const response=await fetch(compose.action,{method:'POST',body:fields,headers:{'X-Portfolio':'contact'},signal:controller.signal});
         const result=await response.json();
         feedback.textContent=result.message;
         if(response.ok) compose.reset();
     }catch{
-        feedback.textContent='Chưa xác nhận được tin nhắn. Bạn có thể gửi qua email bên dưới.';
+        feedback.textContent=compose.dataset.failed;
     }finally{
         clearTimeout(limit);
         sendButton.disabled=false;
@@ -31,13 +31,15 @@ copyEmail.onclick=async()=>{
     const address=document.querySelector('.to-mail span').textContent;
     try {
         await navigator.clipboard.writeText(address);
-        copyEmail.innerHTML='<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>';
-        copyEmail.setAttribute('aria-label','Đã sao chép email');
+        copyEmail.firstElementChild.hidden=true;
+        copyEmail.lastElementChild.hidden=false;
+        copyEmail.setAttribute('aria-label',copyEmail.dataset.copied);
         setTimeout(()=>{
-            copyEmail.querySelector('use').setAttribute('href','/assets/icons.svg#copy');
-            copyEmail.setAttribute('aria-label','Sao chép email');
+            copyEmail.firstElementChild.hidden=false;
+            copyEmail.lastElementChild.hidden=true;
+            copyEmail.setAttribute('aria-label',copyEmail.title);
         },2000);
     }catch{
-        window.prompt('Sao chép email',address);
+        window.prompt(copyEmail.title,address);
     }
 };

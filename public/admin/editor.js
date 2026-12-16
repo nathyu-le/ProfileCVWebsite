@@ -21,7 +21,8 @@ if (form) {
         row.querySelector('img').src=covers[item.id]||'/assets/project.svg';
         row.querySelector('[type=file]').name=item.id;
         row.querySelector('[type=checkbox]').name='reset_'+item.id;
-        for(const el of row.querySelectorAll('[data-key]')) el.value=item[el.dataset.key]||'';
+        for(const el of row.querySelectorAll('[data-key]')) el.value=item[el.dataset.key]||(el.dataset.key==='plain'?'no':'');
+        row.querySelector('[data-icon-value]').value=item.icon||'';
         function sync(){
             row.querySelector('.project-name').textContent=field('title').value.trim()||'Dự án mới';
             const demo=field('mode').value==='demo';
@@ -34,17 +35,18 @@ if (form) {
         for(const button of row.querySelectorAll('[data-move]')) button.onclick=()=>{
             if(button.dataset.move==='1') row.nextElementSibling.after(row);
             else row.previousElementSibling.before(row);
-            dirty=true;
+            form.dispatchEvent(new Event('input',{bubbles:true}));
             refresh();
             row.scrollIntoView({block:'nearest'});
         };
         row.querySelector('[data-remove]').onclick=()=>{
             if(!confirm('Gỡ dự án này khỏi cả hai giao diện khi lưu?'))return;
             row.remove();
-            dirty=true;
+            form.dispatchEvent(new Event('input',{bubbles:true}));
             refresh();
         };
         list.append(row);
+        form.dispatchEvent(new Event('icons'));
         return row;
     }
     JSON.parse(data.value).forEach(add);
@@ -52,7 +54,7 @@ if (form) {
     document.querySelector('#add').onclick=()=>{
         const id='cover_'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
         const row=add({id,mode:'demo'});
-        dirty=true;
+        form.dispatchEvent(new Event('input',{bubbles:true}));
         refresh();
         row.open=true;
         row.querySelector('input').focus();
@@ -62,7 +64,7 @@ if (form) {
     form.addEventListener('invalid', e=>{for(let d=e.target.closest('details');d;d=d.parentElement.closest('details'))d.open=true;},true);
     form.addEventListener('submit', () => {
         const projects=projectRows().map(row=>{
-            const item={id:row.dataset.id};
+            const item={id:row.dataset.id,icon:row.querySelector('[data-icon-value]').value};
             for(const el of row.querySelectorAll('[data-key]')) item[el.dataset.key]=el.value.trim();
             return item;
         });
@@ -72,14 +74,23 @@ if (form) {
         files.forEach(input=>input.disabled=!input.files.length);
         form.elements.uploadCount.value=files.filter(input=>input.files.length).length;
         dirty=false;
-        const button=form.querySelector('.save button');
+        const button=document.querySelector('.save button');
         button.disabled=true;
         button.textContent='Đang lưu…';
     });
     window.addEventListener('beforeunload', e=>{if(dirty){e.preventDefault();e.returnValue='';}});
     form.addEventListener('change',e=>{
         const input=e.target;
-        if(input.type!=='file'||input.closest('#about-settings'))return;
+        if(input.type!=='file'||input.closest('[data-section=tracks],.uploads'))return;
+        if(input.closest('.film-card')){
+            const video=input.closest('.film-card').querySelector('video');
+            const file=input.files[0];
+            video.dataset.original??=video.src;
+            if(video.src.startsWith('blob:'))URL.revokeObjectURL(video.src);
+            video.src=file?URL.createObjectURL(file):video.dataset.original;
+            input.setCustomValidity(file && file.size>25165824?'Chọn MP4 tối đa 24 MB.':'');
+            return;
+        }
         const image=input.parentElement.querySelector('img');
         image.dataset.original??=image.src;
         const file=input.files[0];

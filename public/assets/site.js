@@ -75,7 +75,7 @@ $('#copy').onclick = async () => {
     const notice = $('.mail [role=status]');
     try {
         await navigator.clipboard.writeText($('.mail a').textContent.trim());
-        notice.textContent = 'Đã sao chép email';
+        notice.textContent = $('#copy').dataset.copied;
     } catch {
         notice.textContent = 'Hãy chọn địa chỉ email để sao chép.';
     }

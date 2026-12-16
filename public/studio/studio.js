@@ -126,7 +126,7 @@ async function playDive(){
     return new Promise(resolve=>{
         function step(time){
             const t=film.currentTime/(film.duration||2);
-            if(film.ended || film.error || t>=.999 || time-zero>3300 || reduce.matches){
+            if(film.ended || film.error || t>=.999 || time-zero>Math.min(10000,Math.max(3300,(film.duration||2)*1000+900)) || reduce.matches){
                 film.pause();
                 resolve();
                 return;
@@ -271,7 +271,7 @@ async function closeLaptop(){
             if(playing){
                 show(landing,false);
                 const start=performance.now();
-                while(!fold.ended && !fold.error && fold.currentTime<1.23 && motion() && performance.now()-start<2100)
+                while(!fold.ended && !fold.error && fold.currentTime<(fold.duration||1.375)*.9 && motion() && performance.now()-start<Math.min(10000,Math.max(2100,(fold.duration||1.375)*1000+750)))
                     await new Promise(requestAnimationFrame);
             }
         }catch{ /* A blocked video still opens the form. */ }
@@ -414,7 +414,7 @@ for(const btn of all('[data-open]')){
     const modal=document.getElementById(btn.dataset.open);
     btn.onclick=()=>{
         if(busy)return;
-        if(modal.id==='profile'){openProfile();return;}
+        if(modal.id==='profile'){openProfile(btn);return;}
         modal.showModal();
         chime(1);
         if(motion()) gsap.fromTo(modal,{y:36,rotation:-2,opacity:0},{y:0,rotation:0,opacity:1,duration:.48,ease:'power3.out'});
@@ -426,6 +426,7 @@ for(const btn of all('[data-open]')){
     };
 }
 async function chime(direction) {
+    if(body.dataset.chime==='0')return;
     const Audio = window.AudioContext || window.webkitAudioContext;
     if(!Audio)return;
     try {

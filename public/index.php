@@ -1,8 +1,5 @@
 <?php
 require __DIR__.'/content.php';
-function icon(string $name): string {
-    return '<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#'.$name.'"/></svg>';
-}
 $preview=$_GET['theme']??null;
 if (!is_string($preview) || !isset(THEMES[$preview])) $preview=null;
 if ($preview) header('X-Robots-Tag: noindex, nofollow');
@@ -12,25 +9,24 @@ if (($preview??$publishedTheme)==='v2' && is_file(__DIR__.'/studio/type.css')) {
 }
 function socials(): void { ?>
 <div class="socials">
-    <a class="circle" aria-label="GitHub" href="<?= t('github') ?>" target="_blank" rel="noopener"><?= icon('github-logo') ?></a>
-    <a class="circle" aria-label="Instagram" href="<?= t('instagram') ?>" target="_blank" rel="noopener"><?= icon('instagram-logo') ?></a>
-    <a class="circle" aria-label="Email" href="mailto:<?= t('email') ?>"><?= icon('envelope-simple') ?></a>
+    <?php networks('circle') ?>
+    <a class="circle" aria-label="Email" href="mailto:<?= t('email') ?>"><?= icon('mail') ?></a>
 </div>
 <?php } ?>
 <!doctype html>
-<html lang="vi">
+<html lang="vi" style="<?= themeVars() ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= t('name') ?> · <?= t('role') ?></title>
+<title><?= $data['siteTitle']!==''?t('siteTitle'):t('name').' · '.t('role') ?></title>
 <meta name="description" content="<?= t('hello').' '.t('intro') ?>">
 <meta name="theme-color" content="#f5f4ef">
-<meta property="og:title" content="<?= t('name').' · '.t('role') ?>">
+<meta property="og:title" content="<?= $data['siteTitle']!==''?t('siteTitle'):t('name').' · '.t('role') ?>">
 <meta property="og:description" content="<?= t('intro') ?>">
-<meta property="og:image" content="https://nhatbean.cv<?= photo('coffee') ?>">
+<meta property="og:image" content="https://nhatbean.cv<?= artwork('shareImage') ?>">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://nhatbean.cv/">
-<link rel="icon" href="/assets/logo.svg">
+<link rel="icon" href="<?= artwork('favicon') ?>">
 <link rel="preload" href="/assets/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= asset('/assets/site.css') ?>">
 <script defer src="/assets/gsap.min.js"></script>
@@ -40,7 +36,7 @@ function socials(): void { ?>
 <body>
 <a class="skip" href="#work">Đến dự án</a>
 <header>
-    <a href="#home" aria-label="<?= t('name') ?>"><img class="logo" src="/assets/logo.svg" alt=""></a>
+    <a href="#home" aria-label="<?= t('name') ?>"><img class="logo" src="<?= artwork('logo') ?>" alt=""></a>
     <nav aria-label="Điều hướng">
         <?php foreach(['home','work','about'] as $key): ?>
         <a href="#<?= $key ?>" <?= $key==='home'?'aria-current="location"':'' ?>><?= t($key) ?></a>
@@ -75,7 +71,7 @@ function socials(): void { ?>
     </div>
     <div class="base">
         <?php socials() ?>
-        <div class="location"><span class="dot"></span><?= t('place') ?><time data-zone="<?= t('timezone') ?>"></time></div>
+        <div class="location" <?= $custom['showClock']?'':'hidden' ?>><span class="dot"></span><?= t('place') ?><time data-zone="<?= t('timezone') ?>"></time></div>
     </div>
 </section>
 <section id="work" class="projects">
@@ -83,8 +79,8 @@ function socials(): void { ?>
         <div class="row reveal">
             <h2 class="heading-2"><?= t('featured') ?></h2>
             <div class="controls" <?= $total<2?'hidden':'' ?>>
-                <button class="circle prev" aria-label="Dự án trước"><?= icon('arrow-left') ?></button>
-                <button class="circle next" aria-label="Dự án tiếp theo"><?= icon('arrow-right') ?></button>
+                <button class="circle prev" aria-label="Dự án trước"><?= icon('prev') ?></button>
+                <button class="circle next" aria-label="Dự án tiếp theo"><?= icon('next') ?></button>
             </div>
         </div>
         <div class="showcase" tabindex="0" role="region" aria-label="<?= t('work') ?>" aria-live="polite">
@@ -92,7 +88,7 @@ function socials(): void { ?>
             <article <?= $i!==1?'hidden':'' ?>>
                 <div class="screen">
                     <img loading="lazy" src="<?= cover($project['id']) ?>" alt="Minh họa <?= esc($project['title']) ?>">
-                    <div class="screen-title"><?= esc($project['title']) ?></div>
+                    <div class="screen-title" <?= ($project['plain']??'')==='yes'?'hidden':'' ?>><?= esc($project['title']) ?></div>
                 </div>
                 <div class="project-info">
                     <span class="count"><?= projectNumber($i) ?> <span>/ <?= projectNumber($total) ?></span></span>
@@ -115,12 +111,12 @@ function socials(): void { ?>
             <img src="<?= photo('coffee') ?>" alt="<?= t('coffeeAlt') ?>" loading="lazy">
             <p><?= t('bio') ?></p>
         </article>
-        <article class="tile reveal">
-            <h3><?= icon('code').t('stackLabel') ?></h3>
-            <div class="tags"><?php foreach(explode(',',$data['stack']) as $item): ?><span><?= esc(trim($item)) ?></span><?php endforeach ?></div>
+        <article class="tile reveal" <?= $custom['skills']?'':'hidden' ?>>
+            <h3><?= icon('stack').t('stackLabel') ?></h3>
+            <div class="tags"><?php foreach($custom['skills'] as $item): ?><span><?= $item['icon']?glyph($item['icon']):esc($item['letters']) ?> <?= esc($item['label']) ?></span><?php endforeach ?></div>
         </article>
         <article class="tile school reveal">
-            <h3><?= icon('graduation-cap').t('schoolLabel') ?></h3>
+            <h3><?= icon('school').t('schoolLabel') ?></h3>
             <strong><?= t('school') ?></strong>
             <p><?= t('major') ?></p>
         </article>
@@ -133,12 +129,12 @@ function socials(): void { ?>
         <h2 class="heading-2 reveal"><?= t('invite') ?></h2>
         <div class="mail">
             <a href="mailto:<?= t('email') ?>"><?= t('email') ?><?= icon('arrow-up-right') ?></a>
-            <button class="circle" id="copy" aria-label="Sao chép email"><?= icon('copy') ?></button>
+            <button class="circle" id="copy" aria-label="<?= t('copyLabel') ?>" data-copied="<?= t('copied') ?>"><?= icon('copy') ?></button>
             <span role="status"></span>
         </div>
         <div class="row"><?php socials() ?><a class="pill outline" href="#home"><?= t('back') ?><?= icon('arrow-up') ?></a></div>
         <div class="legal">
-            <span>© <?= date('Y').' '.t('name') ?></span>
+            <span><?= $data['copyright']!==''?t('copyright'):'© '.date('Y').' '.t('name') ?></span>
             <?php foreach(['privacy','terms'] as $key): ?><button data-modal="<?= $key ?>"><?= t($key) ?></button><?php endforeach ?>
         </div>
     </div>

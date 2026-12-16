@@ -5,7 +5,7 @@
     const payload=form.elements.aboutPayload;
     const values=JSON.parse(payload.value);
     const files=JSON.parse(document.querySelector('#saved-songs').dataset.files);
-    const sections=[...settings.querySelectorAll('[data-section]')];
+    const sections=[...form.querySelectorAll('[data-section]')];
     function markChanged(){
         settings.dispatchEvent(new Event('input',{bubbles:true}));
     }
