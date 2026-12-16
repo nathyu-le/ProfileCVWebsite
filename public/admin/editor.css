@@ -20,3 +20,4 @@ details[open] summary{margin-bottom:24px}
 .warning,.success{padding:16px;background:#ffe0d6;color:#742700;border-radius:12px}
 .success{background:#c8f8da;color:#184a21}
 @media(max-width:640px){.fields{grid-template-columns:1fr}main,.login{margin:24px auto}.login,details,.save{padding:16px}.save{font-size:12px}h1{font-size:30px}.row{gap:12px}}
+.row a .icon{width:16px;height:16px;vertical-align:-3px}

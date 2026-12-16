@@ -171,7 +171,7 @@ function passwordFields(): void { ?>
 <main class="<?= $logged?'editor':'login' ?>">
     <div class="row">
         <a href="/" target="_blank" rel="noopener"><img class="logo" src="/assets/logo.svg" alt="Nhat Bean"></a>
-        <a href="/" target="_blank" rel="noopener">Xem website ↗</a>
+        <a href="/" target="_blank" rel="noopener">Xem website <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></a>
         <?php if($logged): ?><form method="post"><?php hiddenFields('logout') ?><button>Đăng xuất</button></form><?php endif ?>
     </div>
     <h1><?= $logged?'Chỉnh sửa portfolio':($creating?'Kích hoạt quản trị':'Đăng nhập') ?></h1>
