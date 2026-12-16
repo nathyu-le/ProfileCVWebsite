@@ -21,6 +21,7 @@
 #profile .about-bar .stop-motion{width:44px}
 #profile .about-bar .see-projects{width:auto;background:var(--accent);color:#082454;padding:0 19px;box-shadow:0 4px 0 #09389ac2;border-color:transparent}
 #profile .about-bar button:hover{background:white;color:var(--dark);transform:translateY(-2px)}
+#profile .about-bar button:focus-visible{outline:2px solid white;outline-offset:4px}
 #profile .stop-motion .g-play,#profile.still .stop-motion .g-pause{display:none}
 #profile.still .stop-motion .g-play{display:block}
 .sky-intro{position:relative;display:grid;grid-template-columns:57% 43%;align-items:center;padding:clamp(44px,5.8dvh,74px) 1% clamp(34px,4.7dvh,60px);min-height:clamp(276px,36dvh,416px)}
@@ -93,7 +94,7 @@
 .watch{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px}
 .watch span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yt-slot iframe{display:block;margin-top:10px;width:100%;height:clamp(200px,15vw,270px);border:0;border-radius:10px}
-.audio-status:not(:empty){font-size:13px;text-align:center;margin-top:5px}
+.audio-status:not(:empty){font-size:13px;line-height:1.35;color:var(--accent);margin-top:4px;overflow-wrap:anywhere}
 .phase-count{color:var(--blue);font:600 13px var(--mono);white-space:nowrap}
 .phase-body{margin-block:auto;padding:16px 0;display:grid;align-items:center}
 .phase{grid-area:1/1;min-width:0;overflow-wrap:anywhere}

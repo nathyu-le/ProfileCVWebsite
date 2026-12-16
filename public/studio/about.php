@@ -69,7 +69,10 @@ $trackData=array_map(fn($track)=>['title'=>$track['title'],'detail'=>$track['det
                         <div class="vinyl"><img src="<?= artwork('album') ?>" alt=""></div>
                         <img class="sleeve" src="<?= artwork('album') ?>" alt="">
                     </div>
-                    <div class="song-info"><strong></strong><span></span></div>
+                    <div class="song-info">
+                        <strong></strong><span></span>
+                        <div class="audio-status" role="status"></div>
+                    </div>
                 </div>
                 <div class="yt-slot" hidden></div>
                 <div class="scrub">
@@ -81,7 +84,6 @@ $trackData=array_map(fn($track)=>['title'=>$track['title'],'detail'=>$track['det
                     <a class="watch" href="https://www.youtube.com/" rel="noopener" target="_blank" hidden><span></span><?= icon('arrow-up-right') ?></a>
                     <button class="next-song" aria-label="Bài sau" <?= count($trackData)===1?'hidden':'' ?>><?= symbol('skip') ?></button>
                 </div>
-                <span class="audio-status" role="status"></span>
             </section>
             <?php endif ?>
             <?php if($profile['process']): ?>
