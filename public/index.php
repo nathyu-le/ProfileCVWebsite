@@ -62,7 +62,7 @@ function socials(): void { ?>
         <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6" stroke="currentColor" stroke-width="6"/></svg>
         <h2 class="heading-5"><?= t('hello') ?></h2>
         <p><?= t('intro') ?></p>
-        <a class="pill outline" href="#work"><?= t('action') ?><?= icon('arrow-down') ?></a>
+        <a class="pill outline" href="<?= $total?'#work':'#contact' ?>"><?= t($total?'action':'contact') ?><?= icon('arrow-down') ?></a>
     </div>
     <div class="print-wrap">
         <button class="print" data-modal="avatar" aria-label="Xem ảnh <?= t('caption') ?>">
@@ -82,27 +82,28 @@ function socials(): void { ?>
     <div class="wrap">
         <div class="row reveal">
             <h2 class="heading-2"><?= t('featured') ?></h2>
-            <div class="controls">
+            <div class="controls" <?= $total<2?'hidden':'' ?>>
                 <button class="circle prev" aria-label="Dự án trước"><?= icon('arrow-left') ?></button>
                 <button class="circle next" aria-label="Dự án tiếp theo"><?= icon('arrow-right') ?></button>
             </div>
         </div>
         <div class="showcase" tabindex="0" role="region" aria-label="<?= t('work') ?>" aria-live="polite">
-        <?php foreach([1,2,3] as $i): ?>
+        <?php foreach($projects as $pos=>$project): $i=$pos+1; $mode=$project['mode']; ?>
             <article <?= $i!==1?'hidden':'' ?>>
                 <div class="screen">
-                    <img loading="lazy" src="<?= photo('cover'.$i) ?>" alt="Minh họa <?= t('p'.$i) ?>">
-                    <div class="screen-title"><?= t('p'.$i) ?></div>
+                    <img loading="lazy" src="<?= cover($project['id']) ?>" alt="Minh họa <?= esc($project['title']) ?>">
+                    <div class="screen-title"><?= esc($project['title']) ?></div>
                 </div>
                 <div class="project-info">
-                    <span class="count">0<?= $i ?> <span>/ 03</span></span>
-                    <h3><?= t('p'.$i) ?></h3>
-                    <b><?= t('tech'.$i) ?></b>
-                    <p><?= t('desc'.$i) ?></p>
-                    <a class="pill" href="<?= t('url'.$i) ?>" target="_blank" rel="noopener"><?= t('source') ?><?= icon('arrow-up-right') ?></a>
+                    <span class="count"><?= projectNumber($i) ?> <span>/ <?= projectNumber($total) ?></span></span>
+                    <h3><?= esc($project['title']) ?></h3>
+                    <b><?= esc($project['tech']) ?></b>
+                    <p><?= esc($project['description']) ?></p>
+                    <a class="pill" href="<?= esc($project[$mode]) ?>" target="_blank" rel="noopener"><?= t($mode) ?><?= icon('arrow-up-right') ?></a>
                 </div>
             </article>
         <?php endforeach ?>
+        <?php if(!$total): ?><a class="pill" href="#contact"><?= t('contact') ?></a><?php endif ?>
         </div>
     </div>
 </section>

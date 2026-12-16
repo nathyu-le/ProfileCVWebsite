@@ -11,9 +11,6 @@ const GROUPS = [
         'prev'=>['Nút lùi','Trước',18],
         'next'=>['Nút tiến','Tiếp theo',18],
         'heroAlt'=>['Mô tả cảnh mở đầu','Nhân vật minh họa cầm laptop và điện thoại trong studio xanh dương',180],
-        'cta1'=>['Dự án 01 · Chức năng','Quét mã, gọi món tại bàn.',90],
-        'cta2'=>['Dự án 02 · Chức năng','Đặt xe cho chuyến đi của bạn.',90],
-        'cta3'=>['Dự án 03 · Chức năng','Thực đơn hôm nay.',90],
     ],
     'Trang chủ' => [
         'name'=>['Tên hiển thị','Nhat Bean',24],
@@ -33,9 +30,41 @@ const GROUPS = [
         'about'=>['Giới thiệu','Về mình',24],
         'contact'=>['Liên hệ','Liên hệ',24],
     ],
-    'Dự án' => [
+    'Nhãn dự án' => [
         'featured'=>['Tiêu đề','Dự án chọn lọc',60],
-        'source'=>['Nút mở dự án','Xem mã nguồn',40],
+        'source'=>['Nút mã nguồn','Xem mã nguồn',40],
+        'demo'=>['Nút demo','Xem demo',40],
+    ],
+    'Về mình' => [
+        'tagline'=>['Câu chuyện','Mình thích viết code từ lớp 8. Giờ mình dùng nó để giải quyết những việc nhỏ mỗi ngày.',240],
+        'bio'=>['Giới thiệu','Mình là Nhật Huy, còn gọi là Nhat Bean. Mình học Kỹ thuật phần mềm tại VNUK, Đà Nẵng. Khi làm một ứng dụng, mình thích bắt đầu từ một câu hỏi rất cụ thể. Ví dụ, khách đang ngồi ở bàn có thể gọi món bằng mấy lần chạm?',600],
+        'stackLabel'=>['Nhãn công nghệ','Công nghệ mình dùng',60],
+        'stack'=>['Danh sách, cách nhau bằng dấu phẩy','JavaScript, TypeScript, PHP, React Native, MySQL, Git',200],
+        'schoolLabel'=>['Nhãn học vấn','Học vấn',40],
+        'school'=>['Trường','VNUK',100],
+        'major'=>['Ngành','Kỹ thuật phần mềm',100],
+    ],
+    'Liên hệ' => [
+        'sendLabel'=>['Nút gửi','Gửi tin nhắn',40],
+        'writeLabel'=>['Tiêu đề biểu mẫu','Gửi mình một lời nhắn',68],
+        'emailHint'=>['Gợi ý tin nhắn','Kể mình nghe về dự án của bạn…',110],
+        'invite'=>['Lời mời','Cùng làm dự án nhé?',100],
+        'email'=>['Email hiển thị và nhận tin nhắn','m4rt1nsaken@gmail.com',200],
+        'github'=>['GitHub','https://github.com/nathyu-le',250],
+        'instagram'=>['Instagram','https://instagram.com/m4rt1n',250],
+        'back'=>['Nút lên đầu trang','Lên đầu trang',32],
+        'privacy'=>['Quyền riêng tư','Quyền riêng tư',40],
+        'privacyText'=>['Nội dung quyền riêng tư','Trang công khai không sử dụng cookie phân tích. Máy chủ có thể ghi nhật ký truy cập. Trang quản trị dùng cookie phiên để bảo vệ đăng nhập. Khi bạn mở liên kết ngoài, chính sách của trang đích sẽ áp dụng.',900],
+        'terms'=>['Điều khoản','Điều khoản',40],
+        'termsText'=>['Nội dung điều khoản','Ảnh dự án là hình minh họa. Xem giấy phép trong từng kho mã nguồn trước khi sử dụng lại. Vui lòng liên hệ với mình nếu bạn muốn dùng hình ảnh hoặc nội dung trên website này.',900],
+    ],
+];
+const IMAGES = ['bean'=>'V2 · Chibi tách nền (3 × 2)','desk'=>'V2 · Góc làm việc (3 × 2)','portrait'=>'Ảnh chân dung (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Avatar vuông và ảnh trên thẻ V2','call'=>'V2 · Chibi liên hệ (2 × 3)'];
+// Defaults and old flat field names are used only until the first list save.
+const LEGACY = [
+        'cta1'=>['Dự án 01 · Chức năng','Quét mã, gọi món tại bàn.',90],
+        'cta2'=>['Dự án 02 · Chức năng','Đặt xe cho chuyến đi của bạn.',90],
+        'cta3'=>['Dự án 03 · Chức năng','Thực đơn hôm nay.',90],
         'p1'=>['Tên dự án 01','Menu QR',60],
         'tech1'=>['Công nghệ 01','PHP · AI',90],
         'desc1'=>['Mô tả 01','Khách quét mã tại bàn để xem thực đơn, hỏi chatbot về món ăn và gửi đơn thẳng đến nhà hàng.',400],
@@ -48,35 +77,32 @@ const GROUPS = [
         'tech3'=>['Công nghệ 03','PHP · MariaDB · DevOps',90],
         'desc3'=>['Mô tả 03','Đồ án DevOps trong bốn tuần. Mình xây dựng website để quán ăn quản lý thực đơn và thử nghiệm quy trình triển khai qua từng phiên bản.',400],
         'url3'=>['Liên kết 03','https://github.com/nathyu-le/DevopQLYFood',250],
-    ],
-    'Về mình' => [
-        'tagline'=>['Câu chuyện','Mình thích viết code từ lớp 8. Giờ mình dùng nó để giải quyết những việc nhỏ mỗi ngày.',240],
-        'bio'=>['Giới thiệu','Mình là Nhật Huy, còn gọi là Nhat Bean. Mình học Kỹ thuật phần mềm tại VNUK, Đà Nẵng. Khi làm một ứng dụng, mình thích bắt đầu từ một câu hỏi rất cụ thể. Ví dụ, khách đang ngồi ở bàn có thể gọi món bằng mấy lần chạm?',600],
-        'stackLabel'=>['Nhãn công nghệ','Công nghệ mình dùng',60],
-        'stack'=>['Danh sách, cách nhau bằng dấu phẩy','JavaScript, TypeScript, PHP, React Native, MySQL, Git',200],
-        'schoolLabel'=>['Nhãn học vấn','Học vấn',40],
-        'school'=>['Trường','VNUK',100],
-        'major'=>['Ngành','Kỹ thuật phần mềm',100],
-    ],
-    'Liên hệ' => [
-        'invite'=>['Lời mời','Cùng làm dự án nhé?',100],
-        'email'=>['Email','m4rt1nsaken@gmail.com',200],
-        'github'=>['GitHub','https://github.com/nathyu-le',250],
-        'instagram'=>['Instagram','https://instagram.com/m4rt1n',250],
-        'back'=>['Nút lên đầu trang','Lên đầu trang',32],
-        'privacy'=>['Quyền riêng tư','Quyền riêng tư',40],
-        'privacyText'=>['Nội dung quyền riêng tư','Trang công khai không sử dụng cookie phân tích. Máy chủ có thể ghi nhật ký truy cập. Trang quản trị dùng cookie phiên để bảo vệ đăng nhập. Khi bạn mở liên kết ngoài, chính sách của trang đích sẽ áp dụng.',900],
-        'terms'=>['Điều khoản','Điều khoản',40],
-        'termsText'=>['Nội dung điều khoản','Ảnh dự án là hình minh họa. Xem giấy phép trong từng kho mã nguồn trước khi sử dụng lại. Vui lòng liên hệ với mình nếu bạn muốn dùng hình ảnh hoặc nội dung trên website này.',900],
-    ],
 ];
-const IMAGES = ['bean'=>'V2 · Chibi tách nền (3 × 2)','desk'=>'V2 · Góc làm việc (3 × 2)','portrait'=>'Ảnh chân dung (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Avatar vuông và ảnh trên thẻ V2','cover1'=>'Bìa dự án 01','cover2'=>'Bìa dự án 02','cover3'=>'Bìa dự án 03'];
+function projectsFrom(array $state): array {
+    if(isset($state['projects'])) return $state['projects'];
+    $list=[];
+    foreach([1,2,3] as $n) {
+        $item=['id'=>'cover'.$n,'mode'=>'source','demo'=>''];
+        foreach(['title'=>'p','tech'=>'tech','description'=>'desc','cta'=>'cta','source'=>'url'] as $key=>$prefix)
+            $item[$key]=$state[$prefix.$n]??LEGACY[$prefix.$n][1];
+        $list[]=$item;
+    }
+    return $list;
+}
+function projectNumber(int $n): string {return str_pad((string)$n,2,'0',STR_PAD_LEFT);}
+function cover(string $id): string {
+    global $data;
+    if(isset($data['images'][$id]) || in_array($id,['cover1','cover2','cover3'],true)) return photo($id);
+    return '/assets/project.svg';
+}
 function esc(string $s): string {return htmlspecialchars($s,ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8');}
 function currentData(): array {
     $file=STATE.'/content.json';
     return is_file($file) ? json_decode(file_get_contents($file),true,32,JSON_THROW_ON_ERROR) : [];
 }
 $data=currentData();
+$projects=projectsFrom($data);
+$total=count($projects);
 $publishedTheme=isset(THEMES[$data['theme']??'']) ? $data['theme'] : 'v2';
 foreach(GROUPS as $group) foreach($group as $key=>$spec) $data[$key]??=$spec[1];
 function t(string $key): string {global $data; return esc($data[$key]);}

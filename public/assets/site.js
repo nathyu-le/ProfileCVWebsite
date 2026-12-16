@@ -34,6 +34,7 @@ const shots = all('.showcase article');
 const showcase = $('.showcase');
 let selected = 0;
 function changeProject(direction) {
+    if(shots.length<2)return;
     shots[selected].hidden = true;
     selected = (selected + direction + shots.length) % shots.length;
     const active = shots[selected];

@@ -21,15 +21,16 @@ if (!defined('STATE')) {http_response_code(404);exit;}
     <link rel="stylesheet" href="<?= asset('/studio/studio.css') ?>">
     <script defer src="/assets/gsap.min.js"></script>
     <script defer src="<?= asset('/studio/studio.js') ?>"></script>
+    <script defer src="<?= asset('/studio/contact.js') ?>"></script>
 </head>
 <body>
 <nav aria-label="Điều hướng">
     <button class="logo" data-back aria-label="<?= t('home') ?>"><img src="/assets/logo.svg" alt=""></button>
     <button class="tag about" data-open="profile"><?= t('about') ?></button>
-    <button class="tag projects" data-enter><?= t('work') ?> <sup>03</sup></button>
+    <button class="tag projects" data-enter <?= !$total?'hidden':'' ?>><?= t('work') ?> <sup><?= projectNumber($total) ?></sup></button>
     <button class="word-logo" data-back><?= t('name') ?></button>
     <a class="tag github" href="<?= t('github') ?>" target="_blank" rel="noopener">GitHub <?= icon('arrow-up-right') ?></a>
-    <button class="tag contact" data-open="contact"><?= t('contact') ?> <?= icon('arrow-up-right') ?></button>
+    <button class="tag contact" data-contact><?= t('contact') ?> <?= icon('arrow-up-right') ?></button>
 </nav>
 <main>
     <section class="intro" aria-label="<?= t('home') ?>">
@@ -43,8 +44,8 @@ if (!defined('STATE')) {http_response_code(404);exit;}
         <img class="desk" src="<?= photo('desk') ?>" alt="">
         <div class="character">
             <img class="cut" src="<?= photo('bean') ?>" fetchpriority="high" alt="<?= t('heroAlt') ?>">
-            <button class="phone" data-open="contact" aria-label="<?= t('contact') ?>"></button>
-            <button class="laptop-hit" data-enter aria-label="<?= t('action') ?>"><span class="stickers">&lt;/&gt;</span></button>
+            <button class="phone" data-contact aria-label="<?= t('contact') ?>"></button>
+            <button class="laptop-hit" data-enter aria-label="<?= t($total?'action':'contact') ?>"><span class="stickers">&lt;/&gt;</span></button>
             <svg class="rays" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="7" aria-hidden="true"><path d="M52 29 46 5M35 38 11 21M31 54 6 59"/></svg>
         </div>
         <div class="signature">
@@ -79,11 +80,12 @@ if (!defined('STATE')) {http_response_code(404);exit;}
         </div>
         <button class="hint" data-enter>
             <span class="mouse"></span>
-            <span><?= t('dive') ?></span>
+            <span><?= t($total?'dive':'contact') ?></span>
         </button>
     </section>
     <div class="studio-light"></div>
     <video class="dive" src="<?= asset('/studio/flight.mp4') ?>" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video class="fold" src="<?= asset('/studio/close.mp4') ?>" muted playsinline preload="metadata" aria-hidden="true" hidden></video>
     <div class="camera">
         <img class="landing" src="<?= asset('/studio/laptop.webp') ?>" alt="">
         <section class="display" inert aria-label="<?= t('featured') ?>">
@@ -93,20 +95,20 @@ if (!defined('STATE')) {http_response_code(404);exit;}
                 <button data-tab="code" aria-pressed="false"><?= icon('code') ?>project.json</button>
                 <button class="pause" aria-label="Tạm dừng chuyển động" aria-pressed="false"></button>
             </div>
-            <?php for ($i=1;$i<=3;$i++): ?>
-            <article class="slide s<?= $i ?>" <?= $i===1?'':'hidden' ?>>
-                <button class="demo" aria-label="<?= t('next') ?>">
-                    <img class="art" src="<?= photo('cover'.$i) ?>" alt="<?= t('p'.$i) ?>">
-                    <span class="sample-brand"><span class="mark"><?= ['','✳','»','✽'][$i] ?></span><?= t('p'.$i) ?></span>
-                    <span class="mock-title"><?= t('cta'.$i) ?></span>
-                    <span class="mock-cta"><?= icon('arrow-right') ?></span>
-                    <span class="index">0<?= $i ?> / 03</span>
-                </button>
+            <?php foreach($projects as $pos=>$project): $i=$pos+1; $mode=$project['mode']; ?>
+            <article class="slide s<?= ($pos%3)+1 ?>" <?= $i===1?'':'hidden' ?>>
+                <a class="demo" href="<?= esc($project[$mode]) ?>" target="_blank" rel="noopener" aria-label="<?= t($mode).' · '.esc($project['title']) ?>">
+                    <img class="art" loading="<?= $pos<2?'eager':'lazy' ?>" src="<?= cover($project['id']) ?>" alt="<?= esc($project['title']) ?>">
+                    <span class="sample-brand"><span class="mark"><?= ['✳','»','✽'][$pos%3] ?></span><?= esc($project['title']) ?></span>
+                    <span class="mock-title"><?= esc($project['cta']?:$project['title']) ?></span>
+                    <span class="mock-cta"><?= icon('arrow-up-right') ?></span>
+                    <span class="index"><?= projectNumber($i) ?> / <?= projectNumber($total) ?></span>
+                </a>
                 <div class="code" hidden>
-                    <pre tabindex="0"><span class="dim">// <?= t('name') ?> · 0<?= $i ?> / 03</span>
+                    <pre tabindex="0"><span class="dim">// <?= t('name') ?> · <?= projectNumber($i) ?> / <?= projectNumber($total) ?></span>
 {
 <?php
-$meta=['name'=>$data['p'.$i],'stack'=>array_map('trim',explode('·',$data['tech'.$i])),'description'=>$data['desc'.$i],'url'=>$data['url'.$i]];
+$meta=['name'=>$project['title'],'stack'=>array_map('trim',explode('·',$project['tech'])),'description'=>$project['description'],'url'=>$project[$mode]];
 foreach ($meta as $key=>$value): ?>
   <span class="property">"<?= $key ?>"</span>: <span class="value"><?= esc(json_encode($value,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)) ?></span><?= $key==='url'?'':',' ?>
 
@@ -114,32 +116,33 @@ foreach ($meta as $key=>$value): ?>
 }</pre>
                 </div>
             </article>
-            <?php endfor ?>
+            <?php endforeach ?>
             <div class="flash"></div>
         </section>
     </div>
     <section class="cases" inert aria-label="<?= t('work') ?>">
         <div class="records" aria-live="polite">
-        <?php for($i=1;$i<=3;$i++): ?>
+        <?php foreach($projects as $pos=>$project): $i=$pos+1; $mode=$project['mode']; ?>
             <article class="record" <?= $i===1?'':'hidden' ?>>
                 <div class="ticket">
                     <div class="perfs"></div>
-                    <small><?= t('featured') ?> <b>0<?= $i ?> / 03</b></small>
-                    <h2><?= t('p'.$i) ?></h2>
-                    <div class="tech"><?= t('tech'.$i) ?></div>
+                    <small><?= t('featured') ?> <b><?= projectNumber($i) ?> / <?= projectNumber($total) ?></b></small>
+                    <h2><?= esc($project['title']) ?></h2>
+                    <div class="tech"><?= esc($project['tech']) ?></div>
                     <div class="perfs"></div>
                 </div>
                 <div class="description">
-                    <span>// <?= t('p'.$i) ?></span>
-                    <p tabindex="0"><?= t('desc'.$i) ?></p>
-                    <a href="<?= t('url'.$i) ?>" target="_blank" rel="noopener"><?= t('source') ?> <?= icon('arrow-up-right') ?></a>
+                    <span>// <?= esc($project['title']) ?></span>
+                    <p tabindex="0"><?= esc($project['description']) ?></p>
+                    <a href="<?= esc($project[$mode]) ?>" target="_blank" rel="noopener"><?= t($mode) ?> <?= icon('arrow-up-right') ?></a>
                 </div>
             </article>
-        <?php endfor ?>
+        <?php endforeach ?>
         </div>
         <button class="step prev"><?= icon('arrow-left') ?><span data-home="<?= t('home') ?>"><?= t('prev') ?></span></button>
         <button class="step next"><span><?= t('next') ?></span><?= icon('arrow-right') ?></button>
     </section>
+    <?php require __DIR__.'/contact.php' ?>
 </main>
 <footer>
     <span class="local"><i></i><?= t('place') ?><time data-zone="<?= t('timezone') ?>"></time></span>
@@ -155,18 +158,7 @@ foreach ($meta as $key=>$value): ?>
     </div>
     <h3><?= t('stackLabel') ?></h3>
     <div class="stack"><?php foreach(explode(',',$data['stack']) as $item): ?><span><?= esc(trim($item)) ?></span><?php endforeach ?></div>
-    <button class="open-project" data-enter><?= t('action') ?> <?= icon('arrow-right') ?></button>
-</dialog>
-<dialog id="contact" aria-labelledby="contact-title">
-    <form method="dialog"><button aria-label="Đóng"><?= icon('x') ?></button></form>
-    <div class="file-name"><?= icon('envelope-simple').' '.t('contact') ?></div>
-    <h2 id="contact-title"><?= t('invite') ?></h2>
-    <p><?= t('intro') ?></p>
-    <div class="email"><a href="mailto:<?= t('email') ?>"><?= t('email') ?></a><button class="copy" aria-label="Sao chép email"><?= icon('copy') ?></button></div>
-    <div class="networks"><a href="<?= t('github') ?>" target="_blank" rel="noopener">GitHub <?= icon('arrow-up-right') ?></a>
-    <a href="<?= t('instagram') ?>" target="_blank" rel="noopener">Instagram <?= icon('arrow-up-right') ?></a></div>
-    <div class="fine"><?php foreach(['privacy','terms'] as $key): ?><details><summary><?= t($key) ?></summary><p><?= t($key.'Text') ?></p></details><?php endforeach ?></div>
-    <span role="status"></span>
+    <button class="open-project" data-enter><?= t($total?'action':'contact') ?> <?= icon('arrow-right') ?></button>
 </dialog>
 <noscript><p><?= t('hello').' '.t('intro') ?> <a href="/?theme=v1"><?= t('work') ?></a></p></noscript>
 </body></html>

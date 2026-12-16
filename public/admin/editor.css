@@ -36,3 +36,23 @@ details[open] summary{margin-bottom:24px}
 .themes small{display:block;color:#555}
 @media(max-width:640px){.themes{padding:16px}.choices{grid-template-columns:1fr}}
 details a{color:#1656ce;text-decoration:underline}
+.manager{padding:24px;background:white;border-radius:16px;margin-bottom:16px}
+.manager h2{font-size:24px;letter-spacing:-.04em}
+#quantity,.kind,.number{font-size:13px;background:#e6efff;color:#0c42ae;border-radius:24px;padding:5px 10px;vertical-align:middle}
+.project{padding:16px;background:#f6f7fb;border:1px solid #e2e7ed;scroll-margin-top:12px}
+.project summary{font-size:17px;overflow-wrap:anywhere}
+.project .kind{float:right}
+.project .number{margin-right:6px;background:#18243e;color:white}
+.project select{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;font-size:16px;border:var(--border);background:white;border-radius:12px}
+.project label:has(input:required):before{content:'* ';color:#b23d08}
+.tools{display:flex;gap:6px;margin-bottom:14px}
+.tools button{border-radius:10px;background:white;padding:7px 12px;font-size:14px}
+.tools button:disabled{opacity:.45;cursor:default}
+.tools [data-remove]{margin-left:auto;color:#9c2310}
+.manager button:not(:disabled):hover{background:#154ed2;color:white}
+.project .previews{display:block;min-width:0}
+.project img{width:100%;background:#e3e8f2}
+@media(max-width:640px){.manager{padding:14px}.manager h2{font-size:19px}.manager .pill{font-size:13px;padding:10px}.project{padding:12px}.project summary{font-size:15px}.tools button{font-size:12px;padding:9px}.project .kind{float:none;margin-left:4px}}
+.letter{padding:16px;border-top:1px solid #e2e7ed;overflow-wrap:anywhere}
+.letter small{display:block;color:#5c6881;margin-top:5px}
+.letter p{margin-bottom:0}

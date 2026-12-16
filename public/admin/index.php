@@ -71,13 +71,38 @@ function validateText(): array {
     foreach(GROUPS as $group) foreach($group as $key=>[$label,,$max]) {
         $value=trim(post($key));
         if ($value==='' || !preg_match('//u',$value) || preg_match_all('/./us',$value)>$max) message("Kiểm tra mục “$label” (tối đa $max ký tự).");
-        if(in_array($key,['github','instagram','url1','url2','url3'],true) &&
+        if(in_array($key,['github','instagram'],true) &&
            (!filter_var($value,FILTER_VALIDATE_URL) || parse_url($value,PHP_URL_SCHEME)!=='https')) message("$label phải là liên kết HTTPS.");
         if($key==='email' && !filter_var($value,FILTER_VALIDATE_EMAIL)) message('Địa chỉ email không hợp lệ.');
         if($key==='timezone' && !in_array($value,timezone_identifiers_list(),true)) message('Múi giờ không hợp lệ. Ví dụ Asia/Ho_Chi_Minh.');
         $result[$key]=$value;
     }
     return $result;
+}
+function projectList(): array {
+    $items=json_decode(post('projectList'),true,8);
+    if(!is_array($items) || !array_is_list($items)) message('Danh sách dự án không hợp lệ. Hãy tải lại trang.');
+    $result=[];
+    foreach($items as $i=>$item) {
+        $n=$i+1;
+        $id=$item['id']??null;
+        if(!is_string($id) || !preg_match('/^cover(?:[123]|_[a-f0-9]{24})$/D',$id) || isset($result[$id]))
+            message("Mã dự án $n không hợp lệ.");
+        $mode=$item['mode']??'';
+        if(!in_array($mode,['demo','source'],true)) message("Chọn loại liên kết dự án $n.");
+        $row=['id'=>$id,'mode'=>$mode];
+        foreach(['title'=>60,'tech'=>90,'cta'=>90,'description'=>400,'demo'=>1000,'source'=>1000] as $key=>$max){
+            $v=is_string($item[$key]??null)?trim($item[$key]):'';
+            if(($v==='' && in_array($key,['title',$mode],true)) || !preg_match('//u',$v) || preg_match_all('/./us',$v)>$max)
+                message("Kiểm tra tên, nội dung và đường dẫn dự án $n.");
+            if($v!=='' && in_array($key,['demo','source'],true) &&
+               (!filter_var($v,FILTER_VALIDATE_URL) || parse_url($v,PHP_URL_SCHEME)!=='https' || parse_url($v,PHP_URL_USER)!==null))
+                message("Liên kết dự án $n phải là HTTPS hợp lệ.");
+            $row[$key]=$v;
+        }
+        $result[$id]=$row;
+    }
+    return array_values($result);
 }
 function saveContent(): void {
     $old=currentData();
@@ -88,8 +113,13 @@ function saveContent(): void {
     $result+=$old;
     if (!isset(THEMES[$result['theme']])) message('Hãy chọn V1 hoặc V2.');
     $result['images']=$old['images']??[];
+    $result['projects']=projectList();
+    $images=IMAGES;
+    foreach($result['projects'] as $project) $images[$project['id']]='Bìa '.$project['title'];
+    foreach(projectsFrom($old) as $project)
+        if(!isset($images[$project['id']])) unset($result['images'][$project['id']]);
     $uploads=[];
-    foreach(IMAGES as $key=>$label) {
+    foreach($images as $key=>$label) {
         $file=$_FILES[$key]??null;
         if (post('reset_'.$key)==='1') unset($result['images'][$key]);
         if (!$file || $file['error']===UPLOAD_ERR_NO_FILE) continue;
@@ -101,6 +131,7 @@ function saveContent(): void {
         $uploads[$name]=$file['tmp_name'];
         $result['images'][$key]=$name;
     }
+    if(count($uploads)!==(int)post('uploadCount')) message('Số ảnh vượt giới hạn hosting. Hãy lưu ảnh theo từng nhóm nhỏ.');
     if ($uploads && !is_dir(STATE.'/images') && !mkdir(STATE.'/images',0700)) message('Không tạo được thư mục ảnh.');
     foreach($uploads as $name=>$tmp) if(!move_uploaded_file($tmp,STATE.'/images/'.$name)) message('Không lưu được ảnh.');
     $json=json_encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT);
@@ -190,7 +221,8 @@ function passwordFields(): void { ?>
         <button class="pill dark"><?= $creating?'Đặt mật khẩu':'Đăng nhập' ?></button>
     </form>
     <?php else: ?>
-    <form id="content" method="post" enctype="multipart/form-data">
+    <?php require __DIR__.'/inbox.php' ?>
+    <form id="content"  method="post" enctype="multipart/form-data">
         <?php hiddenFields('save') ?>
         <input type="hidden" name="revision" value="<?= esc($posted && post('operation')==='save'?post('revision'):revision(currentData())) ?>">
         <fieldset class="themes">
@@ -210,6 +242,7 @@ function passwordFields(): void { ?>
             </div>
             <small>Bản xem trước dùng nội dung đã lưu. Ảnh chibi và góc làm việc chỉ áp dụng cho V2.</small>
         </fieldset>
+        <?php require __DIR__.'/projects.php' ?>
         <details open><summary>Hình ảnh</summary>
             <p>PNG, JPEG hoặc WebP. Mỗi ảnh tối đa 5 MB hoặc giới hạn máy chủ (<?= esc(ini_get('upload_max_filesize')) ?>). Tổng mỗi lần lưu tối đa <?= esc(ini_get('post_max_size')) ?>.</p>
             <p>Để video khớp tay nhân vật, hãy giữ nguyên khung chibi 3 × 2 trong suốt, kể cả khoảng trống hai bên. <a href="/assets/bean.webp" download="nhat-bean.webp">Tải ảnh mẫu</a></p>
@@ -228,7 +261,7 @@ function passwordFields(): void { ?>
         <details <?= $title==='Trang chủ' || $error?'open':'' ?>><summary><?= $title ?></summary>
             <div class="fields">
             <?php foreach($group as $k=>[$label,,$max]):
-                $kind=in_array($k,['github','instagram','url1','url2','url3'])?'url':($k==='email'?'email':'text'); ?>
+                $kind=in_array($k,['github','instagram'])?'url':($k==='email'?'email':'text'); ?>
                 <label><?= $label ?>
                 <?php if($max>=160 && $kind==='text'): ?>
                 <textarea name="<?= $k ?>" maxlength="<?= $max ?>" rows="4" required><?= t($k) ?></textarea>

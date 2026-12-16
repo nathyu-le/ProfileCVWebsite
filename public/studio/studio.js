@@ -9,6 +9,9 @@ const camera = $('.camera');
 const film = $('.dive');
 const screenView = $('.display');
 const landing = $('.landing'), hero = $('.intro'), light = $('.studio-light');
+const contact=$('#contact'), fold=$('.fold');
+const nextLabel=$('.next span').textContent;
+let contacting=false;
 const records = all('.record'), slides = all('.slide');
 
 const previousLabel = $('.prev span').textContent;
@@ -37,6 +40,7 @@ function fit() {
     if (writing.offsetWidth > $('.signature').clientWidth) {
         writing.style.fontSize=parseFloat(getComputedStyle(writing).fontSize) * $('.signature').clientWidth/writing.offsetWidth+'px';
     }
+    if(!slides.length)return;
     const mock = slides[current].querySelector('.mock-title');
     mock.style.fontSize='';
     let size=parseFloat(getComputedStyle(mock).fontSize);
@@ -150,6 +154,7 @@ function updateProject(index){
         record.hidden=i!==index;
         slides[i].hidden=i!==index;
     });
+    $('.next span').textContent=index===slides.length-1?$('.contact').textContent.trim():nextLabel;
     $('.prev span').textContent=current ? previousLabel : $('.prev span').dataset.home;
     $('.projects').setAttribute('aria-current','page');
 }
@@ -158,7 +163,7 @@ function playDemo(){
     demoTween=null;
     const art=slides[current].querySelector('.art');
     if (window.gsap) gsap.set(art,{clearProps:'transform'});
-    if (!motion() || paused || !viewing || slides[current].querySelector('.demo').hidden) return;
+    if (!motion() || contacting || paused || !viewing || slides[current].querySelector('.demo').hidden) return;
     demoTween=gsap.fromTo(art,{scale:1.02},{scale:1.15,duration:8,yoyo:true,repeat:-1,ease:'sine.inOut'});
 }
 function tab(name){
@@ -186,13 +191,13 @@ function finish() {
     body.classList.remove('busy');
     fit();
 }
-async function dive(){
+async function dive(index=0){
     enter();
     intro?.progress(1);
     sway?.kill(); swing?.kill();
     hero.inert=true;
     viewing=true;
-    updateProject(0);
+    updateProject(index);
     tab('preview');
     fit();
     if(motion()){
@@ -251,25 +256,117 @@ async function swap(n){
     caseIn();
     if (motion()) await later(460);
 }
+async function closeLaptop(){
+    // The first frame is rendered using the same model and camera as the end of the dive.
+    const rect=camera.getBoundingClientRect();
+    fold.style.transform='translate3d('+rect.left+'px,'+rect.top+'px,0) scale('+rect.width/1600+')';
+    fold.style.maskImage='linear-gradient(transparent,black 5%,black 96%,transparent),linear-gradient(90deg,transparent,black 5%,black 95%,transparent)';
+    fold.style.maskComposite='intersect';
+    await gsap.to([screenView,'.cases'],{opacity:0,duration:.24});
+    if(!fold.error){
+        fold.hidden=false;
+        fold.currentTime=0;
+        try{
+            const playing=await Promise.race([fold.play().then(()=>true),later(650).then(()=>false)]);
+            if(playing){
+                show(landing,false);
+                const start=performance.now();
+                while(!fold.ended && !fold.error && fold.currentTime<1.23 && motion() && performance.now()-start<2100)
+                    await new Promise(requestAnimationFrame);
+            }
+        }catch{ /* A blocked video still opens the form. */ }
+        fold.pause();
+        fold.hidden=true;
+    }
+    if(landing.style.visibility!=='hidden'){
+        await gsap.to(landing,{scale:.25,opacity:0,duration:.32,clearProps:'transform'});
+    }
+}
+async function writeMessage(){
+    if(contacting)return;
+    enter();
+    intro?.progress(1);
+    demoTween?.kill();
+    sway?.kill();swing?.kill();
+    contacting=true;
+    if(location.hash!=='#contact')history.replaceState(null,'','#contact');
+    hero.inert=screenView.inert=$('.cases').inert=true;
+    if(viewing && motion())await closeLaptop();
+    [screenView,'.cases',landing].forEach(el=>show(el,false));
+    body.classList.remove('viewing');
+    body.classList.add('contacting');
+    $('.projects').removeAttribute('aria-current');
+    $('.contact').setAttribute('aria-current','page');
+    contact.hidden=false;
+    contact.scrollTop=0;
+    if(motion()){
+        const timeline=gsap.timeline({defaults:{ease:'power3.out'}});
+        timeline.from(contact,{opacity:0,duration:.4,clearProps:'opacity'})
+            .from('.caller',{y:80,scale:.62,rotation:-7,duration:.72,ease:'back.out(1.3)',clearProps:'transform'},.04)
+            .from('.greeting h2',{opacity:0,y:24,duration:.5,clearProps:'transform,opacity'},.16)
+            .from('.stationery',{x:portrait.matches?0:62,y:36,rotation:3,opacity:0,duration:.63,clearProps:'transform,opacity'},.25)
+            .from('.plane',{x:-115,y:55,rotation:-24,opacity:0,duration:.57,clearProps:'transform,opacity'},.41);
+        await timeline;
+    }
+    show(hero,false);
+    contact.inert=false;
+    $('#contact-title').focus({preventScroll:true});
+}
+async function leaveContact(index){
+    contact.inert=true;
+    contacting=false;
+    if(location.hash==='#contact')history.replaceState(null,'',location.pathname+location.search);
+    $('.contact').removeAttribute('aria-current');
+    body.classList.remove('contacting');
+    if(index>=0 && slides.length){
+        viewing=true;
+        updateProject(index);
+        tab('preview');
+        light.style.opacity=1;
+        [screenView,'.cases',landing].forEach(el=>show(el,true));
+        body.classList.add('viewing');
+        fit();
+        if(motion())gsap.fromTo(camera,{scale:destination().scale*.76,opacity:0},{scale:destination().scale,opacity:1,duration:.56,ease:'power3.out',clearProps:'opacity'});
+        caseIn();
+    }else{
+        viewing=false;
+        light.style.opacity=0;
+        if(window.gsap)gsap.set(['h1','.signature','.hint','.stickers','.rays','.lanyard','.swing'],{clearProps:'transform,opacity'});
+        show(hero,true);
+        idle();
+    }
+    if(motion())await gsap.to(contact,{opacity:0,duration:.42,clearProps:'opacity'});
+    contact.hidden=true;
+    hero.inert=viewing;
+    $('.cases').inert=screenView.inert=!viewing;
+    (viewing?$('.next'):$('.logo')).focus({preventScroll:true});
+}
 async function navigate(direction) {
-    if (busy || $('dialog[open]') || (!viewing && direction<1)) return;
+    if(busy || $('dialog[open]'))return;
+    if(!viewing && !contacting && typeof direction==='number' && direction<1)return;
+    if(contacting && (direction==='contact'||direction===1))return;
     busy=true;
     body.classList.add('busy');
     chime(direction);
     try {
-        if (!viewing) await dive();
-        else if (direction===0 || (current===0 && direction<0)) await home();
-        else await swap((current+direction+slides.length)%slides.length);
+        if(contacting) await leaveContact(direction===0?-1:direction==='first'?0:slides.length-1);
+        else if(direction==='contact'||!slides.length)await writeMessage();
+        else if(!viewing)await dive();
+        else if(direction==='first'){tab('preview');if(current)await swap(0);}
+        else if(direction===0 || (current===0 && direction<0))await home();
+        else if(current===slides.length-1 && direction>0)await writeMessage();
+        else await swap(current+direction);
     } finally {finish();}
 }
 for(const btn of all('[data-enter]')) btn.onclick=()=>{
     $('dialog[open]')?.close();
-    if(!viewing) navigate(1);
-    else if(!busy) {tab('preview');if(current!==0) navigate(slides.length-current);}
+    navigate('first');
 };
+for(const btn of all('[data-contact]')) btn.onclick=()=>navigate('contact');
+$('.return').onclick=()=>navigate(-1);
 for(const btn of all('[data-back]')) btn.onclick=()=>navigate(0);
 for(const btn of all('[data-tab]')) btn.onclick=()=>{tab(btn.dataset.tab);chime(1);};
-for(const btn of all('.demo,.next')) btn.onclick=()=>navigate(1);
+$('.next').onclick=()=>navigate(1);
 $('.prev').onclick=()=>navigate(-1);
 $('.pause').onclick=()=>{
     paused=!paused;
@@ -280,12 +377,14 @@ $('.pause').onclick=()=>{
     else playDemo();
 };
 function scrollable(el){
+    if(el.closest('input,textarea,select'))return true;
     const box=el.closest('.description p, pre');
     return box && box.scrollHeight>box.clientHeight;
 }
 let lastWheel=0;
 addEventListener('wheel',e=>{
     if (e.ctrlKey || $('dialog[open]') || scrollable(e.target)) return;
+    if(contacting && (contact.scrollTop>0 || e.deltaY>0))return;
     e.preventDefault();
     const dy=e.deltaY*(e.deltaMode===1?18:1);
     const now=performance.now();
@@ -295,17 +394,18 @@ addEventListener('wheel',e=>{
 },{passive:false});
 let finger;
 addEventListener('touchstart',e=>{
-    finger=e.touches.length===1 && !scrollable(e.target) && !$('dialog[open]') ? e.touches[0] : null;
+    finger=(!contacting||contact.scrollTop<=0) && e.touches.length===1 && !scrollable(e.target) && !$('dialog[open]') ? e.touches[0] : null;
 },{passive:true});
 addEventListener('touchend',e=>{
     if(!finger || window.visualViewport?.scale>1) return;
     const dx=finger.clientX-e.changedTouches[0].clientX,dy=finger.clientY-e.changedTouches[0].clientY;
     finger=null;
-    const d=viewing && Math.abs(dx)>Math.abs(dy)?dx:dy;
+    const d=viewing && !contacting && Math.abs(dx)>Math.abs(dy)?dx:dy;
     if(Math.abs(d)>40) navigate(Math.sign(d));
 });
 addEventListener('keydown',e=>{
     if(e.metaKey||e.ctrlKey||e.altKey||$('dialog[open]')||scrollable(e.target)) return;
+    if(contacting && contact.scrollHeight>contact.clientHeight && (contact.scrollTop>0 || ['PageDown','ArrowDown','Space'].includes(e.code)) && e.code!=='Escape')return;
     if(e.code==='Space' && e.target.closest('button,a')) return;
     const direction={ArrowDown:1,ArrowRight:1,PageDown:1,Space:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1,Escape:0,Home:0}[e.code];
     if(direction!==undefined){e.preventDefault();if(!e.repeat) navigate(direction);}
@@ -323,12 +423,6 @@ for(const btn of all('[data-open]')){
         if(e.target===modal && (e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom)) modal.close();
     };
 }
-$('.copy').onclick=async()=>{
-    const status=$('#contact [role=status]');
-    try {await navigator.clipboard.writeText($('.email a').textContent);status.textContent='Đã sao chép email.';}
-    catch {status.textContent='Hãy chọn địa chỉ email để sao chép.';}
-    setTimeout(()=>status.textContent='',2500);
-};
 function chime(direction) {
     if(!soundEnabled || !audio) return;
     const notes = direction>0 ? [392,587,784] : [587,392];
@@ -351,3 +445,9 @@ $('.sound').onclick=()=>{
     $('.sound span+span').textContent=soundEnabled?'Sound on':'Sound off';
     chime(1);
 };
+
+function openContactLink(){
+    if(location.hash==='#contact' && !contacting)navigate('contact');
+}
+addEventListener('hashchange',openContactLink);
+openContactLink();

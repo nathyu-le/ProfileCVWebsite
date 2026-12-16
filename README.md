@@ -5,13 +5,13 @@ Portfolio tiếng Việt tại [nhatbean.cv](https://nhatbean.cv/), chạy PHP 8
 ## Chọn giao diện
 
 - [V1 · Chân dung](https://nhatbean.cv/?theme=v1) giữ giao diện cuộn, ảnh quay lưng và bố cục bento. Tag Git `v1` lưu mã trước khi thêm bộ chọn.
-- [V2 · Blue Studio](https://nhatbean.cv/?theme=v2) mở dự án trong màn hình laptop. Cuộn xuống, vuốt lên hoặc chọn Dự án. Chuyển dự án bằng các nút, phím mũi tên, cuộn, vuốt hoặc bấm ảnh trên laptop. Chọn project.json để xem thông tin kỹ thuật. Dùng Esc hoặc logo để quay lại. Thẻ đeo mở phần giới thiệu. Mặc định tắt âm thanh.
+- [V2 · Blue Studio](https://nhatbean.cv/?theme=v2) mở dự án trong màn hình laptop. Cuộn xuống, vuốt lên hoặc chọn Dự án. Chuyển dự án bằng các nút, phím mũi tên, cuộn hoặc vuốt. Bấm ảnh trên laptop hoặc liên kết cạnh ảnh để mở demo hoặc mã nguồn đã chọn. Cuộn qua dự án cuối để mở phần [liên hệ](https://nhatbean.cv/?theme=v2#contact). Chọn project.json để xem thông tin kỹ thuật. Dùng Esc hoặc logo để quay lại. Thẻ đeo mở phần giới thiệu. Mặc định tắt âm thanh.
 - Tại **Quản trị → Giao diện website**, chọn thẻ rồi **Lưu thay đổi** để công khai lựa chọn. Các URL có `?theme=` chỉ hiển thị bản xem trước với nội dung đã lưu, không ghi cấu hình và không được lập chỉ mục.
 - V2 là mặc định khi dữ liệu cũ chưa có trường theme. Hai phiên bản đọc chung dữ liệu và ảnh. Mục Giao diện V2 quản lý nhãn trên thẻ và nội dung minh họa riêng. Trước khi quay lại mã gốc bằng Git, hãy sao lưu dữ liệu của bạn. Để đổi giao diện chỉ cần dùng trang quản trị.
 
 V2 dùng ảnh chibi và góc làm việc riêng trong **Hình ảnh**. Hãy dùng PNG hoặc WebP trong suốt 3:2, giữ nguyên khoảng trống hai bên từ ảnh mẫu. Đặt laptop trong khoảng 55–74% chiều rộng và 56–72% chiều cao tính từ góc trên trái để giữ đúng điểm bắt đầu video. Bấm điện thoại để mở liên hệ, thẻ DEV để mở hồ sơ. Phiên bản cũ lưu trong tag `v2-laptop-dive`.
 
-Video, ảnh và font được phục vụ từ chính hosting. Tệp `tools/flight.html` dựng mô hình laptop, `python tools/render.py` tạo lại 96 khung hình, clip MP4 và ảnh cuối nếu cần sửa chuyển động. Công cụ dựng cần Chromium, Playwright cho Python và FFmpeg. Hosting chỉ cần các tệp có sẵn trong public. Khi video không phát được, GSAP chuyển thẳng tới màn hình dự án. Nếu hệ thống yêu cầu giảm chuyển động, trang bỏ qua hiệu ứng. Xem giấy phép phông chữ tại public/studio/licenses.txt.
+Video, ảnh và font được phục vụ từ chính hosting. Chạy `python tools/render.py --close` để dựng lại video gập máy 66 khung hình. Tệp `tools/flight.html` dựng mô hình laptop, `python tools/render.py` tạo lại 96 khung hình, clip MP4 và ảnh cuối nếu cần sửa chuyển động. Công cụ dựng cần Chromium, Playwright cho Python và FFmpeg. Hosting chỉ cần các tệp có sẵn trong public. Khi video không phát được, GSAP chuyển thẳng tới màn hình dự án. Nếu hệ thống yêu cầu giảm chuyển động, trang bỏ qua hiệu ứng. Xem giấy phép phông chữ tại public/studio/licenses.txt.
 
 ## Chạy thử
 
@@ -29,7 +29,11 @@ Mở [trang chủ](http://127.0.0.1:8123) và [quản trị](http://127.0.0.1:81
 
 Trong File Manager, bật **Settings → Show Hidden Files**. Thư mục riêng `~/.nhatbean` nằm cùng cấp với public_html. Dùng mã một lần trong activation.txt để đặt mật khẩu tại [/admin/](https://nhatbean.cv/admin/). Dùng mật khẩu riêng cho portfolio. Nếu quên, chủ hosting có thể chuyển password.hash ra vị trí riêng an toàn, tạo mã ngẫu nhiên mới tối thiểu 24 ký tự trong activation.txt rồi kích hoạt lại. Không đưa các tệp này vào Git hay thư mục public_html.
 
-Chỉnh chữ và tối đa ba dự án trong các mục tương ứng. Chọn ảnh WebP, JPEG hoặc PNG tối đa 5 MB và 24 megapixel, trong giới hạn PHP trên máy chủ. Ảnh chính nên là PNG hoặc WebP tách nền tỉ lệ 4:5, avatar vuông, ảnh dự án nằm ngang. Bấm **Lưu thay đổi** để xuất bản. Hãy sao lưu content.json và images trước khi thay đổi lớn. Ảnh tải lên sẽ được gỡ khi thay bằng ảnh khác hoặc khôi phục ảnh gốc.
+Trong **Dự án**, bấm **+ Thêm dự án** rồi điền tên, mô tả, ảnh bìa và liên kết HTTPS. Mỗi dự án lưu hai đường dẫn riêng. Mục **Nút hiển thị** quyết định liên kết công khai. Dự án mới mặc định mở demo. Ba dự án từ phiên bản trước được chuyển tự động với liên kết mã nguồn hiện có. Dùng **Lên**, **Xuống** và **Xóa dự án** để sửa danh sách trước khi lưu. Có thể để danh sách trống. Không có giới hạn số dự án trong mã ứng dụng. Giới hạn dung lượng và số ảnh của PHP áp dụng cho mỗi lần lưu.
+
+Trong **Liên hệ**, trường email vừa hiển thị công khai vừa nhận thông báo từ form V2. Tin được lưu vào `~/.nhatbean/inbox.json` trước khi PHP gọi `mail()`. Hộp thư trong admin hiển thị tối đa 500 tin gần nhất. Trạng thái chuyển đến máy chủ email không xác nhận việc vào hộp thư đến. Người gửi thông báo là `portfolio@nhatbean.cv`, địa chỉ trả lời là email khách nhập. Form giới hạn 4 tin cho mỗi địa chỉ mạng và 60 tin toàn trang mỗi 15 phút. Ảnh **V2 · Chibi liên hệ** nên dùng ảnh trong suốt tỷ lệ 2:3.
+
+Chọn ảnh WebP, JPEG hoặc PNG tối đa 5 MB và 24 megapixel, trong giới hạn PHP trên máy chủ. Ảnh chính nên là PNG hoặc WebP tách nền tỉ lệ 4:5, avatar vuông, ảnh dự án nằm ngang. Bấm **Lưu thay đổi** để xuất bản. Hãy sao lưu content.json và images trước khi thay đổi lớn. Ảnh tải lên sẽ được gỡ khi thay bằng ảnh khác hoặc khôi phục ảnh gốc.
 
 ## Triển khai
 
