@@ -5,7 +5,7 @@ Portfolio tiếng Việt tại [nhatbean.cv](https://nhatbean.cv/), chạy PHP 8
 ## Chọn giao diện
 
 - [V1 · Chân dung](https://nhatbean.cv/?theme=v1) giữ giao diện cuộn, ảnh quay lưng và bố cục bento. Tag Git `v1` lưu mã trước khi thêm bộ chọn.
-- [V2 · Blue Studio](https://nhatbean.cv/?theme=v2) mở dự án trong màn hình laptop. Cuộn xuống, vuốt lên hoặc chọn Dự án. Chuyển dự án bằng các nút, phím mũi tên, cuộn hoặc vuốt. Bấm ảnh trên laptop hoặc liên kết cạnh ảnh để mở demo hoặc mã nguồn đã chọn. Cuộn qua dự án cuối để mở phần [liên hệ](https://nhatbean.cv/?theme=v2#contact). Chọn project.json để xem thông tin kỹ thuật. Dùng Esc hoặc logo để quay lại. Thẻ đeo mở phần giới thiệu. Mặc định tắt âm thanh.
+- [V2 · Blue Studio](https://nhatbean.cv/?theme=v2) mở dự án trong màn hình laptop. Cuộn xuống, vuốt lên hoặc chọn Dự án. Chuyển dự án bằng các nút, phím mũi tên, cuộn hoặc vuốt. Bấm ảnh trên laptop hoặc liên kết cạnh ảnh để mở demo hoặc mã nguồn đã chọn. Cuộn qua dự án cuối để mở phần [liên hệ](https://nhatbean.cv/?theme=v2#contact). Chọn project.json để xem thông tin kỹ thuật. Dùng Esc hoặc logo để quay lại. Thẻ đeo mở phần giới thiệu. Hiệu ứng âm thanh tự bật khi trình duyệt cho phép phát âm thanh.
 - Tại **Quản trị → Giao diện website**, chọn thẻ rồi **Lưu thay đổi** để công khai lựa chọn. Các URL có `?theme=` chỉ hiển thị bản xem trước với nội dung đã lưu, không ghi cấu hình và không được lập chỉ mục.
 - V2 là mặc định khi dữ liệu cũ chưa có trường theme. Hai phiên bản đọc chung dữ liệu và ảnh. Mục Giao diện V2 quản lý nhãn trên thẻ và nội dung minh họa riêng. Trước khi quay lại mã gốc bằng Git, hãy sao lưu dữ liệu của bạn. Để đổi giao diện chỉ cần dùng trang quản trị.
 

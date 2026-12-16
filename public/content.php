@@ -6,7 +6,6 @@ const GROUPS = [
     'Giao diện V2' => [
         'pass'=>['Tiêu đề thẻ','Developer Pass',32],
         'edition'=>['Năm trên thẻ','2026',8],
-        'dive'=>['Lời mời cuộn','Cuộn để xem dự án',48],
         'preview'=>['Nhãn bản minh họa','Minh họa',30],
         'prev'=>['Nút lùi','Trước',18],
         'next'=>['Nút tiến','Tiếp theo',18],

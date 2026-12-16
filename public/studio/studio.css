@@ -68,23 +68,15 @@ h1 text{font:900 278px var(--ui);letter-spacing:-.04em;word-spacing:.72em}
 .id strong{font-size:10cqw;text-transform:uppercase;line-height:1;letter-spacing:-.03em;text-align:center;overflow-wrap:anywhere}
 .id .line{justify-content:center;margin-top:2.5cqw;border-top:1px dotted}
 .barcode{background:repeating-linear-gradient(90deg,currentColor 0 .65cqw,transparent .65cqw 1.5cqw,currentColor 1.5cqw 3cqw,transparent 3cqw 4cqw,currentColor 4cqw 5cqw,transparent 5cqw 6.2cqw,currentColor 6.2cqw 8.4cqw,transparent 8.4cqw 9cqw);margin-top:auto;height:10cqw}
-.hint{position:absolute;bottom:max(32px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:700 12px/1.4 var(--ui);letter-spacing:.15em;text-transform:uppercase;text-shadow:0 2px 12px #000;white-space:nowrap}
+.hint{position:absolute;z-index:2;bottom:max(3dvh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:grid;place-items:center;width:48px;height:48px}
 .hint:active{transform:translateX(-50%) scale(.98)}
-.mouse{width:22px;height:34px;border:1.6px solid white;border-radius:20px;display:flex;justify-content:center;padding-top:6px;box-shadow:0 1px 6px #0002}
+.mouse{width:22px;height:34px;border:1.6px solid white;border-radius:20px;display:flex;justify-content:center;padding-top:6px;box-shadow:0 1px 5px #0a215066;background:#0a215055}
 .mouse:before{content:"";height:7px;width:3px;background:var(--accent);border-radius:2px;animation:roll 1.7s var(--ease) infinite}
 @keyframes roll{0%{transform:translateY(0);opacity:0}20%{opacity:1}to{transform:translateY(12px);opacity:0}}
 footer{bottom:max(30px,env(safe-area-inset-bottom));justify-content:space-between;color:var(--ink);font:650 14px/1 var(--ui)}
-.local,.sound,.wave{display:flex;align-items:center;gap:10px}
+.local{display:flex;align-items:center;gap:10px}
 .local i{width:9px;height:9px;border-radius:50%;background:#1d5bf5;box-shadow:0 0 0 4px #1c54ff22}
 .local time{font:600 12px var(--mono);padding-left:10px;border-left:1px solid #1015126b}
-.sound{padding:12px 0;min-width:100px;justify-content:flex-end}
-.wave{gap:3px;height:16px}
-.wave i{height:6px;width:2px;background:currentColor}
-.wave i:nth-child(2){height:12px;animation-delay:-.3s}
-.wave i:nth-child(3){height:18px;animation-delay:-.7s}
-.wave i:nth-child(4){height:10px;animation-delay:-.5s}
-.sound[aria-pressed=true] i{animation-name:beat;animation-duration:.44s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
-@keyframes beat{from{transform:scaleY(.4)}to{transform:scaleY(1.2)}}
 .dive,.landing,.display,.cases{visibility:hidden;opacity:0}
 .studio-light{position:absolute;inset:0;background:#d9ebff;opacity:0;pointer-events:none}
 .camera,.dive{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
@@ -176,14 +168,12 @@ noscript a{text-decoration:underline}
  .github .icon,.projects sup{display:none}
  .tag .icon{width:16px;height:16px}
  .word-logo{display:none}
- .hint{font-size:10px;letter-spacing:.1em;gap:6px;bottom:max(22px,env(safe-area-inset-bottom))}
  .mouse{height:26px;width:17px;padding-top:4px}
  footer{bottom:max(20px,env(safe-area-inset-bottom));font-size:12px}
  .local{display:grid;grid-template-columns:auto auto;gap:4px 6px}
  .local time{grid-column:2;border:none;padding:0;font-size:10px}
  .local i{width:6px;height:6px}
- .sound{min-width:40px;padding:10px 4px}
- .sound span+span,.viewing footer{display:none}
+ .viewing footer{display:none}
  .cases{display:flex;flex-direction:column;align-items:center;padding:0 var(--pad)}
  .records{position:relative;width:min(100%,550px);top:max(76px,10dvh)}
  .ticket{position:relative;top:auto;right:auto;margin:auto;width:min(84%,360px);padding:8px 12px;transform:rotate(1.6deg)}
@@ -205,7 +195,6 @@ noscript a{text-decoration:underline}
 }
 @media(max-width:365px){
  .tag{padding:7px;font-size:12px}
- .hint{max-width:124px;white-space:normal}
  .local{font-size:10px}
 }
 @media(max-height:580px) and (orientation:landscape){
@@ -214,8 +203,7 @@ noscript a{text-decoration:underline}
  .logo{width:36px}
  .tag{min-height:30px;font-size:13px;padding:4px 10px}
  .word-logo{font-size:14px}
- footer,.hint{bottom:10px;font-size:11px}
- .hint{gap:4px}
+ footer{bottom:10px;font-size:11px}
  .mouse{height:22px;width:15px}
  .ticket{top:60px;padding:6px 10px;width:min(24vw,230px)}
  .ticket h2{font-size:22px;padding-block:6px}
@@ -241,7 +229,6 @@ nav:not(.settled) button,nav:not(.settled) a{transition:none}
 }
 @media(max-width:1024px) and (orientation:portrait){
  .local{padding:8px 10px}
- .sound{color:#143577;background:#ffffffed;border-radius:50%;justify-content:center}
  .code pre{font-size:32px}
  .tabs .pause{margin-left:auto}
 }
@@ -260,7 +247,6 @@ nav:not(.settled) button,nav:not(.settled) a{transition:none}
  .description{font-size:11px;width:calc(var(--side) + 24px)}
  .description span{font-size:11px}
  .description a{font-size:11px}
- .hint{font-size:9px}
 }
 @media (scripting:enabled) and (prefers-reduced-motion:no-preference) {
  body:not(.entered) :is(.tag,.logo,h1,.signature,.hint,.lanyard,footer) {animation:guard 4s step-end both}
@@ -274,7 +260,6 @@ nav:not(.settled) button,nav:not(.settled) a{transition:none}
 .viewing .github{margin-left:auto}
 .viewing .tag{box-shadow:0 3px 0 #1c488225}
 .mock-title{top:27%}
-.hint{z-index:2;text-shadow:0 1px 4px #000,0 0 10px #000}
 .signature{color:#ffea87;text-shadow:0 3px 2px #13378c99}
 @media(min-aspect-ratio:2/1){.lanyard{right:9%}.signature{width:29vw}.character{top:12%}}
 @media(max-aspect-ratio:3/2) and (orientation:landscape){
@@ -295,21 +280,17 @@ nav:not(.settled) button,nav:not(.settled) a{transition:none}
  .rays{top:23%;left:28%}
 }
 @media(max-height:580px) and (orientation:landscape){
- .hint{bottom:8px}.local{padding:6px 9px}
+ .local{padding:6px 9px}
 }
 .zooming nav,.zooming footer,.zooming .local{opacity:0;transition:opacity .28s}
 @media(orientation:landscape){
  .signature{top:calc(var(--title-top) + var(--title-height) * .82);left:4.5vw;width:25vw}
- .hint{bottom:3dvh}
 }
 @media(max-width:1024px) and (orientation:portrait){
  .desk{z-index:1;left:-4vw;width:46vw;bottom:-2%}
- .hint{bottom:6.5dvh}
  .rays{left:28%;top:23%}
 }
 @media(max-aspect-ratio:3/5){
- .hint{bottom:max(7dvh,58px);background:#122456c9;padding:10px 15px;border-radius:25px;gap:8px;flex-direction:row}
- .mouse{height:21px;width:13px;padding-top:1px}
  .desk{bottom:0}
  .character{bottom:min(5dvh,calc(58dvh - var(--size)*.59))}
 }

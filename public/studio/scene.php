@@ -78,9 +78,8 @@ if (!defined('STATE')) {http_response_code(404);exit;}
                 </button>
             </div>
         </div>
-        <button class="hint" data-enter>
-            <span class="mouse"></span>
-            <span><?= t($total?'dive':'contact') ?></span>
+        <button class="hint" data-enter aria-label="<?= t($total?'action':'contact') ?>">
+            <span class="mouse" aria-hidden="true"></span>
         </button>
     </section>
     <div class="studio-light"></div>
@@ -146,7 +145,6 @@ foreach ($meta as $key=>$value): ?>
 </main>
 <footer>
     <span class="local"><i></i><?= t('place') ?><time data-zone="<?= t('timezone') ?>"></time></span>
-    <button class="sound" aria-pressed="false" aria-label="Âm thanh"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
 </footer>
 <dialog id="profile" aria-labelledby="profile-title">
     <form method="dialog"><button aria-label="Đóng"><?= icon('x') ?></button></form>

@@ -17,7 +17,7 @@ const records = all('.record'), slides = all('.slide');
 const previousLabel = $('.prev span').textContent;
 let current = 0, busy = false, viewing = false, ready = false, paused = false;
 let demoTween, sway, swing, titleFit;
-let soundEnabled = false, audio;
+let audio;
 const motion = () => !reduce.matches && !!window.gsap;
 
 // The projected display in the last frame is 1114 × 683 on a 1600 × 1100 canvas.
@@ -423,8 +423,20 @@ for(const btn of all('[data-open]')){
         if(e.target===modal && (e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom)) modal.close();
     };
 }
-function chime(direction) {
-    if(!soundEnabled || !audio) return;
+async function chime(direction) {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if(!Audio)return;
+    try {
+        audio??=new Audio();
+        if(audio.state!=='running'){
+            // Some browsers defer playback until a tap, click or keypress.
+            const requested=performance.now();
+            await audio.resume();
+            if(audio.state!=='running' || performance.now()-requested>350)return;
+        }
+    } catch {
+        return;
+    }
     const notes = direction>0 ? [392,587,784] : [587,392];
     notes.forEach((freq,i)=>{
         const osc=audio.createOscillator(), gain=audio.createGain(), t=audio.currentTime+.055*i;
@@ -436,15 +448,6 @@ function chime(direction) {
         osc.start(t); osc.stop(t+.25);
     });
 }
-if(!window.AudioContext) $('.sound').hidden=true;
-$('.sound').onclick=()=>{
-    audio??=new AudioContext();
-    audio.resume();
-    soundEnabled=!soundEnabled;
-    $('.sound').setAttribute('aria-pressed',String(soundEnabled));
-    $('.sound span+span').textContent=soundEnabled?'Sound on':'Sound off';
-    chime(1);
-};
 
 function openContactLink(){
     if(location.hash==='#contact' && !contacting)navigate('contact');
