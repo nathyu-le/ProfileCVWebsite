@@ -113,7 +113,9 @@ foreach(GROUPS as $group) foreach($group as $key=>$spec) $data[$key]??=$spec[1];
 function t(string $key): string {global $data; return esc($data[$key]);}
 function photo(string $key): string {
     global $data;
-    return isset($data['images'][$key]) ? '/media.php?file='.rawurlencode($data['images'][$key]) : '/assets/'.$key.'.webp';
+    if(isset($data['images'][$key]))return '/media.php?file='.rawurlencode($data['images'][$key]);
+    $path='/assets/'.$key.'.webp';
+    return in_array($key,['cloudcoder','danang'],true)?asset($path):$path;
 }
 function asset(string $path): string {
     return $path.'?v='.filemtime(__DIR__.$path);

@@ -47,7 +47,7 @@ function trackSource(array $track): string {
     return match($track['type']){
         'youtube'=>youtubeVideo($track['url'])??'',
         'mp3'=>'/music.php?file='.$track['file'],
-        default=>'/studio/han-river.mp3'
+        default=>asset('/studio/han-river.mp3')
     };
 }
 $profile=aboutFrom($data);
