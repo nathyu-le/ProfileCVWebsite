@@ -6,7 +6,7 @@ h1{position:static;font:600 36px/1.1 Geist,sans-serif;letter-spacing:-.05em;text
 p{color:#555;margin:16px 0}
 code{color:#a83409}
 label{display:block;font-size:14px;font-weight:550;margin-bottom:16px}
-input:not([type=checkbox]),textarea{display:block;font:400 16px/1.4 Geist,sans-serif;padding:12px;border:var(--border);border-radius:12px;width:100%;margin-top:4px;resize:vertical;color:var(--ink);background:white}
+input:not([type=checkbox],[type=radio]),textarea{display:block;font:400 16px/1.4 Geist,sans-serif;padding:12px;border:var(--border);border-radius:12px;width:100%;margin-top:4px;resize:vertical;color:var(--ink);background:white}
 input[type=file]{font-size:12px}
 details,.save{background:#fff;border-radius:16px;margin-bottom:12px;padding:24px}
 summary{font-size:20px;font-weight:600;cursor:pointer}
@@ -21,3 +21,18 @@ details[open] summary{margin-bottom:24px}
 .success{background:#c8f8da;color:#184a21}
 @media(max-width:640px){.fields{grid-template-columns:1fr}main,.login{margin:24px auto}.login,details,.save{padding:16px}.save{font-size:12px}h1{font-size:30px}.row{gap:12px}}
 .row a .icon{width:16px;height:16px;vertical-align:-3px}
+.themes{min-width:0;border:0;padding:24px;margin:0 0 16px;background:white;border-radius:16px}
+.themes legend{float:left;font-size:20px;font-weight:600;padding:0;margin-bottom:8px}
+.themes p{clear:both}
+.choices{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:16px 0}
+.choice{border:2px solid #ebeae4;padding:16px;border-radius:16px}
+.choice:has(:checked){border-color:var(--orange);background:#fff8f5}
+.choice label{cursor:pointer;font-size:16px}
+.choice input{accent-color:var(--orange);width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px}
+.choice img{aspect-ratio:1.6;border-radius:8px;margin-top:12px}
+.choice a{display:inline-flex;font-size:14px;align-items:center;gap:4px;font-weight:600}
+.choice a:hover{text-decoration:underline}
+.choice .icon{width:16px;height:16px}
+.themes small{display:block;color:#555}
+@media(max-width:640px){.themes{padding:16px}.choices{grid-template-columns:1fr}}
+.personal{display:flex;align-items:center;gap:8px;font-size:16px;margin:16px 0 4px}.personal input{width:18px;height:18px;accent-color:var(--orange)}

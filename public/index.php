@@ -3,6 +3,13 @@ require __DIR__.'/content.php';
 function icon(string $name): string {
     return '<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#'.$name.'"/></svg>';
 }
+$preview=$_GET['theme']??null;
+if (!is_string($preview) || !isset(THEMES[$preview])) $preview=null;
+if ($preview) header('X-Robots-Tag: noindex, nofollow');
+if (($preview??$publishedTheme)==='v2' && is_file(__DIR__.'/studio/type.css')) {
+    require __DIR__.'/studio/scene.php';
+    exit;
+}
 function socials(): void { ?>
 <div class="socials">
     <a class="circle" aria-label="GitHub" href="<?= t('github') ?>" target="_blank" rel="noopener"><?= icon('github-logo') ?></a>

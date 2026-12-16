@@ -83,6 +83,9 @@ function saveContent(): void {
     $old=currentData();
     if (!hash_equals(revision($old),post('revision'))) message('Nội dung đã thay đổi ở cửa sổ khác. Tải lại trước khi lưu.');
     $result=validateText();
+    $result['theme']=post('theme');
+    $result['personalHero']=post('personalHero')==='1';
+    if (!isset(THEMES[$result['theme']])) message('Hãy chọn V1 hoặc V2.');
     $result['images']=$old['images']??[];
     $uploads=[];
     foreach(IMAGES as $key=>$label) {
@@ -189,6 +192,28 @@ function passwordFields(): void { ?>
     <form id="content" method="post" enctype="multipart/form-data">
         <?php hiddenFields('save') ?>
         <input type="hidden" name="revision" value="<?= esc($posted && post('operation')==='save'?post('revision'):revision(currentData())) ?>">
+        <fieldset class="themes">
+            <legend>Giao diện website</legend>
+            <p>Đang hiển thị <strong><?= THEMES[$publishedTheme] ?></strong>. Chọn một phiên bản rồi lưu để áp dụng cho mọi khách truy cập. Hai phiên bản dùng chung thông tin và dự án.</p>
+            <div class="choices">
+            <?php foreach(THEMES as $id=>$title): ?>
+                <div class="choice">
+                    <label>
+                        <input type="radio" required name="theme" value="<?= $id ?>" <?= (($error && isset(THEMES[post('theme')]))?post('theme'):$publishedTheme)===$id?'checked':'' ?>>
+                        <strong><?= $title ?></strong>
+                        <img src="<?= asset('/admin/'.$id.'.webp') ?>" alt="">
+                    </label>
+                    <a href="/?theme=<?= $id ?>" target="_blank" rel="noopener">Xem trước <?= strtoupper($id) ?><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></a>
+                </div>
+            <?php endforeach ?>
+            </div>
+            <small>Bản xem trước dùng nội dung đã lưu. Bạn có thể đổi avatar trên thẻ, ảnh dự án và các dòng chữ bên dưới.</small>
+            <label class="personal">
+                <input type="checkbox" name="personalHero" value="1" <?= ($error && post('operation')==='save'?post('personalHero')==='1':!empty($data['personalHero']))?'checked':'' ?>>
+                Dùng ảnh chân dung cá nhân cho V2
+            </label>
+            <small>Khi bật, V2 dùng ảnh chính của V1 và chuyển cảnh bằng GSAP. Bỏ chọn để dùng nhân vật và video zoom vào laptop trong mẫu.</small>
+        </fieldset>
         <details open><summary>Hình ảnh</summary>
             <p>PNG, JPEG hoặc WebP. Mỗi ảnh tối đa 5 MB hoặc giới hạn máy chủ (<?= esc(ini_get('upload_max_filesize')) ?>). Tổng mỗi lần lưu tối đa <?= esc(ini_get('post_max_size')) ?>.</p>
             <div class="previews">
