@@ -1,0 +1,75 @@
+<?php
+declare(strict_types=1);
+const STATE = __DIR__.'/../.nhatbean';
+const GROUPS = [
+    'Trang chủ' => [
+        'name'=>['Tên hiển thị','Nhat Bean',24],
+        'role'=>['Chữ viết tay','Web Developer',32],
+        'hello'=>['Lời chào','Mình là Nhật Huy.',64],
+        'intro'=>['Giới thiệu ngắn','Lập trình viên tại Đà Nẵng. Mình xây dựng website và ứng dụng di động.',200],
+        'action'=>['Nút dự án','Xem dự án',30],
+        'place'=>['Địa điểm','Đà Nẵng, VN',50],
+        'timezone'=>['Múi giờ','Asia/Ho_Chi_Minh',50],
+        'caption'=>['Chú thích ảnh nhỏ','Me at 2 AM',30],
+        'portraitAlt'=>['Mô tả ảnh chính','Nhật Huy quay lưng trong chiếc áo đen có hoa văn',160],
+        'coffeeAlt'=>['Mô tả ảnh nhỏ','Coder ngồi trước máy tính giữa những cốc cà phê',160],
+    ],
+    'Điều hướng' => [
+        'home'=>['Trang đầu','Trang chủ',24],
+        'work'=>['Dự án','Dự án',24],
+        'about'=>['Giới thiệu','Về mình',24],
+        'contact'=>['Liên hệ','Liên hệ',24],
+    ],
+    'Dự án' => [
+        'featured'=>['Tiêu đề','Dự án chọn lọc',60],
+        'source'=>['Nút mở dự án','Xem mã nguồn',40],
+        'p1'=>['Tên dự án 01','Menu QR',60],
+        'tech1'=>['Công nghệ 01','PHP · AI',90],
+        'desc1'=>['Mô tả 01','Khách quét mã tại bàn để xem thực đơn, hỏi chatbot về món ăn và gửi đơn thẳng đến nhà hàng.',400],
+        'url1'=>['Liên kết 01','https://github.com/nathyu-le/MenuQRWebstie',250],
+        'p2'=>['Tên dự án 02','Driver Transfer',60],
+        'tech2'=>['Công nghệ 02','PHP · MySQL · REST API',90],
+        'desc2'=>['Mô tả 02','Website đặt xe với tính năng tính cước và ước tính giờ đón. Đội điều hành có thể xác minh tài xế, phân chuyến và theo dõi thanh toán.',400],
+        'url2'=>['Liên kết 02','https://github.com/nathyu-le/Driver-TP',250],
+        'p3'=>['Tên dự án 03','Bếp Nhà',60],
+        'tech3'=>['Công nghệ 03','PHP · MariaDB · DevOps',90],
+        'desc3'=>['Mô tả 03','Đồ án DevOps trong bốn tuần. Mình xây dựng website để quán ăn quản lý thực đơn và thử nghiệm quy trình triển khai qua từng phiên bản.',400],
+        'url3'=>['Liên kết 03','https://github.com/nathyu-le/DevopQLYFood',250],
+    ],
+    'Về mình' => [
+        'tagline'=>['Câu chuyện','Mình thích viết code từ lớp 8. Giờ mình dùng nó để giải quyết những việc nhỏ mỗi ngày.',240],
+        'bio'=>['Giới thiệu','Mình là Nhật Huy, còn gọi là Nhat Bean. Mình học Kỹ thuật phần mềm tại VNUK, Đà Nẵng. Khi làm một ứng dụng, mình thích bắt đầu từ một câu hỏi rất cụ thể. Ví dụ, khách đang ngồi ở bàn có thể gọi món bằng mấy lần chạm?',600],
+        'stackLabel'=>['Nhãn công nghệ','Công nghệ mình dùng',60],
+        'stack'=>['Danh sách, cách nhau bằng dấu phẩy','JavaScript, TypeScript, PHP, React Native, MySQL, Git',200],
+        'schoolLabel'=>['Nhãn học vấn','Học vấn',40],
+        'school'=>['Trường','VNUK',100],
+        'major'=>['Ngành','Kỹ thuật phần mềm',100],
+    ],
+    'Liên hệ' => [
+        'invite'=>['Lời mời','Cùng làm dự án nhé?',100],
+        'email'=>['Email','m4rt1nsaken@gmail.com',200],
+        'github'=>['GitHub','https://github.com/nathyu-le',250],
+        'instagram'=>['Instagram','https://instagram.com/m4rt1n',250],
+        'back'=>['Nút lên đầu trang','Lên đầu trang',32],
+        'privacy'=>['Quyền riêng tư','Quyền riêng tư',40],
+        'privacyText'=>['Nội dung quyền riêng tư','Trang công khai không sử dụng cookie phân tích. Máy chủ có thể ghi nhật ký truy cập. Trang quản trị dùng cookie phiên để bảo vệ đăng nhập. Khi bạn mở liên kết ngoài, chính sách của trang đích sẽ áp dụng.',900],
+        'terms'=>['Điều khoản','Điều khoản',40],
+        'termsText'=>['Nội dung điều khoản','Ảnh dự án là hình minh họa. Xem giấy phép trong từng kho mã nguồn trước khi sử dụng lại. Vui lòng liên hệ với mình nếu bạn muốn dùng hình ảnh hoặc nội dung trên website này.',900],
+    ],
+];
+const IMAGES = ['portrait'=>'Ảnh chính (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Avatar vuông','cover1'=>'Bìa dự án 01','cover2'=>'Bìa dự án 02','cover3'=>'Bìa dự án 03'];
+function esc(string $s): string {return htmlspecialchars($s,ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8');}
+function currentData(): array {
+    $file=STATE.'/content.json';
+    return is_file($file) ? json_decode(file_get_contents($file),true,32,JSON_THROW_ON_ERROR) : [];
+}
+$data=currentData();
+foreach(GROUPS as $group) foreach($group as $key=>$spec) $data[$key]??=$spec[1];
+function t(string $key): string {global $data; return esc($data[$key]);}
+function photo(string $key): string {
+    global $data;
+    return isset($data['images'][$key]) ? '/media.php?file='.rawurlencode($data['images'][$key]) : '/assets/'.$key.'.webp';
+}
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header("Content-Security-Policy: default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
