@@ -105,6 +105,8 @@ function projectList(): array {
 }
 require __DIR__.'/about-save.php';
 require __DIR__.'/custom-save.php';
+require dirname(__DIR__).'/holidays/season.php';
+require dirname(__DIR__).'/holidays/save.php';
 function saveContent(): void {
     $old=currentData();
     if (!hash_equals(revision($old),post('revision'))) message('Nội dung đã thay đổi ở cửa sổ khác. Tải lại trước khi lưu.');
@@ -125,6 +127,7 @@ function saveContent(): void {
     foreach($result['projects'] as $project) $images[$project['id']]='Bìa '.$project['title'];
     foreach(projectsFrom($old) as $project)
         if(!isset($images[$project['id']])) unset($result['images'][$project['id']]);
+    readHolidays($result,$images);
     $uploads=[];
     foreach($images as $key=>$label) {
         $file=$_FILES[$key]??null;
@@ -217,6 +220,11 @@ function passwordFields(): void { ?>
 <script defer src="<?= asset('/admin/about-editor.js') ?>"></script>
 <link rel="stylesheet" href="<?= asset('/admin/dashboard.css') ?>">
 <script defer src="<?= asset('/admin/dashboard.js') ?>"></script>
+<?php if($logged): ?>
+<link rel="stylesheet" href="<?= asset('/holidays/editor.css') ?>">
+<script defer src="<?= asset('/holidays/layer.js') ?>"></script>
+<script defer src="<?= asset('/holidays/editor.js') ?>"></script>
+<?php endif ?>
 </head>
 <body class="admin-page">
 <main class="<?= $logged?'editor':'login' ?>">

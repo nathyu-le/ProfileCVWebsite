@@ -2,6 +2,7 @@
 if(!defined('STATE') || empty($logged))exit;
 $pages=[
     'site'=>['Giao diện','squares-four','Chọn phiên bản công khai, màu sắc và nhận diện trang.'],
+    'holidays'=>['Lễ hội','star','Trang trí V1, V2 và V3. Tắt để giữ bộ trang trí, xoá để gỡ cả ảnh riêng sau khi lưu.'],
     'home'=>['Trang chủ','house','Thông tin dùng chung, thanh điều hướng và cảnh mở đầu.'],
     'pass'=>['Thẻ DEV','identification-card','Chỉnh riêng thẻ đeo ở góc phải trang chủ V2.'],
     'projects'=>['Dự án','folders','Sắp xếp các dự án, chỉnh nội dung trên máy tính và nút mở liên kết.'],
@@ -141,6 +142,8 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
             </div>
             <button class="light" type="button" id="reset-colors">Khôi phục bảng màu gốc</button>
         </div>
+        </section>
+        <?php pageHead('holidays'); require dirname(__DIR__).'/holidays/editor.php' ?>
         </section>
         <?php pageHead('home') ?>
         <div class="box"><h3>Thông tin chung · V1, V2 và V3</h3><p>Tên và vai trò dùng cho trang đầu, thẻ DEV và hồ sơ. Bạn có thể đặt tên riêng trong từng mục.</p>

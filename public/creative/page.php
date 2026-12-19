@@ -237,5 +237,6 @@ foreach($projects as $project){
     <?php endforeach ?>
     <a href="#top"><?= t('back') ?><?= icon('arrow-up') ?></a>
 </footer>
+<?php holidayLayer('v3') ?>
 </body>
 </html>

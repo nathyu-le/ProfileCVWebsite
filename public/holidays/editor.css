@@ -1,0 +1,31 @@
+.fest-options{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fest-options button{display:flex;align-items:center;gap:9px;justify-content:center;padding:15px 8px;border-radius:14px;background:#eaf5ff;color:#124999;font-size:14px;font-weight:650}
+.fest-options button:hover{box-shadow:inset 0 0 0 2px var(--blue)}
+.fest-options button:disabled{opacity:.45}
+.fest-options span{font-size:25px;line-height:1}
+.fest-options [data-new-fest=tet]{color:#99466e;background:#fff1f7}
+.fest-options [data-new-fest=party]{color:#414aae;background:#edf0ff}
+.fest-options [data-new-fest=custom]{color:#375481;background:#f5f7fc;border:1px dashed #9cb4d2}
+.fest-tabs,.fest-caption{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fest-tabs{margin:18px 0}
+.fest-tabs:empty{margin-bottom:0}
+.fest-tabs button{display:flex;align-items:center;gap:7px;border-radius:20px;padding:8px 14px;border:var(--border);overflow-wrap:anywhere;text-align:left;font-size:14px}
+.fest-tabs button:before{content:"";width:7px;height:7px;border-radius:50%;background:#acbbcf;flex:none}
+.fest-tabs button.on:before{background:#12af81}
+.fest-tabs button[aria-pressed=true]{border-color:var(--blue);background:#eff5ff;color:#174ec9}
+.fest-scene{height:clamp(165px,21vw,235px);position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 120%,#51c1ff,#195eec 62%,#0d3cc5);border-radius:16px;overflow:hidden;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.fest-scene.night{background:radial-gradient(ellipse at 50% 100%,#123d82,#03153b);color:#adf3ff}
+.fest-scene strong{font:400 clamp(32px,5vw,60px)/1.25 Anton,sans-serif;text-transform:uppercase;text-align:center;overflow-wrap:anywhere;max-width:76%}
+.fest-scene span{font:500 12px monospace;margin-top:6px}
+#fest-preview{display:block;pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+.fest-caption{justify-content:space-between;margin-top:14px}
+.fest-caption small{flex:1 1 175px}
+.fest-card .fest-caption{margin-top:0}
+.fest-card [data-delete]{background:#fff2f3;color:#98334b}
+.fest-card output{float:right;color:var(--blue)}
+.admin-page .fest-card input[type=range]{padding:3px 0;border:none;height:26px;cursor:pointer}
+.fest-card .previews img{width:100%;height:96px}
+.fest-card [data-slot] button{margin-top:8px;min-height:32px;padding:6px 10px}
+.fest-card .fields+h3{margin-top:24px}
+@media(max-width:1050px){.fest-options{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.fest-options button{font-size:12px;flex-direction:column}.fest-scene span{font-size:10px}}

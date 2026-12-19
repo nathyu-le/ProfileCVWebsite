@@ -150,4 +150,5 @@ foreach ($meta as $key=>$value): ?>
 </footer>
 <?php require __DIR__.'/about.php' ?>
 <noscript><p><?= t('hello').' '.t('intro') ?> <a href="/?theme=v1"><?= t('work') ?></a></p></noscript>
+<?php holidayLayer('v2') ?>
 </body></html>

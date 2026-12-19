@@ -14,6 +14,16 @@ V2 dùng ảnh chibi và góc làm việc riêng trong **Trang chủ**. Hãy dù
 
 Video, ảnh và font được phục vụ từ chính hosting. Chạy `python tools/render.py --close` để dựng lại video gập máy 66 khung hình. Tệp `tools/flight.html` dựng mô hình laptop, `python tools/render.py` tạo lại 96 khung hình, clip MP4 và ảnh cuối nếu cần sửa chuyển động. Công cụ dựng cần Chromium, Playwright cho Python và FFmpeg. Hosting chỉ cần các tệp có sẵn trong public. Khi video không phát được, GSAP chuyển thẳng tới màn hình dự án. Nếu hệ thống yêu cầu giảm chuyển động, trang bỏ qua hiệu ứng. Xem giấy phép phông chữ tại public/studio/licenses.txt.
 
+## Lễ hội
+
+Mở **Quản trị → Lễ hội** và chọn mẫu. Thử [Noel](https://nhatbean.cv/?theme=v3&holiday=noel), [hoa đào](https://nhatbean.cv/?theme=v3&holiday=tet) hoặc [pháo giấy](https://nhatbean.cv/?theme=v3&holiday=party) bằng liên kết riêng. Các liên kết này luôn dùng mẫu gốc, không ghi dữ liệu và không phụ thuộc lịch.
+
+- Mỗi lần chọn mẫu sẽ thêm một bộ đang tắt. Có thể lưu tối đa 10 bộ. Chọn tên bộ để chỉnh, bật **Bật bộ này** và **Lưu thay đổi** để áp dụng cho cả ba phiên bản. Đổi nền thử chỉ thay khung xem trước trong Admin.
+- Để trống cả hai ngày nếu muốn hiển thị liên tục. Nếu đặt lịch, trang kiểm tra khi tải theo múi giờ ở Trang chủ, tính cả ngày đầu và ngày cuối. Không thể bật hai bộ trùng ngày.
+- Chỉnh hạt rơi, gió, mật độ, kích thước và đèn. Ảnh PNG, JPEG hoặc WebP tải lên thay thế mẫu trái, phải hoặc hạt rơi. Chọn **Gỡ ảnh** để dùng lại mẫu ở vị trí đó.
+- Tắt rồi lưu để giữ cấu hình. **Xoá bộ** rồi lưu sẽ xoá cấu hình và ảnh riêng của bộ. Trang không tải lớp trang trí khi không có bộ đang chạy. Trình duyệt yêu cầu giảm chuyển động hiển thị trang trí tĩnh.
+- Phần hiển thị và trình chỉnh sửa nằm trong `public/holidays/`. Các giao diện chỉ có điểm gọi ở cuối trang. Dữ liệu được lưu trong `holidays` của tệp nội dung riêng và dùng chung cơ chế lưu ảnh của Admin.
+
 ## Chỉnh V3
 
 Ở **Creative Developer · V3** trong trang quản trị, thay tiêu đề hai dòng, lời chào, nút liên hệ và hai ảnh minh họa. Chọn ảnh vuông WebP hoặc PNG tách nền với phần thân chạm cạnh dưới. Ảnh chính mặc định có lớp mắt SVG riêng. Khi tải ảnh khác, trang tự tắt lớp này. Chọn **Dùng ảnh mặc định** để bật lại.
