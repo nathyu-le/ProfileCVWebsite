@@ -24,12 +24,23 @@
     veil.onclick=()=>openMenu(false);
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!picker.open)openMenu(false);});
     const pages=all('[data-page]');
+    function previewPage(key){
+        const specific={v1:'v1',v3:'v3',pass:'v2',clips:'v2',music:'v2'};
+        const theme=specific[key] || field('theme').value;
+        const sections={contact:'contact',links:'contact',about:'about',music:'about',skills:theme==='v3'?'skills':'about'};
+        if(theme!=='v2')sections.projects='work';
+        const section=sections[key];
+        $('.view-site').href='/?theme='+theme+(section?'#'+section:'');
+    }
+    editor.addEventListener('change',event=>{
+        if(event.target.name==='theme')previewPage('site');
+    });
     function showPage(key,scroll=true){
         if(!pages.some(el=>el.dataset.page===key))key='site';
         for(const page of pages)page.hidden=page.dataset.page!==key;
         for(const a of all('[data-go]'))a.setAttribute('aria-current',a.dataset.go===key?'page':'false');
         $('.save').hidden=['account','inbox'].includes(key);
-        $('.view-site').href=key==='contact'||key==='links'?'/?theme=v2#contact':['about','music','skills'].includes(key)?'/?theme=v2#about':key==='v3'?'/?theme=v3':key==='v1'?'/?theme=v1':'/';
+        previewPage(key);
         openMenu(false);
         find.value='';
         find.oninput();

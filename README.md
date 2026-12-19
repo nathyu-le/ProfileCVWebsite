@@ -6,7 +6,7 @@ Portfolio tiếng Anh với trang quản trị tiếng Việt tại [nhatbean.cv
 
 - [V1 · Chân dung](https://nhatbean.cv/?theme=v1) giữ giao diện cuộn, ảnh quay lưng và bố cục bento. Tag Git `v1` lưu mã trước khi thêm bộ chọn.
 - [V2 · Blue Studio](https://nhatbean.cv/?theme=v2) mở dự án trong màn hình laptop. Cuộn xuống, vuốt lên hoặc chọn Dự án. Chuyển dự án bằng các nút, phím mũi tên, cuộn hoặc vuốt. Bấm ảnh trên laptop hoặc liên kết cạnh ảnh để mở demo hoặc mã nguồn đã chọn. Cuộn qua dự án cuối để mở phần [liên hệ](https://nhatbean.cv/?theme=v2#contact). Chọn project.json để xem thông tin kỹ thuật. Dùng Esc hoặc logo để quay lại. Thẻ đeo mở phần giới thiệu. Hiệu ứng âm thanh tự bật khi trình duyệt cho phép phát âm thanh.
-- **V3 · Creative Developer** tại `/?theme=v3` có nhân vật tương tác, hiệu ứng chữ khi cuộn và bộ lọc dự án theo công nghệ. Bấm nhân vật để chào, bật **Sound** nếu muốn nghe âm thanh. Dùng phím mũi tên khi chọn bộ thẻ, bấm thẻ bên cạnh hoặc vuốt ngang. Ảnh chính mở đường dẫn ưu tiên của dự án. Hai nút mã nguồn và demo hiện khi có liên kết tương ứng.
+- **V3 · Creative Developer** tại `/?theme=v3` có nhân vật tương tác, hiệu ứng chữ khi cuộn và bộ lọc dự án theo công nghệ. Bấm nhân vật để chào, bật **Sound** nếu muốn nghe âm thanh. Dùng phím mũi tên khi chọn bộ thẻ, bấm thẻ bên cạnh hoặc vuốt ngang. Bấm ảnh để mở **Playground**, chỉnh bố cục, kích thước ảnh, màu và bo góc của thẻ rồi sao chép CSS. Các thay đổi thử nghiệm biến mất khi đóng cửa sổ. Thẻ và Playground chỉ công khai đường dẫn đã chọn trong **Nút hiển thị**.
 - Tại **Quản trị → Giao diện**, chọn thẻ rồi **Lưu thay đổi** để công khai lựa chọn. Các URL có `?theme=` chỉ hiển thị bản xem trước với nội dung đã lưu, không ghi cấu hình và không được lập chỉ mục.
 - V2 là mặc định khi dữ liệu cũ chưa có trường theme. Ba phiên bản đọc chung thông tin và danh sách dự án. Nhãn của thẻ và dự án nằm trong hai mục tương ứng. Trước khi quay lại mã gốc bằng Git, hãy sao lưu dữ liệu của bạn. Để đổi giao diện chỉ cần dùng trang quản trị.
 
@@ -17,6 +17,8 @@ Video, ảnh và font được phục vụ từ chính hosting. Chạy `python t
 ## Chỉnh V3
 
 Ở **Creative Developer · V3** trong trang quản trị, thay tiêu đề hai dòng, lời chào, nút liên hệ và hai ảnh minh họa. Chọn ảnh vuông WebP hoặc PNG tách nền với phần thân chạm cạnh dưới. Ảnh chính mặc định có lớp mắt SVG riêng. Khi tải ảnh khác, trang tự tắt lớp này. Chọn **Dùng ảnh mặc định** để bật lại.
+
+Phím nổi `</>` và công tắc **Code mode** đổi ảnh chính thành chân dung bằng ký tự ngay trên trình duyệt. Di chuột hoặc chạm để xem ảnh gốc qua vùng tròn. Phím ↵ trên màn hình đưa khách đến dự án hoặc liên hệ khi chưa có dự án. **Xem trang** trong quản trị mở bản xem thử của giao diện đã chọn với dữ liệu đã lưu.
 
 V3 lấy tên và lời giới thiệu ở **Trang chủ**, câu chuyện ở **Chân dung · V1**, tiểu sử và quy trình ở **Về mình**. Trong **Dự án**, ngăn cách tên công nghệ bằng dấu `·` để tạo bộ lọc riêng. Form dùng chung hộp thư với V2. Âm thanh mặc định tắt. Trình duyệt có tùy chọn giảm chuyển động sẽ hiển thị chữ và ảnh tĩnh.
 

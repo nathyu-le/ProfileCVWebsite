@@ -6,7 +6,7 @@ if($error && post('operation')==='save' && hash_equals($csrf,post('csrf')) && is
 ?>
 <section class="manager">
     <div class="row"><h2>Dự án <span id="quantity"></span></h2><button type="button" id="add" class="pill dark">+ Thêm dự án</button></div>
-    <p>Chọn nút hiển thị cho từng dự án. Chỉ đường dẫn đã chọn được công khai. Thứ tự ở đây là thứ tự trên cả V1 và V2.</p>
+    <p>Chọn nút hiển thị cho từng dự án. Chỉ đường dẫn đã chọn được công khai. Thứ tự ở đây là thứ tự trên cả V1, V2 và V3.</p>
     <input type="hidden" id="list-data" name="projectList" value="<?= esc($payload) ?>">
     <input type="hidden" name="uploadCount" value="0">
     <div id="project-list" data-covers="<?= esc(json_encode(array_map(fn($p)=>cover($p['id']),array_column($projects,null,'id')))) ?>"></div>

@@ -76,6 +76,8 @@
         for (const link of all('a,.menu,summary')) link.addEventListener('click', () => chime([440]));
     }
 
+    one('.mode').addEventListener('click', () => chime([440,659,880]));
+    one('.key-code').addEventListener('click', () => chime([440,659,880]));
     const character = one('.character');
     const speech = one('.speech');
     const hint = one('.hint');
@@ -243,8 +245,9 @@
         gsap.to('.figure',{yPercent:17,ease:'none',scrollTrigger:{
             trigger:'.hero',start:'top top',end:'bottom top',scrub:.6
         }});
-        gsap.from('.statement span',{opacity:.4,stagger:.11,ease:'none',scrollTrigger:{
-            trigger:'.statement',start:'top 95%',end:'bottom 55%',scrub:.45
+        gsap.from('.keycap',{opacity:0,y:55,scale:.5,stagger:.12,duration:.85,ease:'back.out(1.6)',delay:.18});
+        gsap.to('.orbit',{rotation:-32,scale:1.16,ease:'none',scrollTrigger:{
+            trigger:'.hero',start:'top top',end:'bottom top',scrub:.4
         }});
         if (deck) {
             gsap.from('.laptop',{xPercent:-15,opacity:0,duration:1,ease:'power3.out',
@@ -279,7 +282,7 @@
         };
         const follow = e => {
             if(e.pointerType!=='mouse')return;
-            lookAt(e.clientX,e.clientY);
+            if (!document.body.classList.contains('code-mode')) lookAt(e.clientX,e.clientY);
             const x = (e.clientX / window.innerWidth - .5)*36;
             moveSpark(x);
             moveHint(-x);

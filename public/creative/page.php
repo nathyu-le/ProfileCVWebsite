@@ -35,6 +35,7 @@ foreach($projects as $project){
     <script defer src="/assets/gsap.min.js"></script>
     <script defer src="/assets/ScrollTrigger.min.js"></script>
     <script defer src="<?= asset('/creative/main.js') ?>"></script>
+    <script defer src="<?= asset('/creative/effects.js') ?>"></script>
     <script defer src="<?= asset('/studio/contact.js') ?>"></script>
 </head>
 <body id="top">
@@ -61,7 +62,15 @@ foreach($projects as $project){
 </header>
 <main>
     <section class="hero" aria-labelledby="headline">
+        <canvas class="flow" aria-hidden="true"></canvas>
         <div class="wrap stage">
+            <div class="orbit" aria-hidden="true">
+                <svg viewBox="0 0 900 400" fill="none">
+                    <ellipse cx="450" cy="200" rx="444" ry="164" />
+                    <ellipse cx="450" cy="200" rx="419" ry="147" stroke-dasharray="2 10" />
+                    <path class="trail" d="M6 200a444 164 0 1 0 888 0a444 164 0 1 0-888 0" pathLength="100"/>
+                </svg>
+            </div>
             <div class="lead">
                 <div class="eyebrow terminal"><span aria-hidden="true">&gt;_</span> <?= t('terminalGreeting') ?><i></i></div>
                 <h1 id="headline">
@@ -75,23 +84,33 @@ foreach($projects as $project){
                     <span class="figure">
                         <img src="<?= photo('mascot') ?>" fetchpriority="high" alt="" width="1254" height="1254">
                         <?php if(!isset($data['images']['mascot']))require __DIR__.'/gaze.php'; ?>
+                        <canvas class="ascii" aria-hidden="true"></canvas>
                     </span>
                     <span class="hint" aria-hidden="true">Click me!
                         <svg viewBox="0 0 112 68"><path d="M107 5C94 52 40 47 56 26C68 10 101 64 5 54M20 43 4 54l17 11"/></svg>
                     </span>
                     <svg class="spark" viewBox="0 0 90 82" aria-hidden="true"><path d="M68 5q-3 24-22 26 19 1 22 24 3-23 21-24Q71 29 68 5ZM22 45Q20 60 7 62q13 1 15 16 2-15 15-16-13-2-15-17Z"/></svg>
                 </button>
+                <button class="keycap key-code" type="button" aria-label="Code mode" aria-pressed="false">
+                    <span class="key-body"><span class="key-face"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="m14 8-11 10 11 10M34 8l11 10-11 10M29 3 19 33" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></svg></span></span>
+                </button>
+                <a class="keycap key-go" href="#<?= $total?'work':'contact' ?>" aria-label="<?= t($total?'action':'contact') ?>">
+                    <span class="key-body"><span class="key-face"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M36 4v17H6m10-10L6 21l10 10"/></svg></span></span>
+                </a>
                 <output class="speech" hidden><?= t('hello') ?></output>
             </div>
             <div class="intro">
                 <p><strong><?= t('hello') ?></strong> <?= t('intro') ?></p>
-                <a class="pill" href="#<?= $total?'work':'contact' ?>"><?= t($total?'action':'contact') ?><?= icon('arrow-down') ?></a>
+                <div class="hero-actions">
+                    <a class="pill" href="#<?= $total?'work':'contact' ?>"><?= t($total?'action':'contact') ?><?= icon('arrow-down') ?></a>
+                    <button class="mode" type="button" aria-pressed="false"><span></span>Code mode</button>
+                </div>
             </div>
         </div>
     </section>
     <section id="about">
         <div class="wrap block">
-            <div class="eyebrow dot">About me</div>
+            <div class="eyebrow dot about-label">About me <span aria-hidden="true">~/about.ts</span></div>
             <h2 class="statement"><?php foreach(preg_split('/\s+/u',trim($data['tagline'])) as $word): ?><span><?= esc($word) ?></span> <?php endforeach ?></h2>
             <div class="bio">
                 <p><?= t('bio') ?></p>
@@ -126,18 +145,16 @@ foreach($projects as $project){
                 <div class="deck" tabindex="0" aria-label="Projects, use left and right arrow keys">
                     <?php foreach($projects as $index=>$project): $mode=$project['mode']; ?>
                     <article data-stack="<?= esc($project['tech']) ?>" <?= $index?'inert':'' ?>>
-                        <a class="preview" href="<?= esc($project[$mode]) ?>" target="_blank" rel="noopener" aria-label="<?= t($mode).' · '.esc($project['title']) ?>">
+                        <button type="button" class="preview" aria-label="Open playground · <?= esc($project['title']) ?>" aria-haspopup="dialog">
                             <img src="<?= cover($project['id']) ?>" alt="" loading="lazy">
-                            <span><?= icon('arrow-up-right') ?></span>
-                        </a>
+                            <span><?= glyph('sliders-horizontal') ?> Playground</span>
+                        </button>
                         <div class="details">
                             <span class="eyebrow"><?= esc($project['tech']) ?></span>
                             <h3><?= esc($project['title']) ?></h3>
                             <p><?= esc($project['description']) ?></p>
                             <div class="actions">
-                            <?php foreach(array_unique([$mode,'source','demo']) as $link): if(empty($project[$link]))continue; ?>
-                                <a target="_blank" rel="noopener" href="<?= esc($project[$link]) ?>"><?= t($link) ?><?= icon('arrow-up-right') ?></a>
-                            <?php endforeach ?>
+                                <a target="_blank" rel="noopener" href="<?= esc($project[$mode]) ?>"><?= t($mode) ?><?= icon('arrow-up-right') ?></a>
                             </div>
                         </div>
                     </article>
@@ -153,9 +170,9 @@ foreach($projects as $project){
             </div>
         </div>
     </section>
-    <?php endif ?>
+    <?php require __DIR__.'/playground.php'; endif ?>
     <?php if($custom['skills']): ?>
-    <section class="marquee" aria-label="<?= t('stackLabel') ?>">
+    <section class="marquee" id="skills" aria-label="<?= t('stackLabel') ?>">
         <div class="belt">
             <div class="stack">
                 <?php foreach($custom['skills'] as $skill): ?>
