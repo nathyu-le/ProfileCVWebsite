@@ -453,3 +453,117 @@ body:has(.lab[open]){overflow:hidden}
     .editor pre{margin-block:12px}
     .editor fieldset,.editor label{margin-block:12px}
 }
+
+/* Code mode is scoped to V3. Keep the letterforms of the large headlines. */
+.file-bar,.code-art,.nav-mode b{display:none}
+.nav-mode{display:flex;align-items:center;gap:12px;min-height:40px}
+.nav-mode span{font:700 16px/1 JetBrains,monospace;letter-spacing:-.09em;padding:6px 9px 7px;border:1px solid;border-radius:8px}
+.nav-mode:hover span,.nav-mode[aria-pressed=true] span{background:var(--blue);color:white;border-color:transparent}
+@media(max-width:860px){
+    .nav-mode b{display:block;font:600 15px JetBrains,monospace}
+}
+body.code-mode{
+    --cyan:#91f0ff;
+    --line:#30558c;
+    --panel:#092453;
+    --soft:#c5ddff;
+    --night:#020f31;
+    --mono:JetBrains,monospace;
+    --grid:linear-gradient(#3896ff14 1px,transparent 1px) 0 0/38px 38px,
+           linear-gradient(90deg,#3896ff14 1px,transparent 1px) 0 0/38px 38px;
+    background:var(--night);color:#f2f8ff;color-scheme:dark
+}
+.code-mode ::selection{color:var(--night);background:var(--cyan)}
+.code-mode header{box-shadow:0 1px #30558c88}
+.code-mode :is(nav a[aria-current],nav a:hover,.copy:hover,.social a:hover,footer a:hover,footer>button:hover){color:white;text-shadow:0 0 14px #5beaff}
+.code-mode .nav-mode span{background:var(--cyan);color:var(--night);box-shadow:0 0 16px #2bcfff49}
+@supports (animation-timeline:scroll()){
+    @media(prefers-reduced-motion:no-preference){
+        .code-mode header:after{
+            content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,#176aff,#8ef3ff);
+            box-shadow:0 0 10px #55dfff;transform-origin:left;animation:read-page linear both;animation-timeline:scroll(root)
+        }
+        @keyframes read-page{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    }
+}
+.code-mode :is(.speech,.eyebrow,.paging,.filters,.preview span,.gallery sup,.actions,.compose label,.lab-top>span,footer){font-family:var(--mono)}
+.code-mode :is(.speech,.pill,.filters button[aria-pressed=true],.filters button:hover,.paging button:hover,.networks a:hover){
+    color:var(--night);background:var(--cyan);border-color:transparent
+}
+.code-mode .pill:hover{background:white;box-shadow:0 0 25px #32bfff55}
+.code-mode .dot:before{border-radius:0;box-shadow:0 0 13px currentColor}
+.code-mode #about{
+    color:var(--cyan);background:radial-gradient(ellipse at 97% 0,#10377c88,transparent 62%),var(--night)
+}
+.code-mode .statement{color:#edf7ff;text-shadow:0 0 40px #1967ff40}
+.code-mode .statement span:last-child:not(.decoding){color:var(--cyan)}
+.code-mode .statement .decoding:after{color:#53bcff}
+.code-mode .bio p{border-left:2px solid #428cff;padding-left:1em;color:var(--soft)}
+.code-mode .paper{background:var(--night);color:#edf7ff}
+.code-mode #work{
+    background:var(--grid),radial-gradient(ellipse 55% 75% at 25% 70%,#10469e,transparent),#041741;
+    box-shadow:inset 0 1px var(--line)
+}
+.code-mode .coder>span{color:#3395ff33}
+.code-mode .laptop:has(.ready) :is(img,svg){visibility:hidden}
+.code-mode .code-art.ready{display:block;position:absolute;inset:0;width:100%;height:100%}
+.code-mode :is(.gallery sup,.details .eyebrow,.actions,.method .eyebrow,.method small,.social,.networks,.paging,.filters,.compose label,#contact .eyebrow){color:var(--cyan)}
+.code-mode .gallery h2,.code-mode .method h2{color:#eef8ff}
+.code-mode .filters button,.code-mode .round{color:var(--cyan);background:#071b43;border-color:var(--line)}
+.code-mode article,.code-mode .sample{
+    background:var(--panel);outline:1px solid #4e9aff99;outline-offset:-1px;
+    box-shadow:0 22px 62px #000b2499,0 0 30px #328eff26
+}
+.code-mode article[data-side]{filter:brightness(.64)}
+.code-mode .preview span{color:var(--cyan);background:#020f31ed;border:1px solid #91f0ff90}
+.code-mode .details p,.code-mode .sample p,.code-mode details p{color:var(--soft)}
+.code-mode .marquee{
+    color:var(--cyan);background:linear-gradient(100deg,#061b50,#0b3985,#061b50);
+    box-shadow:inset 0 1px #2868ae,inset 0 -1px #2868ae
+}
+.code-mode .stack .icon{filter:drop-shadow(0 0 10px #42bdff8c)}
+.code-mode details{border-color:var(--line)}
+.code-mode summary:hover,.code-mode details[open] summary{color:var(--cyan)}
+.code-mode details[open] p{position:relative}
+.code-mode details[open] p:before{
+    content:"";position:absolute;left:.55em;top:0;bottom:2em;width:2px;
+    background:linear-gradient(var(--cyan),#117dff);box-shadow:0 0 12px #00cfff99
+}
+
+/* Terminal-style contact form, with a full-bleed grid behind its constrained wrapper. */
+.code-mode main{overflow:clip}
+.code-mode #contact{position:relative;isolation:isolate;align-items:center}
+.code-mode #contact:before{
+    content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;
+    background:var(--grid),radial-gradient(ellipse at left bottom,#0a449d,#041741 70%);box-shadow:inset 0 1px var(--line)
+}
+.code-mode .compose{
+    --inset:clamp(18px,2.3vw,40px);
+    padding:0 var(--inset) var(--inset);background:#041536f7;box-shadow:0 18px 64px #010c2d91;
+    border:1px solid var(--line);border-radius:18px
+}
+.code-mode .file-bar{
+    display:flex;position:relative;justify-content:center;padding:13px 0;color:var(--soft);font:500 13px var(--mono);
+    background:var(--panel);border-bottom:1px solid var(--line);border-radius:17px 17px 0 0;
+    margin:0 calc(-1 * var(--inset)) var(--inset)
+}
+.file-bar i{position:absolute;left:20px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#3380fa;box-shadow:14px 0 #65baff,28px 0 var(--cyan)}
+.code-mode .compose label{font-size:13px;letter-spacing:0}
+.code-mode .compose :is(input,textarea){font-family:Geist,sans-serif;color:white;border-color:var(--line);caret-color:var(--cyan)}
+.code-mode .compose :is(input,textarea):focus{border-color:var(--cyan);outline-color:var(--cyan)}
+.code-mode .compose ::placeholder{color:#98b5db}
+.code-mode .compose [role=status]{color:var(--cyan)}
+.code-mode footer{color:var(--soft);border-color:var(--line)}
+.code-mode dialog{color:var(--soft);background:#061a42;border:1px solid var(--line)}
+.code-mode dialog h2{color:var(--cyan)}
+.code-mode dialog::backdrop{background:#000a24c9;backdrop-filter:blur(8px)}
+.code-mode .lab-top{background:var(--panel);color:var(--cyan);border-color:var(--line)}
+.code-mode .lab-top>span{font-size:18px}
+.code-mode .lab-top button{background:var(--night)}
+.code-mode .lab-top button:hover{background:var(--cyan);color:var(--night)}
+.code-mode .lab-stage{background:radial-gradient(#569fff55 .9px,transparent 1.1px) 0 0/18px 18px,#041438}
+.code-mode .lab{--editor:#081f4a}
+.code-mode .sample .actions{color:inherit}
+@media(max-width:860px){
+    nav.open{max-height:calc(100dvh - var(--bar));overflow:auto}
+}

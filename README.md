@@ -18,7 +18,7 @@ Video, ảnh và font được phục vụ từ chính hosting. Chạy `python t
 
 Ở **Creative Developer · V3** trong trang quản trị, thay tiêu đề hai dòng, lời chào, nút liên hệ và hai ảnh minh họa. Chọn ảnh vuông WebP hoặc PNG tách nền với phần thân chạm cạnh dưới. Ảnh chính mặc định có lớp mắt SVG riêng. Khi tải ảnh khác, trang tự tắt lớp này. Chọn **Dùng ảnh mặc định** để bật lại.
 
-Phím nổi `</>` và công tắc **Code mode** đổi ảnh chính thành chân dung bằng ký tự ngay trên trình duyệt. Di chuột hoặc chạm để xem ảnh gốc qua vùng tròn. Phím ↵ trên màn hình đưa khách đến dự án hoặc liên hệ khi chưa có dự án. **Xem trang** trong quản trị mở bản xem thử của giao diện đã chọn với dữ liệu đã lưu.
+Phím nổi `</>` và công tắc **Code mode** bật chế độ nền xanh đậm trên toàn bộ V3, kể cả Playground và các hộp thoại. Nút `>_` trên thanh điều hướng hoặc trong menu điện thoại bật tắt chế độ này ở bất kỳ mục nào. Lựa chọn được nhớ trong tab hiện tại. Cả hai ảnh nhân vật chuyển thành tranh ký tự ngay trong trình duyệt. Di chuột hoặc chạm để xem ảnh gốc qua vùng tròn. Phím ↵ trên màn hình đưa khách đến dự án hoặc liên hệ khi chưa có dự án. **Xem trang** trong quản trị mở bản xem thử của giao diện đã chọn với dữ liệu đã lưu.
 
 V3 lấy tên và lời giới thiệu ở **Trang chủ**, câu chuyện ở **Chân dung · V1**, tiểu sử và quy trình ở **Về mình**. Trong **Dự án**, ngăn cách tên công nghệ bằng dấu `·` để tạo bộ lọc riêng. Form dùng chung hộp thư với V2. Âm thanh mặc định tắt. Trình duyệt có tùy chọn giảm chuyển động sẽ hiển thị chữ và ảnh tĩnh.
 

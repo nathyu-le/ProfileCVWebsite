@@ -4,8 +4,9 @@
     const all = selector => Array.from(document.querySelectorAll(selector));
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
     const hero = one('.hero');
-    const mode = one('.mode');
-    const key = one('.key-code');
+    const switches = all('.mode,.key-code,.nav-mode');
+    const themeColor = one('meta[name="theme-color"]');
+    const storageKey = 'nhatbean.v3.codeMode';
     const keys = all('.keycap');
     const face = one('.figure');
     const photo = face.querySelector('img');
@@ -21,7 +22,7 @@
 
     // Create a static glyph atlas from the actual portrait, including Admin uploads.
     // Only the circular cutout needs to move when the pointer crosses it.
-    function renderLetters() {
+    function renderLetters(photo, ascii) {
         if (!photo.naturalWidth || ascii.classList.contains('ready')) return;
         const cols = 94, rows = 68;
         const source = document.createElement('canvas');
@@ -52,7 +53,12 @@
         }
         ascii.classList.add('ready');
     }
-    if (!photo.complete) photo.addEventListener('load',()=>{if(codeMode)renderLetters()});
+    // Reuse the portrait renderer for the lazy-loaded illustration in Projects.
+    const artwork = [[photo,ascii]];
+    if (one('.code-art')) artwork.push([one('.laptop img'),one('.code-art')]);
+    for (const [img,canvas] of artwork) {
+        img.addEventListener('load',()=>{if(codeMode)renderLetters(img,canvas)});
+    }
     function lens(event) {
         if (!codeMode) return;
         const bounds = face.getBoundingClientRect();
@@ -71,15 +77,15 @@
     face.addEventListener('pointerdown',lens);
     face.addEventListener('pointerleave',closeLens);
     face.addEventListener('pointercancel',closeLens);
-    function toggle() {
-        codeMode = !codeMode;
-        if (codeMode) renderLetters();
+    function setMode(enabled, animate) {
+        codeMode = enabled;
+        if (codeMode) for (const pair of artwork) renderLetters(...pair);
         closeLens();
-        mode.setAttribute('aria-pressed',String(codeMode));
-        key.setAttribute('aria-pressed',String(codeMode));
+        for (const button of switches) button.setAttribute('aria-pressed',String(codeMode));
+        themeColor.content = codeMode ? '#020f31' : '#ffffff';
         hint.textContent = codeMode ? (matchMedia('(hover:hover)').matches?'Hover me!':'Tap me!') : regularHint;
         document.body.classList.toggle('code-mode',codeMode);
-        if (motion.matches && ascii.classList.contains('ready')) {
+        if (animate && heroVisible && motion.matches && ascii.classList.contains('ready')) {
             const layers = codeMode ? [ascii,photo] : [photo,ascii];
             layers[0].animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:560,easing:'cubic-bezier(.3,.7,.3,1)'});
             layers[1].animate([{display:'block',clipPath:'inset(0)'},{display:'block',clipPath:'inset(100% 0 0 0)'}],{duration:560,easing:'cubic-bezier(.3,.7,.3,1)'});
@@ -90,9 +96,14 @@
         }
         if (!motion.matches) draw(0);
     }
-    key.onclick = mode.onclick = toggle;
+    function toggle() {
+        setMode(!codeMode,true);
+        try { sessionStorage.setItem(storageKey,String(codeMode)); } catch { /* Storage is optional. */ }
+        window.ScrollTrigger?.refresh();
+    }
+    for (const button of switches) button.addEventListener('click',toggle);
     window.addEventListener('keydown',event=>{
-        if(event.key==='Escape' && codeMode && !one('dialog[open]') && !one('nav.open')) toggle();
+        if(event.key==='Escape' && !event.defaultPrevented && codeMode && !one('dialog[open]') && !one('nav.open')) toggle();
     });
 
     // A field of points moving in depth. Time, not frame count, controls phase.
@@ -158,6 +169,9 @@
     }).observe(hero);
     document.addEventListener('visibilitychange',resume);
     motion.addEventListener('change',resume);
+    let restore = false;
+    try { restore = sessionStorage.getItem(storageKey)==='true'; } catch { /* Start in light mode. */ }
+    if (restore) setMode(true,false);
     hero.addEventListener('pointermove',event=>{
         const box=hero.getBoundingClientRect();
         mouseX=(event.clientX-box.left)/box.width;
@@ -213,7 +227,7 @@
     const height=find('[name="height"]');
     const swatches=[...lab.querySelectorAll('[data-accent]')];
     const layouts=[...lab.querySelectorAll('[data-layout]')];
-    let accent,layout,copyTimer;
+    let accent,layout,copyTimer,night;
     const css=find('pre');
     const copy=find('.copy-style');
     const note=copy.querySelector('span');
@@ -222,14 +236,14 @@
         radius.parentElement.querySelector('output').value=radius.value+'px';
         height.parentElement.querySelector('output').value=height.value+'px';
         for(const b of layouts)b.setAttribute('aria-pressed',String(b.dataset.layout===layout));
-        for(const b of swatches)b.setAttribute('aria-pressed',String(b.dataset.accent===accent));
+        for(const b of swatches)b.setAttribute('aria-pressed',String(b===accent));
         const cardRules=[
             'display: grid',
             'grid-template-columns: '+(split?'36% 1fr':'1fr'),
             'overflow: hidden',
             'border-radius: '+radius.value+'px',
-            'color: '+accent,
-            'background: white'
+            'color: '+(night?accent.dataset.night:accent.dataset.accent),
+            'background: '+(night?'#092453':'white')
         ];
         const imageRules=[
             'width: 100%',
@@ -243,18 +257,24 @@
         sample.style.cssText=cardRules.join(';')+';width:min(100%,'+(split?630:410)+'px)';
         sample.querySelector('img').style.cssText=imageRules.join(';');
         const rule=(selector,props)=>selector+' {\n  '+props.join(';\n  ')+';\n}';
-        css.textContent=rule('.sample',cardRules)+'\n'+rule('.sample img',imageRules);
+        const copyRules=['color: '+(night?'#c5ddff':'#294572')];
+        css.textContent=[rule('.sample',cardRules),rule('.sample img',imageRules),rule('.sample p',copyRules)].join('\n');
         note.textContent='Copy CSS';
     }
     function reset() {
-        accent=swatches[0].dataset.accent;
+        night=document.body.classList.contains('code-mode');
+        for(const b of swatches){
+            b.style.setProperty('--color',night?b.dataset.night:b.dataset.accent);
+            b.setAttribute('aria-label',night?b.dataset.nightLabel:b.dataset.label);
+        }
+        accent=swatches[0];
         layout='stack';
         radius.value=radius.defaultValue;
         height.value=height.defaultValue;
         update();
     }
     for(const b of layouts)b.onclick=()=>{layout=b.dataset.layout;update()};
-    for(const b of swatches)b.onclick=()=>{accent=b.dataset.accent;update()};
+    for(const b of swatches)b.onclick=()=>{accent=b;update()};
     radius.oninput=height.oninput=update;
     find('.restore').onclick=reset;
     copy.onclick=async()=>{

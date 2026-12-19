@@ -16,6 +16,7 @@
     });
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape' && nav.classList.contains('open')) {
+            e.preventDefault();
             setMenu(false);
             menu.focus();
         }
@@ -76,8 +77,7 @@
         for (const link of all('a,.menu,summary')) link.addEventListener('click', () => chime([440]));
     }
 
-    one('.mode').addEventListener('click', () => chime([440,659,880]));
-    one('.key-code').addEventListener('click', () => chime([440,659,880]));
+    for (const button of all('.mode,.nav-mode,.key-code')) button.addEventListener('click', () => chime([440,659,880]));
     const character = one('.character');
     const speech = one('.speech');
     const hint = one('.hint');

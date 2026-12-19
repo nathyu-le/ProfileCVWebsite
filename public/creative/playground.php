@@ -27,8 +27,8 @@
             <label>Image height <output></output><input type="range" min="90" max="245" value="178" name="height"></label>
             <fieldset class="swatches">
                 <legend>Accent</legend>
-                <?php foreach(['Cobalt'=>'#124ee7','Midnight'=>'#082661','Ocean'=>'#006e9b','Indigo'=>'#413ed5'] as $color=>$hex): ?>
-                <button data-accent="<?= $hex ?>" aria-label="<?= $color ?>" style="--color:<?= $hex ?>"></button>
+                <?php foreach([['Cobalt','#124ee7','Ice','#91f0ff'],['Midnight','#082661','Snow','#f2f8ff'],['Ocean','#006e9b','Sky','#64bcff'],['Indigo','#413ed5','Periwinkle','#a7baff']] as [$color,$hex,$nightColor,$nightHex]): ?>
+                <button data-accent="<?= $hex ?>" data-label="<?= $color ?>" data-night="<?= $nightHex ?>" data-night-label="<?= $nightColor ?>" aria-label="<?= $color ?>"></button>
                 <?php endforeach ?>
             </fieldset>
             <pre></pre>

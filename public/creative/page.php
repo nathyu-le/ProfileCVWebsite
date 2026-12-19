@@ -48,6 +48,9 @@ foreach($projects as $project){
         </a>
         <nav id="nav" aria-label="Main navigation">
             <?php foreach($sections as $id=>$label): ?><a href="#<?= $id ?>"><?= $label ?></a><?php endforeach ?>
+            <button type="button" class="nav-mode" aria-label="Code mode" title="Code mode" aria-pressed="false">
+                <span aria-hidden="true">&gt;_</span><b>Code mode</b>
+            </button>
         </nav>
         <div class="tools">
             <?php if($custom['sound']): ?>
@@ -131,6 +134,7 @@ foreach($projects as $project){
                         <path d="M1148 767C1115 741 1141 721 1152 736C1170 708 1185 739 1148 767Z" fill="var(--blue)" stroke="white" stroke-width="3"/>
                     </svg>
                     <?php endif ?>
+                    <canvas class="code-art" aria-hidden="true"></canvas>
                 </div>
             </div>
             <div class="gallery" role="region" aria-label="<?= t('work') ?>" aria-roledescription="carousel">
@@ -209,6 +213,7 @@ foreach($projects as $project){
             <div class="networks"><?php networks('round') ?></div>
         </div>
         <form class="compose" data-incomplete="<?= t('incomplete') ?>" data-sending="<?= t('sending') ?>" data-failed="<?= t('failed') ?>" action="/message.php" method="post">
+            <div class="file-bar" aria-hidden="true"><i></i>~/contact.ts</div>
             <h3><?= t('writeLabel') ?></h3>
             <label><?= t('personLabel') ?><input name="name" autocomplete="name" placeholder="<?= t('personHint') ?>" maxlength="90" required></label>
             <label><?= t('addressLabel') ?><input name="email" autocomplete="email" placeholder="<?= t('addressHint') ?>" type="email" maxlength="200" required></label>
