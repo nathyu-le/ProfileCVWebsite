@@ -247,7 +247,7 @@
             trigger:'.statement',start:'top 95%',end:'bottom 55%',scrub:.45
         }});
         if (deck) {
-            gsap.from('.coder img',{xPercent:-15,opacity:0,duration:1,ease:'power3.out',
+            gsap.from('.laptop',{xPercent:-15,opacity:0,duration:1,ease:'power3.out',
                 scrollTrigger:{trigger:'.showcase',start:'top 72%'}});
             gsap.from(deck,{y:80,rotate:6,opacity:0,duration:.88,ease:'power3.out',
                 scrollTrigger:{trigger:deck,start:'top 95%'}});

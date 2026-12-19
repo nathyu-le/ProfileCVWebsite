@@ -21,13 +21,13 @@ foreach($projects as $project){
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $title ?></title>
     <meta name="description" content="<?= t('hello').' '.t('intro') ?>">
-    <meta name="theme-color" content="#c70c10">
+    <meta name="theme-color" content="#ffffff">
     <meta property="og:title" content="<?= $title ?>">
     <meta property="og:description" content="<?= t('intro') ?>">
     <meta property="og:image" content="https://nhatbean.cv<?= artwork('shareImage') ?>">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://nhatbean.cv/">
-    <link rel="icon" href="<?= artwork('favicon') ?>">
+    <link rel="icon" href="<?= isset($data['images']['favicon']) || isset($data['images']['logo']) ? artwork('favicon') : asset('/creative/icon.svg') ?>">
     <link rel="preload" as="image" href="<?= photo('mascot') ?>">
     <link rel="preload" href="/assets/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= asset('/assets/fonts.css') ?>">
@@ -89,12 +89,14 @@ foreach($projects as $project){
             </div>
         </div>
     </section>
-    <section id="about" class="wrap block">
-        <div class="eyebrow dot">About me</div>
-        <h2 class="statement"><?php foreach(preg_split('/\s+/u',trim($data['tagline'])) as $word): ?><span><?= esc($word) ?></span> <?php endforeach ?></h2>
-        <div class="bio">
-            <p><?= t('bio') ?></p>
-            <?php if($custom['showNav']): ?><a href="<?= t('navUrl') ?>" class="pill" target="_blank" rel="noopener"><?= t('navText') ?><?= icon('githubButton') ?></a><?php endif ?>
+    <section id="about">
+        <div class="wrap block">
+            <div class="eyebrow dot">About me</div>
+            <h2 class="statement"><?php foreach(preg_split('/\s+/u',trim($data['tagline'])) as $word): ?><span><?= esc($word) ?></span> <?php endforeach ?></h2>
+            <div class="bio">
+                <p><?= t('bio') ?></p>
+                <?php if($custom['showNav']): ?><a href="<?= t('navUrl') ?>" class="pill" target="_blank" rel="noopener"><?= t('navText') ?><?= icon('githubButton') ?></a><?php endif ?>
+            </div>
         </div>
     </section>
     <?php if($total): ?>
@@ -102,7 +104,14 @@ foreach($projects as $project){
         <div class="wrap showcase">
             <div class="coder" aria-hidden="true">
                 <span>&lt;/&gt;</span>
-                <img alt="" loading="lazy" src="<?= photo('coder') ?>" width="1254" height="1254">
+                <div class="laptop">
+                    <img alt="" loading="lazy" src="<?= photo('coder') ?>" width="1254" height="1254">
+                    <?php if(!isset($data['images']['coder'])): ?>
+                    <svg viewBox="0 0 1254 1254">
+                        <path d="M1148 767C1115 741 1141 721 1152 736C1170 708 1185 739 1148 767Z" fill="var(--blue)" stroke="white" stroke-width="3"/>
+                    </svg>
+                    <?php endif ?>
+                </div>
             </div>
             <div class="gallery" role="region" aria-label="<?= t('work') ?>" aria-roledescription="carousel">
                 <h2><?= t('featured') ?><sup>(<?= projectNumber($total) ?>)</sup></h2>
