@@ -1,6 +1,7 @@
 <?php
 if (!defined('STATE')) {http_response_code(404); exit;}
 $title=$data['siteTitle']!==''?t('siteTitle'):t('name').' · '.t('role');
+$intro = trim($data['intro']) !== '' ? t('intro') : t('hello');
 $sections=[];
 if($total)$sections['work']=t('work');
 $sections['about']=t('about');
@@ -20,10 +21,10 @@ foreach($projects as $project){
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $title ?></title>
-    <meta name="description" content="<?= t('hello').' '.t('intro') ?>">
+    <meta name="description" content="<?= $intro ?>">
     <meta name="theme-color" content="#ffffff">
     <meta property="og:title" content="<?= $title ?>">
-    <meta property="og:description" content="<?= t('intro') ?>">
+    <meta property="og:description" content="<?= $intro ?>">
     <meta property="og:image" content="https://nhatbean.cv<?= artwork('shareImage') ?>">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://nhatbean.cv/">
@@ -100,7 +101,7 @@ foreach($projects as $project){
                 <output class="speech" hidden><?= t('hello') ?></output>
             </div>
             <div class="intro">
-                <p><strong><?= t('hello') ?></strong> <?= t('intro') ?></p>
+                <p><?= $intro ?></p>
                 <div class="hero-actions">
                     <a class="pill" href="#<?= $total?'work':'contact' ?>"><?= t($total?'action':'contact') ?><?= icon('arrow-down') ?></a>
                     <button class="mode" type="button" aria-pressed="false"><span></span>Code mode</button>

@@ -88,7 +88,6 @@ h1 span{display:block;width:max-content;overflow:clip;padding:.075em 0;margin:-.
 h1 b{font-weight:400;display:block;white-space:nowrap;transform-origin:left}
 .intro{grid-column:3;justify-self:end;width:93%;max-width:420px}
 .intro p{font-size:clamp(17px,1.42vw,27px);line-height:1.4;text-wrap:pretty}
-.intro strong{font-weight:700}
 .intro .pill{margin-top:1.6em}
 .portrait{
     height:calc(var(--height) * .94);aspect-ratio:1;position:absolute;bottom:0;
