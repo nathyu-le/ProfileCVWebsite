@@ -113,7 +113,7 @@ function saveContent(): void {
     $result['theme']=post('theme');
     // Retain values from earlier layouts when publishing a new theme.
     $result+=$old;
-    if (!isset(THEMES[$result['theme']])) message('Hãy chọn V1 hoặc V2.');
+    if (!isset(THEMES[$result['theme']])) message('Hãy chọn một giao diện hợp lệ.');
     $result['images']=$old['images']??[];
     $result['projects']=projectList();
     $musicUploads=[];

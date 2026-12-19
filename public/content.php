@@ -1,8 +1,14 @@
 <?php
 declare(strict_types=1);
 const STATE = __DIR__.'/../.nhatbean';
-const THEMES=['v1'=>'V1 · Chân dung','v2'=>'V2 · Phòng làm việc xanh'];
+const THEMES=['v1'=>'V1 · Chân dung','v2'=>'V2 · Phòng làm việc xanh','v3'=>'V3 · Creative Developer'];
 const GROUPS = [
+    'Giao diện V3' => [
+        'heroFirst'=>['Tiêu đề dòng 1','Creative',18],
+        'heroSecond'=>['Tiêu đề dòng 2','Developer.',18],
+        'terminalGreeting'=>['Lời chào terminal','Hello, world!',42],
+        'talk'=>['Nút liên hệ','Let’s talk',28],
+    ],
     'Giao diện V2' => [
         'pass'=>['Tiêu đề thẻ','Developer Pass',32],
         'edition'=>['Năm trên thẻ','2026',8],
@@ -63,7 +69,10 @@ const GROUPS = [
         'termsText'=>['Nội dung điều khoản','Project images are illustrations. Check the license in each repository before reusing the code. Please contact me before using images or other content from this website.',900],
     ],
 ];
-const IMAGES = ['cloudcoder'=>'V2 · Minh họa Về mình (3 × 2)','danang'=>'V2 · Ảnh địa điểm (2 × 1)','bean'=>'V2 · Chibi tách nền (3 × 2)','desk'=>'V2 · Góc làm việc (3 × 2)','portrait'=>'Ảnh chân dung (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Ảnh đại diện vuông và ảnh trên thẻ V2','call'=>'V2 · Chibi liên hệ (2 × 3)'];
+const IMAGES = [
+    'mascot'=>'V3 · Nhân vật chính (1 × 1)',
+    'coder'=>'V3 · Nhân vật cầm laptop (1 × 1)',
+    'cloudcoder'=>'V2 · Minh họa Về mình (3 × 2)','danang'=>'V2 · Ảnh địa điểm (2 × 1)','bean'=>'V2 · Chibi tách nền (3 × 2)','desk'=>'V2 · Góc làm việc (3 × 2)','portrait'=>'Ảnh chân dung (ưu tiên ảnh tách nền 4 × 5)','coffee'=>'Ảnh đại diện vuông và ảnh trên thẻ V2','call'=>'V2 · Chibi liên hệ (2 × 3)'];
 // Defaults and old flat field names are used only until the first list save.
 const LEGACY = [
         'cta1'=>['Dự án 01 · Chức năng','Scan the code. Order at your table.',90],

@@ -70,7 +70,7 @@
 .admin-page .fields,.previews{margin:14px 0}
 .switch,.autoplay,.tint{display:flex;align-items:center;gap:8px;padding:8px 0}
 .switch input,.autoplay input{margin:0}
-.choices{margin:18px 0 0}
+.choices{margin:18px 0 0;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
 .choice{padding:12px;border:2px solid #e4eaf4;background:white;border-radius:14px}
 .choice:has(:checked){border-color:var(--blue);background:#f2f6ff}
 .choice label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 2px}

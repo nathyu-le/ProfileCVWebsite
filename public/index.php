@@ -3,6 +3,10 @@ require __DIR__.'/content.php';
 $preview=$_GET['theme']??null;
 if (!is_string($preview) || !isset(THEMES[$preview])) $preview=null;
 if ($preview) header('X-Robots-Tag: noindex, nofollow');
+if (($preview??$publishedTheme)==='v3') {
+    require __DIR__.'/creative/page.php';
+    exit;
+}
 if (($preview??$publishedTheme)==='v2' && is_file(__DIR__.'/studio/type.css')) {
     require __DIR__.'/studio/scene.php';
     exit;

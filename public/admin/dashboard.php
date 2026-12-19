@@ -10,9 +10,10 @@ $pages=[
     'skills'=>['Công nghệ','code','Thêm từng công nghệ và chọn biểu tượng hoặc chữ viết tắt.'],
     'music'=>['Nhạc','headphones','Quản lý các bài nhạc khi khách mở Về mình trên V2.'],
     'contact'=>['Liên hệ','paper-plane-tilt','Email nhận thư, ảnh liên hệ và các ô trong biểu mẫu.'],
-    'links'=>['Mạng xã hội','link','Các nút liên hệ ở cuối V2 và hai hàng biểu tượng trên V1.'],
+    'links'=>['Mạng xã hội','link','Các nút liên hệ dùng chung cho cả ba giao diện.'],
     'icons'=>['Thư viện biểu tượng','palette','Đổi biểu tượng của từng nút và tiêu đề, hoặc tải biểu tượng riêng.'],
-    'v1'=>['Riêng cho V1','devices','Nội dung bổ sung chỉ dùng cho giao diện Chân dung.'],
+    'v3'=>['Creative Developer · V3','code','Tiêu đề, lời chào và ảnh minh họa riêng của V3.'],
+    'v1'=>['Chân dung · V1','devices','Câu chuyện và nút lên đầu trang dùng chung với V3.'],
     'legal'=>['Điều khoản','book-open','Các trang thông tin ở cuối trang.'],
     'inbox'=>['Hộp thư','tray','Tin nhắn khách gửi qua biểu mẫu liên hệ.'],
     'account'=>['Tài khoản','lock-key','Đổi mật khẩu đăng nhập trang quản trị.']
@@ -142,11 +143,11 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
         </div>
         </section>
         <?php pageHead('home') ?>
-        <div class="box"><h3>Thông tin chung · V1 và V2</h3><p>Tên và vai trò dùng cho trang đầu, thẻ DEV và hồ sơ. Bạn có thể đặt tên riêng trong từng mục.</p>
+        <div class="box"><h3>Thông tin chung · V1, V2 và V3</h3><p>Tên và vai trò dùng cho trang đầu, thẻ DEV và hồ sơ. Bạn có thể đặt tên riêng trong từng mục.</p>
             <?php inputs('name role place timezone hello intro'); checkOption('showClock','Hiện địa điểm và đồng hồ') ?>
         </div>
-        <div class="box"><h3>Thanh điều hướng</h3><?php inputs('home about work contact navText navUrl'); checkOption('showNav','Hiện nút liên kết ngoài trên V2') ?></div>
-        <div class="box"><h3>Cảnh mở đầu · V2</h3><?php inputs('heroName sticker heroAlt'); checkOption('showMouse','Hiện biểu tượng cuộn'); checkOption('showDesk','Hiện bàn làm việc'); checkOption('showClouds','Hiện mây nền'); checkOption('sound','Âm thanh khi chuyển cảnh') ?>
+        <div class="box"><h3>Thanh điều hướng</h3><?php inputs('home about work contact navText navUrl'); checkOption('showNav','Hiện nút liên kết ngoài trên V2 và V3') ?></div>
+        <div class="box"><h3>Cảnh mở đầu · V2</h3><?php inputs('heroName sticker heroAlt'); checkOption('showMouse','Hiện biểu tượng cuộn'); checkOption('showDesk','Hiện bàn làm việc'); checkOption('showClouds','Hiện mây nền'); checkOption('sound','Âm thanh V2 và nút bật âm thanh V3') ?>
             <p>Giữ khung nhân vật 3 × 2 trong suốt để máy tính khớp với video. <a href="/assets/bean.webp" download>Tải ảnh mẫu</a></p><?php images('bean desk clouds') ?>
         </div></section>
         <?php pageHead('pass') ?>
@@ -206,7 +207,7 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
         </div></section>
         <?php endforeach;pageHead('contact') ?>
         <div class="box"><h3>Liên hệ chung</h3><p>Email này hiển thị công khai và nhận thông báo khi có tin mới. Thêm nút liên hệ trong <a href="#links">Mạng xã hội</a>.</p><?php inputs('invite email copyLabel copied') ?></div>
-        <div class="box"><h3>Biểu mẫu V2</h3><?php inputs('writeLabel sendLabel personLabel personHint addressLabel addressHint bodyLabel emailHint') ?></div>
+        <div class="box"><h3>Biểu mẫu V2 và V3</h3><?php inputs('writeLabel sendLabel personLabel personHint addressLabel addressHint bodyLabel emailHint') ?></div>
         <details><summary>Thông báo khi gửi</summary><?php inputs('sending sent failed incomplete') ?></details>
         <div class="box"><?php images('call');inputs('callAlt') ?></div></section>
         <?php pageHead('icons') ?>
@@ -215,6 +216,13 @@ foreach($custom['library'] as $id=>$label)$lib[]=['id'=>$id,'label'=>$label,'src
         </div>
         <div class="box"><h3>Biểu tượng trên trang</h3><p>Bấm vào từng mục để chọn icon. Mũi tên dùng chung sẽ đổi ở mọi vị trí dùng mũi tên đó.</p>
             <div class="slot-grid"><?php foreach(SLOTS as $key=>[$label])pickIcon($key,$label) ?></div>
+        </div></section>
+        <?php pageHead('v3') ?>
+        <div class="box"><h3>Cảnh mở đầu</h3><?php inputs('heroFirst heroSecond terminalGreeting talk') ?>
+            <p>Sửa tên và giới thiệu ngắn ở <a href="#home">Trang chủ</a>. Câu chuyện dưới ảnh dùng chung với <a href="#v1">Chân dung · V1</a>.</p>
+        </div>
+        <div class="box"><h3>Nhân vật</h3><p>Dùng ảnh vuông PNG hoặc WebP nền trong suốt, nhân vật chạm cạnh dưới. Mắt chỉ nhìn theo chuột khi dùng ảnh chính mặc định.</p>
+            <?php images('mascot coder') ?>
         </div></section>
         <?php pageHead('v1') ?>
         <div class="box"><?php inputs('tagline schoolLabel school major back caption copyright portraitAlt coffeeAlt') ?></div>

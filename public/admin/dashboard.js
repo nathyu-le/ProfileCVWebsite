@@ -29,7 +29,7 @@
         for(const page of pages)page.hidden=page.dataset.page!==key;
         for(const a of all('[data-go]'))a.setAttribute('aria-current',a.dataset.go===key?'page':'false');
         $('.save').hidden=['account','inbox'].includes(key);
-        $('.view-site').href=key==='contact'||key==='links'?'/?theme=v2#contact':['about','music','skills'].includes(key)?'/?theme=v2#about':key==='v1'?'/?theme=v1':'/';
+        $('.view-site').href=key==='contact'||key==='links'?'/?theme=v2#contact':['about','music','skills'].includes(key)?'/?theme=v2#about':key==='v3'?'/?theme=v3':key==='v1'?'/?theme=v1':'/';
         openMenu(false);
         find.value='';
         find.oninput();
